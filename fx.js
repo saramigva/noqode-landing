@@ -46,10 +46,10 @@
     'void main(){',
     ' vec2 d=gl_PointCoord-0.5; float r=length(d); if(r>0.5) discard;',
     ' float a=smoothstep(0.5,0.0,r); a*=a;',
-    ' vec3 c1=vec3(0.26,0.24,1.0), c2=vec3(0.56,0.42,1.0), c3=vec3(0.86,0.85,1.0);',
-    ' vec3 col=vSeed<0.6?mix(c1,c2,vSeed/0.6):mix(c2,c3,(vSeed-0.6)/0.4);',
-    ' if(vSeed>0.982) col=vec3(1.0,0.97,0.92);',
-    ' gl_FragColor=vec4(col*a*vA*1.45,a*vA);',
+    ' vec3 c1=vec3(0.07,0.07,0.09), c2=vec3(0.20,0.19,0.62), c3=vec3(0.31,0.29,1.0);',
+    ' vec3 col=vSeed<0.55?mix(c1,c2,vSeed/0.55):mix(c2,c3,(vSeed-0.55)/0.45);',
+    ' if(vSeed>0.982) col=vec3(0.31,0.29,1.0);',
+    ' float al=min(a*vA*0.9,1.0); gl_FragColor=vec4(col*al,al);',
     '}'].join('\n')));
   gl.linkProgram(prog); gl.useProgram(prog);
   var U = {}; ['uT', 'uRot', 'uSpin', 'uTx', 'uTy', 'uF', 'uD', 'uAspect', 'uSize', 'uAlpha'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
@@ -57,7 +57,7 @@
   var aPos = gl.getAttribLocation(prog, 'aPos'); gl.enableVertexAttribArray(aPos); gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
   var bSeed = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bSeed); gl.bufferData(gl.ARRAY_BUFFER, seed, gl.STATIC_DRAW);
   var aSeed = gl.getAttribLocation(prog, 'aSeed'); gl.enableVertexAttribArray(aSeed); gl.vertexAttribPointer(aSeed, 1, gl.FLOAT, false, 0, 0);
-  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.clearColor(0, 0, 0, 0);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0);
   gl.uniform1f(U.uF, F); gl.uniform1f(U.uD, D);
 
   var dpr = 1, aspect = 1, W = 1.2;  // W = visible half-width at z=0
