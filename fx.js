@@ -85,6 +85,28 @@
       tgt[j * 3] = cx + x; tgt[j * 3 + 1] = cy + y2; tgt[j * 3 + 2] = z2;
     }
   }
+  function braces(h, cx, cy) {
+    var cw = 900, ch = 520;
+    var pts = sample(cw, ch, function (c) {
+      c.lineWidth = 26; c.lineCap = 'round'; c.lineJoin = 'round';
+      function brace(xl, xr, tip) {   // xl: stem, xr: ends, tip: point
+        var top = 40, bot = ch - 40, mid = ch / 2;
+        c.beginPath(); c.moveTo(xr, top);
+        c.quadraticCurveTo(xl, top, xl, top + 70); c.lineTo(xl, mid - 62);
+        c.quadraticCurveTo(xl, mid, tip, mid); c.quadraticCurveTo(xl, mid, xl, mid + 62);
+        c.lineTo(xl, bot - 70); c.quadraticCurveTo(xl, bot, xr, bot); c.stroke();
+      }
+      brace(190, 270, 120); brace(cw - 190, cw - 270, cw - 120);
+      c.fillRect(cw / 2 - 11, ch * 0.27, 22, ch * 0.46);              // the caret
+    });
+    var width = h * cw / ch;
+    for (var i = 0; i < N; i++) {
+      var k = (i % (pts.length / 2)) * 2;
+      tgt[i * 3] = cx + pts[k] * width + (Math.random() - .5) * 0.01;
+      tgt[i * 3 + 1] = cy - pts[k + 1] * h + (Math.random() - .5) * 0.01;
+      tgt[i * 3 + 2] = (Math.random() - .5) * h * 0.22;             // extruded: it has thickness when it turns
+    }
+  }
   var cvs = document.createElement('canvas'), cx2 = cvs.getContext('2d', { willReadFrequently: true });
   function sample(cw, ch, draw) {
     cvs.width = cw; cvs.height = ch; cx2.clearRect(0, 0, cw, ch); cx2.fillStyle = '#fff'; cx2.strokeStyle = '#fff';
@@ -161,25 +183,25 @@
   }
 
   // ---------- state ----------
-  var name = '', lang = 'es', step = 0, key = '', spin = 1, rot = 0, alpha = 0, fontsReady = false;
+  var name = '', lang = 'es', step = 0, key = '', spin = 0, sway = true, rot = 0, alpha = 0, fontsReady = false;
   var words = { es: 'Gratis.', pt: 'Grátis.' }, fallback = { es: 'Tu negocio', pt: 'O teu negócio' };
   function layout() {
     var wide = aspect > 1.05, label = name || fallback[lang];
     if (step === 0) {
       if (name && fontsReady) {
         if (wide) textShape(name, W * 1.75, 0.62, 0, 0.5); else textShape(name, W * 1.8, 0.5, 0, 0.62);
-      } else if (wide) sphere(Math.min(0.6, W * 0.28), W * 0.5, 0.3); else sphere(W * 0.62, 0, 0.55);
-      spin = (name && fontsReady) ? 0 : 1;
+      } else if (wide) braces(Math.min(1.05, W * 0.5), W * 0.48, 0.28); else braces(W * 0.95, 0, 0.55);
+      spin = 0; sway = !(name && fontsReady);
     } else if (step === 1) {
       if (wide) browserShape(label, Math.min(W * 0.95, 2.0), W * 0.42, 0.02); else browserShape(label, W * 1.8, 0, 0.5);
-      spin = 0;
+      spin = 0; sway = false;
     } else if (step === 2) {
       if (wide) phoneShape(label, 1.65, W * 0.42, 0.0); else phoneShape(label, 1.15, 0, 0.5);
-      spin = 0;
+      spin = 0; sway = false;
     } else if (step === 3) {
       if (wide) textShape(words[lang], W * 1.7, 0.95, 0, 0.18); else textShape(words[lang], W * 1.85, 0.6, 0, 0.42);
-      spin = 0;
-    } else { scatter(); spin = 0.3; }
+      spin = 0; sway = false;
+    } else { scatter(); spin = 0.3; sway = false; }
     if (reduce) pos.set(tgt);
   }
   function refresh() {
@@ -225,13 +247,14 @@
         vel[i3 + 2] = (vel[i3 + 2] + (tgt[i3 + 2] - pos[i3 + 2]) * kk * f) * 0.86;
         pos[i3] += vel[i3] * f; pos[i3 + 1] += vel[i3 + 1] * f; pos[i3 + 2] += vel[i3 + 2] * f;
       }
-      if (spin > 0) rot += dt * 0.28 * spin;
+      if (sway) rot += (Math.sin((now - t0) / 1000 * 0.55) * 0.62 - rot) * 0.04;
+      else if (spin > 0) rot += dt * 0.28 * spin;
       else { var tg = Math.round(rot / (Math.PI * 2)) * Math.PI * 2; rot += (tg - rot) * 0.06; }
       tx += (ptx - tx) * 0.05; ty += (pty - ty) * 0.05;
     }
     gl.bindBuffer(gl.ARRAY_BUFFER, bPos); gl.bufferSubData(gl.ARRAY_BUFFER, 0, pos);
     gl.uniform1f(U.uT, reduce ? 0 : (now - t0) / 1000);
-    gl.uniform1f(U.uRot, rot); gl.uniform1f(U.uSpin, reduce ? 0 : spin);
+    gl.uniform1f(U.uRot, rot); gl.uniform1f(U.uSpin, reduce ? 0 : (sway ? 0.35 : spin));
     gl.uniform1f(U.uTx, tx); gl.uniform1f(U.uTy, ty); gl.uniform1f(U.uAlpha, alpha);
     gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, N);
     requestAnimationFrame(frame);
