@@ -115,6 +115,15 @@
   .how li b { display: block; font: 700 1.3rem/1.2 var(--sc-font-display); margin-bottom: 6px; letter-spacing: -.01em; }
   .how li span { color: var(--sc-ink-soft); }
 
+
+  /* ---------- 6b · who ---------- */
+  .who { padding: clamp(90px, 14vh, 150px) var(--g); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 40px 80px; align-items: end; }
+  .who figure { margin: 0; }
+  .who img { display: block; width: 100%; max-width: 440px; height: auto; border-radius: 10px; box-shadow: 0 30px 60px -36px rgba(18,18,15,.55); }
+  .who h2 { margin: 0 0 22px; font: 800 clamp(2.4rem, 5vw, 4.8rem)/.95 var(--sc-font-display); letter-spacing: -.035em; }
+  .who p { margin: 0 0 16px; font-size: 19px; max-width: 44ch; }
+  .who .sign { font: 700 clamp(1.3rem, 2vw, 1.7rem)/1.2 var(--sc-font-display); letter-spacing: -.01em; margin-top: 28px; }
+
   /* ---------- 7 · close: the quietest type on the page ---------- */
   .close { padding: clamp(110px, 18vh, 180px) var(--g) 60px; border-top: 1px solid rgba(18,18,15,.14); }
   .close__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 40px 80px; }
@@ -151,6 +160,9 @@
     .price { grid-template-columns: 1fr; }
     .how ol { grid-template-columns: 1fr; gap: 30px; }
     .close__grid { grid-template-columns: 1fr; }
+    .who { grid-template-columns: 1fr; }
+    .who img { max-width: 78%; }
+    .who p { font-size: 17px; }
     #lead { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -208,7 +220,7 @@
   <!-- 4 · PROOF -->
   <section id="prueba" class="proof" data-sc-act="flow">
     <p class="kicker" data-i18n="proofK">Ya en marcha</p>
-    <h2 data-sc-in data-i18n="proofH">Así trabajo.</h2>
+    <h2 data-sc-in data-i18n="proofH">Webs de verdad, ya funcionando.</h2>
     <article class="work">
       <figure data-sc-reveal="up">
         <picture>
@@ -221,6 +233,20 @@
         <span data-i18n="stopWhat">Programa online de fuerza para la osteoporosis.</span>
         <span data-i18n="stopDid">Web completa, WhatsApp y móvil.</span>
         <a href="https://stoporosis.es" target="_blank" rel="noopener" data-i18n="stopLink">Ver stoporosis.es ↗</a>
+      </div>
+    </article>
+    <article class="work">
+      <figure data-sc-reveal="up">
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/ugc-m.webp">
+          <img src="assets/ugc-d.webp" width="1280" height="799" loading="lazy" alt="Portada de UGC Creators: Agencia de vídeos UGC para marcas en Instagram, TikTok, Meta Ads y ecommerce">
+        </picture>
+      </figure>
+      <div class="label" data-sc-in>
+        <b>UGC Creators</b>
+        <span data-i18n="ugcWhat">Agencia de vídeos UGC para marcas.</span>
+        <span data-i18n="ugcDid">Web completa, blog y móvil.</span>
+        <a href="https://ugccreators.es" target="_blank" rel="noopener" data-i18n="ugcLink">Ver ugccreators.es ↗</a>
       </div>
     </article>
   </section>
@@ -246,6 +272,18 @@
       <li data-sc-in><b data-i18n="s2b">Ves tu demo en días</b><span data-i18n="s2">Te mando un enlace para verla en el móvil, como la verán tus clientes.</span></li>
       <li data-sc-in><b data-i18n="s3b">Si te gusta, es tuya</b><span data-i18n="s3">Pagas y la publico con tu dominio. Si no, no me debes nada.</span></li>
     </ol>
+  </section>
+
+  <!-- 6b · WHO -->
+  <section id="sara" class="who" data-sc-act="flow">
+    <figure data-sc-reveal="up"><img src="assets/sara.webp" width="720" height="900" loading="lazy" alt="Sara, de Noqode, en Lisboa"></figure>
+    <div>
+      <p class="kicker" data-i18n="whoK">Quién está detrás</p>
+      <h2 data-sc-in data-i18n="whoH">Soy Sara.</h2>
+      <p data-sc-in data-i18n="who1">Vivo en Lisboa y trabajo con negocios de España y Portugal. Vengo de hacer proyectos de tecnología para empresas como Accenture.</p>
+      <p data-sc-in data-i18n="who2">Ahora hago lo mismo para negocios pequeños: tu web y, si quieres, que el WhatsApp y las reservas funcionen solos.</p>
+      <p class="sign" data-sc-in data-i18n="who3">Me escribes a mí, no a una agencia.</p>
+    </div>
   </section>
 
   <!-- 7 · CLOSE -->
@@ -293,9 +331,9 @@ ScrollCraft.mount(document.body);
       meta: 'Webs para pequeños negocios en España y Portugal. Trato directo, sin intermediarios.',
       problem: 'Una web no debería costarte un mes de espera ni un presupuesto que no entiendes.', aside: 'Por eso lo hago al revés: primero la ves, luego decides.',
       free: 'Gratis<em>.</em>', free1: 'Te preparo la demo de {n} sin que pagues nada.', free2: 'Si te gusta, es tuya desde 49 €. Si no, no pasa nada.',
-      proofK: 'Ya en marcha', proofH: 'Así trabajo.',
+      proofK: 'Ya en marcha', proofH: 'Webs de verdad, ya funcionando.',
       stopWhat: 'Programa online de fuerza para la osteoporosis.', stopDid: 'Web completa, WhatsApp y móvil.', stopLink: 'Ver stoporosis.es ↗',
-      eqWhat: 'Demo para un salón de estética en Benfica, Lisboa.', eqDid: 'Así es una demo gratis.', eqLink: 'Ver la demo ↗',
+      eqWhat: 'Demo para un salón de estética en Benfica, Lisboa.', eqDid: 'Así es una demo gratis.', eqLink: 'Ver la demo ↗', ugcWhat: 'Agencia de vídeos UGC para marcas.', ugcDid: 'Web completa, blog y móvil.', ugcLink: 'Ver ugccreators.es ↗',
       pricesK: 'Precio de lanzamiento', pricesH: 'Lo que ves es lo que pagas.',
       p1b: 'Tu web, tal cual', p1: 'La demo que te enseño, publicada y lista.',
       p2b: 'Con dos rondas de cambios', p2: 'Ajustamos textos, fotos y colores hasta que encaje.',
@@ -305,6 +343,7 @@ ScrollCraft.mount(document.body);
       s1b: 'Me dices tu negocio', s1: 'Nombre, a qué te dedicas y, si la tienes, tu ficha de Google.',
       s2b: 'Ves tu demo en días', s2: 'Te mando un enlace para verla en el móvil, como la verán tus clientes.',
       s3b: 'Si te gusta, es tuya', s3: 'Pagas y la publico con tu dominio. Si no, no me debes nada.',
+      whoK: 'Quién está detrás', whoH: 'Soy Sara.', who1: 'Vivo en Lisboa y trabajo con negocios de España y Portugal. Vengo de hacer proyectos de tecnología para empresas como Accenture.', who2: 'Ahora hago lo mismo para negocios pequeños: tu web y, si quieres, que el WhatsApp y las reservas funcionen solos.', who3: 'Me escribes a mí, no a una agencia.',
       closeH: 'Pide la demo de {n}.', closeHdef: 'Pide tu demo gratis.', closeLead: 'Te respondo en menos de 24 horas. Sin spam, solo para hablar de tu web.',
       fName: 'Tu nombre *', fEmail: 'Email *', fBiz: 'Negocio *', fTel: 'WhatsApp', fUrl: 'Tu web o ficha de Google (si tienes)', fPlan: 'Plan que te interesa',
       optNs: 'Aún no lo sé', opt49: '49 € — tal cual', opt79: '79 € — con 2 rondas de cambios', fMsg: 'Algo que deba saber',
@@ -317,9 +356,9 @@ ScrollCraft.mount(document.body);
       meta: 'Sites para pequenos negócios em Portugal e Espanha. Trato direto, sem intermediários.',
       problem: 'Um site não devia custar-te um mês de espera nem um orçamento que não percebes.', aside: 'Por isso faço ao contrário: primeiro vês, depois decides.',
       free: 'Grátis<em>.</em>', free1: 'Preparo a demo de {n} sem pagares nada.', free2: 'Se gostares, é tua desde 49 €. Se não, não faz mal.',
-      proofK: 'Já a funcionar', proofH: 'É assim que trabalho.',
+      proofK: 'Já a funcionar', proofH: 'Sites a sério, já a funcionar.',
       stopWhat: 'Programa online de força para a osteoporose.', stopDid: 'Site completo, WhatsApp e telemóvel.', stopLink: 'Ver stoporosis.es ↗',
-      eqWhat: 'Demo para um salão de estética em Benfica, Lisboa.', eqDid: 'É assim uma demo grátis.', eqLink: 'Ver a demo ↗',
+      eqWhat: 'Demo para um salão de estética em Benfica, Lisboa.', eqDid: 'É assim uma demo grátis.', eqLink: 'Ver a demo ↗', ugcWhat: 'Agência de vídeos UGC para marcas.', ugcDid: 'Site completo, blog e telemóvel.', ugcLink: 'Ver ugccreators.es ↗',
       pricesK: 'Preço de lançamento', pricesH: 'O que vês é o que pagas.',
       p1b: 'O teu site, tal como está', p1: 'A demo que te mostro, publicada e pronta.',
       p2b: 'Com duas rondas de alterações', p2: 'Ajustamos textos, fotos e cores até ficar certo.',
@@ -329,6 +368,7 @@ ScrollCraft.mount(document.body);
       s1b: 'Dizes-me o teu negócio', s1: 'Nome, o que fazes e, se tiveres, a tua ficha do Google.',
       s2b: 'Vês a tua demo em dias', s2: 'Envio-te um link para a veres no telemóvel, como a vão ver os teus clientes.',
       s3b: 'Se gostares, é tua', s3: 'Pagas e publico-a com o teu domínio. Se não, não me deves nada.',
+      whoK: 'Quem está por trás', whoH: 'Sou a Sara.', who1: 'Vivo em Lisboa e trabalho com negócios de Portugal e Espanha. Venho de projetos de tecnologia para empresas como a Accenture.', who2: 'Agora faço o mesmo para pequenos negócios: o teu site e, se quiseres, que o WhatsApp e as marcações funcionem sozinhos.', who3: 'Falas comigo, não com uma agência.',
       closeH: 'Pede a demo de {n}.', closeHdef: 'Pede a tua demo grátis.', closeLead: 'Respondo em menos de 24 horas. Sem spam, só para falar do teu site.',
       fName: 'O teu nome *', fEmail: 'Email *', fBiz: 'Negócio *', fTel: 'WhatsApp', fUrl: 'O teu site ou ficha do Google (se tiveres)', fPlan: 'Plano que te interessa',
       optNs: 'Ainda não sei', opt49: '49 € — tal como está', opt79: '79 € — com 2 rondas de alterações', fMsg: 'Algo que deva saber',
