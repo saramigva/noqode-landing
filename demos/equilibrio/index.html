@@ -207,6 +207,18 @@
     .demo-note { bottom: 10px; font-size: 10px; white-space: normal; width: max-content; max-width: 92vw; text-align: center; }
   }
 
+
+  /* mobile v2: the hub shrinks to just the nível at the right end of the line; the demo note gets out of the way */
+  @media (max-width: 760px) {
+    .divider__labels { display: none; }
+    .divider__hub { left: auto !important; right: 14px; translate: none !important; transform: translateY(-50%) !important; }
+    .divider.is-parked .divider__hub { opacity: 0; pointer-events: none; }
+    .divider__hub { transition: opacity .3s var(--sc-ease-out); }
+    .demo-note { top: 10px; bottom: auto; transition: opacity .4s var(--sc-ease-out); }
+    html.nq-away .demo-note { opacity: 0; pointer-events: none; }
+    .pair .tag { margin-bottom: 8px; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .plate, .towels, .euca, .steam { transform: none !important; }
     .divider { transform: none !important; }
@@ -447,6 +459,9 @@
   }
   requestAnimationFrame(frame);
 })();
+</script>
+<script>
+(function(){var r=document.documentElement;function f(){var y=scrollY,m=r.scrollHeight-innerHeight;r.classList.toggle('nq-away', y>innerHeight*0.5 && y<m-innerHeight*0.3);}addEventListener('scroll',f,{passive:true});f();})();
 </script>
 </body>
 </html>
