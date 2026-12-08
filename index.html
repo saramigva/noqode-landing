@@ -135,7 +135,8 @@
 
   @media (max-width: 760px) {
     body { font-size: 16px; }
-    .hero__inner { gap: 22px; }
+    .hero__inner { gap: 22px; align-content: center; padding-top: 22vh; }
+    .giant { top: 26%; }
     .hero h1 { font-size: clamp(2.7rem, 12.5vw, 4rem); }
     .hero__row { flex-direction: column; align-items: stretch; }
     .ask__field { flex-wrap: wrap; border-bottom: 0; }
@@ -207,7 +208,7 @@
   <!-- 4 · PROOF -->
   <section id="prueba" class="proof" data-sc-act="flow">
     <p class="kicker" data-i18n="proofK">Ya en marcha</p>
-    <h2 data-sc-in data-i18n="proofH">Webs de verdad, para negocios de verdad.</h2>
+    <h2 data-sc-in data-i18n="proofH">Así trabajo.</h2>
     <article class="work">
       <figure data-sc-reveal="up">
         <picture>
@@ -220,20 +221,6 @@
         <span data-i18n="stopWhat">Programa online de fuerza para la osteoporosis.</span>
         <span data-i18n="stopDid">Web completa, WhatsApp y móvil.</span>
         <a href="https://stoporosis.es" target="_blank" rel="noopener" data-i18n="stopLink">Ver stoporosis.es ↗</a>
-      </div>
-    </article>
-    <article class="work">
-      <figure data-sc-reveal="up">
-        <picture>
-          <source media="(max-width: 760px)" srcset="assets/eq-m.webp">
-          <img src="assets/eq-d.webp" width="1440" height="900" loading="lazy" alt="Demo para Equilíbrio Estética: Lá fora, o dia não pára. Aqui, a pele respira.">
-        </picture>
-      </figure>
-      <div class="label" data-sc-in>
-        <b>Equilíbrio Estética</b>
-        <span data-i18n="eqWhat">Demo para un salón de estética en Benfica, Lisboa.</span>
-        <span data-i18n="eqDid">Así es una demo gratis.</span>
-        <a href="/demos/equilibrio/" target="_blank" rel="noopener" data-i18n="eqLink">Ver la demo ↗</a>
       </div>
     </article>
   </section>
@@ -306,7 +293,7 @@ ScrollCraft.mount(document.body);
       meta: 'Webs para pequeños negocios en España y Portugal. Trato directo, sin intermediarios.',
       problem: 'Una web no debería costarte un mes de espera ni un presupuesto que no entiendes.', aside: 'Por eso lo hago al revés: primero la ves, luego decides.',
       free: 'Gratis<em>.</em>', free1: 'Te preparo la demo de {n} sin que pagues nada.', free2: 'Si te gusta, es tuya desde 49 €. Si no, no pasa nada.',
-      proofK: 'Ya en marcha', proofH: 'Webs de verdad, para negocios de verdad.',
+      proofK: 'Ya en marcha', proofH: 'Así trabajo.',
       stopWhat: 'Programa online de fuerza para la osteoporosis.', stopDid: 'Web completa, WhatsApp y móvil.', stopLink: 'Ver stoporosis.es ↗',
       eqWhat: 'Demo para un salón de estética en Benfica, Lisboa.', eqDid: 'Así es una demo gratis.', eqLink: 'Ver la demo ↗',
       pricesK: 'Precio de lanzamiento', pricesH: 'Lo que ves es lo que pagas.',
@@ -330,7 +317,7 @@ ScrollCraft.mount(document.body);
       meta: 'Sites para pequenos negócios em Portugal e Espanha. Trato direto, sem intermediários.',
       problem: 'Um site não devia custar-te um mês de espera nem um orçamento que não percebes.', aside: 'Por isso faço ao contrário: primeiro vês, depois decides.',
       free: 'Grátis<em>.</em>', free1: 'Preparo a demo de {n} sem pagares nada.', free2: 'Se gostares, é tua desde 49 €. Se não, não faz mal.',
-      proofK: 'Já a funcionar', proofH: 'Sites a sério, para negócios a sério.',
+      proofK: 'Já a funcionar', proofH: 'É assim que trabalho.',
       stopWhat: 'Programa online de força para a osteoporose.', stopDid: 'Site completo, WhatsApp e telemóvel.', stopLink: 'Ver stoporosis.es ↗',
       eqWhat: 'Demo para um salão de estética em Benfica, Lisboa.', eqDid: 'É assim uma demo grátis.', eqLink: 'Ver a demo ↗',
       pricesK: 'Preço de lançamento', pricesH: 'O que vês é o que pagas.',
