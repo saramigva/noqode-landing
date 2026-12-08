@@ -116,13 +116,23 @@
   .how li span { color: var(--sc-ink-soft); }
 
 
-  /* ---------- 6b · who ---------- */
-  .who { padding: clamp(90px, 14vh, 150px) var(--g); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 40px 80px; align-items: end; }
-  .who figure { margin: 0; }
-  .who img { display: block; width: 100%; max-width: 440px; height: auto; border-radius: 10px; box-shadow: 0 30px 60px -36px rgba(18,18,15,.55); }
-  .who h2 { margin: 0 0 22px; font: 800 clamp(2.4rem, 5vw, 4.8rem)/.95 var(--sc-font-display); letter-spacing: -.035em; }
-  .who p { margin: 0 0 16px; font-size: 19px; max-width: 44ch; }
-  .who .sign { font: 700 clamp(1.3rem, 2vw, 1.7rem)/1.2 var(--sc-font-display); letter-spacing: -.01em; margin-top: 28px; }
+  /* ---------- 6b · who (dark plate) ---------- */
+  .who { background: var(--sc-ink); color: var(--sc-canvas); padding: clamp(90px, 14vh, 150px) var(--g); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px clamp(40px, 7vw, 110px); align-items: center; }
+  .who figure { margin: 0; position: relative; max-width: 520px; }
+  .who img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border-radius: 6px; }
+  .who .pin { position: absolute; top: 18px; right: 18px; rotate: 4deg; background: var(--sc-accent); color: #fff; font: 700 14px/1 var(--sc-font-text); letter-spacing: .02em; padding: 11px 16px; border-radius: 999px; box-shadow: 0 14px 30px -12px rgba(47,43,224,.7); }
+  .who figcaption { margin-top: 12px; font-size: 13px; color: #8E8B83; letter-spacing: .02em; }
+  .who .kicker { color: #A9A6FF; }
+  .who h2 { margin: 0 0 24px; font: 800 clamp(3rem, 7.4vw, 7rem)/.88 var(--sc-font-display); font-stretch: 112%; letter-spacing: -.045em; }
+  .who .lead { margin: 0 0 34px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; max-width: 40ch; color: #DAD7CF; }
+  .who dl { margin: 0 0 40px; border-top: 1px solid rgba(243,241,236,.16); max-width: 560px; }
+  .who dl div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 15px 0; border-bottom: 1px solid rgba(243,241,236,.16); }
+  .who dt { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #8E8B83; padding-top: 3px; }
+  .who dd { margin: 0; font-size: 17px; color: var(--sc-canvas); }
+  .who .sign { margin: 0 0 26px; font: 700 clamp(1.5rem, 2.6vw, 2.2rem)/1.1 var(--sc-font-display); letter-spacing: -.02em; max-width: 18ch; }
+  .who .sign em { font-style: normal; color: #A9A6FF; }
+  .who .btn { display: inline-block; background: var(--sc-canvas); color: var(--sc-ink); font: 600 16px/1 var(--sc-font-text); padding: 17px 26px; border-radius: 999px; text-decoration: none; transition: transform .2s var(--ease), background-color .2s var(--ease); }
+  .who .btn:hover { background: #fff; transform: translateY(-2px); }
 
   /* ---------- 7 · close: the quietest type on the page ---------- */
   .close { padding: clamp(110px, 18vh, 180px) var(--g) 60px; border-top: 1px solid rgba(18,18,15,.14); }
@@ -160,9 +170,11 @@
     .price { grid-template-columns: 1fr; }
     .how ol { grid-template-columns: 1fr; gap: 30px; }
     .close__grid { grid-template-columns: 1fr; }
-    .who { grid-template-columns: 1fr; }
-    .who img { max-width: 78%; }
-    .who p { font-size: 17px; }
+    .who { grid-template-columns: 1fr; gap: 36px; }
+    .who figure { max-width: none; }
+    .who .pin { right: 14px; top: 14px; }
+    .who dl div { grid-template-columns: 86px 1fr; }
+    .who dd { font-size: 16px; }
     #lead { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -239,7 +251,7 @@
       <figure data-sc-reveal="up">
         <picture>
           <source media="(max-width: 760px)" srcset="assets/ugc-m.webp">
-          <img src="assets/ugc-d.webp" width="1280" height="799" loading="lazy" alt="Portada de UGC Creators: Agencia de vídeos UGC para marcas en Instagram, TikTok, Meta Ads y ecommerce">
+          <img src="assets/ugc-d.webp" width="1600" height="773" loading="lazy" alt="Portada de UGC Creators: Agencia de vídeos UGC para marcas en Instagram, TikTok, Meta Ads y ecommerce">
         </picture>
       </figure>
       <div class="label" data-sc-in>
@@ -276,13 +288,22 @@
 
   <!-- 6b · WHO -->
   <section id="sara" class="who" data-sc-act="flow">
-    <figure data-sc-reveal="up"><img src="assets/sara.webp" width="720" height="900" loading="lazy" alt="Sara, de Noqode, en Lisboa"></figure>
+    <figure data-sc-reveal="up">
+      <img src="assets/sara.webp" width="800" height="1000" loading="lazy" alt="Sara, de Noqode, en la plaza Marquês de Pombal de Lisboa">
+      <span class="pin" data-i18n="whoPin">Hola 👋</span>
+      <figcaption data-i18n="whoCap">Marquês de Pombal, Lisboa.</figcaption>
+    </figure>
     <div>
       <p class="kicker" data-i18n="whoK">Quién está detrás</p>
       <h2 data-sc-in data-i18n="whoH">Soy Sara.</h2>
-      <p data-sc-in data-i18n="who1">Vivo en Lisboa y trabajo con negocios de España y Portugal. Vengo de hacer proyectos de tecnología para empresas como Accenture.</p>
-      <p data-sc-in data-i18n="who2">Ahora hago lo mismo para negocios pequeños: tu web y, si quieres, que el WhatsApp y las reservas funcionen solos.</p>
-      <p class="sign" data-sc-in data-i18n="who3">Me escribes a mí, no a una agencia.</p>
+      <p class="lead" data-sc-in data-i18n="who1">Hago webs para negocios pequeños de España y Portugal. Y, si quieres, que el WhatsApp y las reservas funcionen solos.</p>
+      <dl data-sc-in>
+        <div><dt data-i18n="whoF1k">Vivo en</dt><dd data-i18n="whoF1v">Lisboa</dd></div>
+        <div><dt data-i18n="whoF2k">Antes</dt><dd data-i18n="whoF2v">Proyectos de tecnología para empresas como Accenture</dd></div>
+        <div><dt data-i18n="whoF3k">Hablo</dt><dd>Español, português, català, English</dd></div>
+      </dl>
+      <p class="sign" data-sc-in data-i18n="who3">Me escribes a mí, <em>no a una agencia.</em></p>
+      <a class="btn" href="#demo" data-i18n="whoCta">Escríbeme</a>
     </div>
   </section>
 
@@ -343,7 +364,7 @@ ScrollCraft.mount(document.body);
       s1b: 'Me dices tu negocio', s1: 'Nombre, a qué te dedicas y, si la tienes, tu ficha de Google.',
       s2b: 'Ves tu demo en días', s2: 'Te mando un enlace para verla en el móvil, como la verán tus clientes.',
       s3b: 'Si te gusta, es tuya', s3: 'Pagas y la publico con tu dominio. Si no, no me debes nada.',
-      whoK: 'Quién está detrás', whoH: 'Soy Sara.', who1: 'Vivo en Lisboa y trabajo con negocios de España y Portugal. Vengo de hacer proyectos de tecnología para empresas como Accenture.', who2: 'Ahora hago lo mismo para negocios pequeños: tu web y, si quieres, que el WhatsApp y las reservas funcionen solos.', who3: 'Me escribes a mí, no a una agencia.',
+      whoK: 'Quién está detrás', whoH: 'Soy Sara.', whoPin: 'Hola 👋', whoCap: 'Marquês de Pombal, Lisboa.', who1: 'Hago webs para negocios pequeños de España y Portugal. Y, si quieres, que el WhatsApp y las reservas funcionen solos.', whoF1k: 'Vivo en', whoF1v: 'Lisboa', whoF2k: 'Antes', whoF2v: 'Proyectos de tecnología para empresas como Accenture', whoF3k: 'Hablo', who3: 'Me escribes a mí, <em>no a una agencia.</em>', whoCta: 'Escríbeme',
       closeH: 'Pide la demo de {n}.', closeHdef: 'Pide tu demo gratis.', closeLead: 'Te respondo en menos de 24 horas. Sin spam, solo para hablar de tu web.',
       fName: 'Tu nombre *', fEmail: 'Email *', fBiz: 'Negocio *', fTel: 'WhatsApp', fUrl: 'Tu web o ficha de Google (si tienes)', fPlan: 'Plan que te interesa',
       optNs: 'Aún no lo sé', opt49: '49 € — tal cual', opt79: '79 € — con 2 rondas de cambios', fMsg: 'Algo que deba saber',
@@ -368,7 +389,7 @@ ScrollCraft.mount(document.body);
       s1b: 'Dizes-me o teu negócio', s1: 'Nome, o que fazes e, se tiveres, a tua ficha do Google.',
       s2b: 'Vês a tua demo em dias', s2: 'Envio-te um link para a veres no telemóvel, como a vão ver os teus clientes.',
       s3b: 'Se gostares, é tua', s3: 'Pagas e publico-a com o teu domínio. Se não, não me deves nada.',
-      whoK: 'Quem está por trás', whoH: 'Sou a Sara.', who1: 'Vivo em Lisboa e trabalho com negócios de Portugal e Espanha. Venho de projetos de tecnologia para empresas como a Accenture.', who2: 'Agora faço o mesmo para pequenos negócios: o teu site e, se quiseres, que o WhatsApp e as marcações funcionem sozinhos.', who3: 'Falas comigo, não com uma agência.',
+      whoK: 'Quem está por trás', whoH: 'Sou a Sara.', whoPin: 'Olá 👋', whoCap: 'Marquês de Pombal, Lisboa.', who1: 'Faço sites para pequenos negócios de Portugal e Espanha. E, se quiseres, que o WhatsApp e as marcações funcionem sozinhos.', whoF1k: 'Vivo em', whoF1v: 'Lisboa', whoF2k: 'Antes', whoF2v: 'Projetos de tecnologia para empresas como a Accenture', whoF3k: 'Falo', who3: 'Falas comigo, <em>não com uma agência.</em>', whoCta: 'Escreve-me',
       closeH: 'Pede a demo de {n}.', closeHdef: 'Pede a tua demo grátis.', closeLead: 'Respondo em menos de 24 horas. Sem spam, só para falar do teu site.',
       fName: 'O teu nome *', fEmail: 'Email *', fBiz: 'Negócio *', fTel: 'WhatsApp', fUrl: 'O teu site ou ficha do Google (se tiveres)', fPlan: 'Plano que te interessa',
       optNs: 'Ainda não sei', opt49: '49 € — tal como está', opt79: '79 € — com 2 rondas de alterações', fMsg: 'Algo que deva saber',
