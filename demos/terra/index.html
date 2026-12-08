@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terrá Barbearia · O refúgio do seu estilo · Saldanha, Lisboa</title>
+<meta name="description" content="Barbearia no Saldanha, Lisboa. Corte, barba de toalha quente e navalha. 5,0 no Google com mais de 550 avaliações. Marque online.">
+<meta name="theme-color" content="#0E0D0C">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230E0D0C'/><text x='16' y='24' font-family='Arial Narrow,Arial' font-weight='700' font-size='22' text-anchor='middle' fill='%23F2EDE4'>T</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300..700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0E0D0C; --bg2:#171513; --bone:#F2EDE4; --bone2:#E7E0D3;
+  --ink:#F2EDE4; --soft:#9D968B; --line:rgba(242,237,228,.14);
+  --terra:#C2562F; --terra2:#E07A4F;
+  --disp:"Anton",Impact,"Arial Narrow",sans-serif;
+  --text:"Inter",system-ui,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:var(--terra);color:var(--bone)}
+
+/* grain */
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;opacity:.07;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain 1.2s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);mix-blend-mode:difference;color:#fff}
+.logo{display:flex;flex-direction:column;line-height:.86}
+.logo small{font:600 8.5px/1 var(--text);letter-spacing:.42em;margin-bottom:4px;padding-left:2px}
+.logo b{font:400 30px/.86 var(--disp);letter-spacing:.01em}
+.nav__r{display:flex;gap:22px;align-items:center;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.nav__r a:not(.lang){display:none}
+@media(min-width:860px){.nav__r a:not(.lang){display:inline}}
+.lang{border:1px solid currentColor;border-radius:99px;padding:5px 11px;font-size:11.5px;cursor:pointer;background:none;color:inherit;font-family:inherit;letter-spacing:.1em}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;padding:17px 26px;border-radius:99px;font:600 14px/1 var(--text);letter-spacing:.08em;text-transform:uppercase;transition:transform .25s,background .25s,color .25s}
+.btn--t{background:var(--terra);color:var(--bone)}
+.btn--t:hover{background:var(--terra2);transform:translateY(-2px)}
+.btn--o{border:1px solid var(--line);color:var(--ink)}
+.btn--o:hover{border-color:var(--bone)}
+.btn svg{width:16px;height:16px}
+
+/* ===== HERO: the cut ===== */
+.hero{height:320vh;position:relative}
+.hero__in{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.word{position:relative;width:100%;height:100%;display:grid;place-items:center}
+.half{position:absolute;inset:0;display:grid;place-items:center;will-change:transform}
+.half span{font:400 clamp(150px,36vw,560px)/.8 var(--disp);letter-spacing:-.005em;color:var(--bone);white-space:nowrap;padding-top:.06em}
+.half--top{clip-path:polygon(0 0,100% 0,100% calc(50% - var(--tilt)),0 calc(50% + var(--tilt)))}
+.half--bot{clip-path:polygon(0 calc(50% + var(--tilt)),100% calc(50% - var(--tilt)),100% 100%,0 100%)}
+.word{--tilt:3.2vh}
+.blade{position:absolute;left:0;top:50%;height:2px;width:100%;transform-origin:left center;pointer-events:none;z-index:4}
+.blade i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(var(--b,0));background:linear-gradient(90deg,transparent,var(--bone) 30%,#fff 92%,transparent);box-shadow:0 0 18px 2px rgba(255,240,220,.55)}
+.gap{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;z-index:6;opacity:0;padding:0 var(--pad);display:flex;flex-direction:column;align-items:center}
+.gap p{font:italic 400 clamp(30px,5.4vw,76px)/1.05 var(--serif);color:var(--bone)}
+.gap p em{color:var(--terra2)}
+.hero__top{position:absolute;top:92px;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);z-index:5}
+.hero__bot{position:absolute;bottom:34px;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;z-index:5;flex-wrap:wrap}
+.stars{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--bone)}
+.stars b{font:400 34px/1 var(--disp);letter-spacing:.02em}
+.stars i{color:var(--terra2);font-style:normal;letter-spacing:2px;font-size:13px}
+.stars small{display:block;color:var(--soft);font-size:12.5px}
+.scrollcue{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);display:flex;gap:10px;align-items:center}
+.scrollcue::before{content:"";width:1px;height:36px;background:linear-gradient(var(--bone),transparent);animation:cue 2s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hero__cta{margin-top:clamp(22px,3.4vh,34px);opacity:0;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;transform:translateY(16px)}
+@media(max-width:700px){.hero__top span:last-child{display:none}.word{--tilt:1.6vh}}
+
+/* ===== shared ===== */
+section{position:relative}
+.wrap{padding:0 var(--pad);max-width:1440px;margin:0 auto}
+.kick{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--terra2);display:flex;gap:14px;align-items:center}
+.kick::before{content:"";width:28px;height:1px;background:currentColor}
+.h2{font:400 clamp(56px,9vw,150px)/.86 var(--disp);text-transform:uppercase;letter-spacing:-.005em}
+.h2 em{font:italic 400 .62em/1 var(--serif);text-transform:none;color:var(--terra2);letter-spacing:0}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+
+/* ===== manifesto (bone) ===== */
+.mani{background:var(--bone);color:#141210;padding:clamp(110px,16vw,220px) 0}
+.mani .kick{color:var(--terra)}
+.mani__t{font:400 clamp(42px,6.6vw,112px)/.95 var(--disp);text-transform:uppercase;margin-top:34px;max-width:14ch}
+.mani__t span{display:block;color:transparent;-webkit-text-stroke:1.5px #141210}
+.mani__t span.fill{color:#141210;-webkit-text-stroke:0}
+.mani__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:clamp(60px,8vw,110px);border-top:1px solid rgba(20,18,16,.16);padding-top:34px}
+.mani__grid h3{font:400 28px/1 var(--disp);text-transform:uppercase;margin-bottom:10px}
+.mani__grid p{color:#5B544B;font-size:16px;max-width:32ch}
+.mani__grid b{display:block;font:italic 400 18px var(--serif);color:var(--terra);margin-bottom:14px}
+@media(max-width:800px){.mani__grid{grid-template-columns:1fr;gap:34px}}
+
+/* ===== menu ===== */
+.menu{padding:clamp(110px,14vw,200px) 0}
+.menu__head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(50px,7vw,90px)}
+.menu__head p{color:var(--soft);max-width:34ch}
+.feat{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-bottom:56px}
+.feat__l{padding:clamp(28px,4vw,54px);background:linear-gradient(140deg,#2A1710,#1A1411 60%);position:relative;overflow:hidden}
+.feat__l::after{content:"";position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(224,122,79,.35),transparent 70%)}
+.feat__l .tag{display:inline-block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;border:1px solid rgba(224,122,79,.5);color:var(--terra2);border-radius:99px;padding:6px 12px}
+.feat__l h3{font:400 clamp(44px,5.4vw,84px)/.9 var(--disp);text-transform:uppercase;margin:22px 0 14px}
+.feat__l p{color:#C9BFB2;max-width:36ch}
+.feat__r{padding:clamp(28px,4vw,54px);display:flex;flex-direction:column;justify-content:space-between;gap:30px;background:var(--bg2)}
+.feat__price{font:400 clamp(80px,10vw,150px)/.8 var(--disp);color:var(--bone)}
+.feat__price small{font:500 16px var(--text);color:var(--soft);margin-left:10px;letter-spacing:.05em}
+.feat__steps{display:flex;flex-wrap:wrap;gap:8px}
+.feat__steps span{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:7px 13px;color:var(--bone2)}
+@media(max-width:820px){.feat{grid-template-columns:1fr}}
+.list{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:24px;align-items:baseline;padding:24px 4px;border-bottom:1px solid var(--line);position:relative;transition:padding .35s}
+.row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--terra);transition:width .45s cubic-bezier(.2,.7,.2,1);z-index:-1}
+.row:hover{padding-left:18px}
+.row:hover::before{width:100%}
+.row h4{font:400 clamp(22px,2.4vw,32px)/1.05 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.row h4 small{display:block;font:400 13.5px/1.4 var(--text);text-transform:none;color:var(--soft);margin-top:6px;letter-spacing:0}
+.row:hover h4 small{color:var(--bone2)}
+.row .min{font-size:13px;color:var(--soft);letter-spacing:.06em;white-space:nowrap}
+.row:hover .min{color:var(--bone2)}
+.row .eur{font:400 clamp(26px,2.6vw,36px)/1 var(--disp);min-width:2.6em;text-align:right}
+.grp{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);padding:40px 4px 12px}
+.menu__cta{margin-top:48px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.menu__cta p{font-size:13.5px;color:var(--soft);margin-left:8px}
+@media(max-width:560px){.row{grid-template-columns:1fr auto;gap:6px 16px}.row .min{grid-column:1;grid-row:2}.row .eur{grid-row:1/3;grid-column:2;align-self:center}}
+
+/* ===== ritual: horizontal ===== */
+.rit{height:400vh;background:var(--bg2)}
+.rit__in{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.rit__head{padding:0 var(--pad);margin-bottom:5vh;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.rit__bar{width:min(240px,30vw);height:2px;background:var(--line);position:relative;margin-bottom:12px}
+.rit__bar i{position:absolute;inset:0;background:var(--terra2);transform-origin:left;transform:scaleX(var(--p,0))}
+.track{display:flex;gap:clamp(16px,2vw,28px);padding:0 var(--pad);will-change:transform}
+.card{flex:0 0 clamp(270px,30vw,420px);height:clamp(340px,52vh,520px);border-radius:20px;border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;justify-content:space-between;background:var(--bg);position:relative;overflow:hidden}
+.card .n{font:400 clamp(90px,10vw,150px)/.8 var(--disp);color:transparent;-webkit-text-stroke:1.2px rgba(242,237,228,.35)}
+.card h3{font:400 34px/1 var(--disp);text-transform:uppercase;margin-bottom:10px}
+.card p{color:var(--soft);font-size:15.5px}
+.card .ic{position:absolute;right:24px;top:28px;width:46px;height:46px;color:var(--terra2)}
+.card--hot{background:linear-gradient(160deg,#3A1C11,#1C1210)}
+.card--hot .steam{position:absolute;inset:auto 0 30% 0;height:50%;pointer-events:none}
+.card--hot .steam i{position:absolute;bottom:0;width:60px;height:160px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,235,215,.16),transparent);filter:blur(10px);animation:steam 5s infinite ease-in}
+.card--hot .steam i:nth-child(1){left:20%}
+.card--hot .steam i:nth-child(2){left:45%;animation-delay:1.6s}
+.card--hot .steam i:nth-child(3){left:68%;animation-delay:3.2s}
+@keyframes steam{0%{transform:translateY(40px) scale(.6);opacity:0}30%{opacity:1}100%{transform:translateY(-140px) scale(1.4);opacity:0}}
+
+/* ===== rating ===== */
+.rate{padding:clamp(110px,14vw,200px) 0;text-align:center;overflow:hidden}
+.rate__big{font:400 clamp(170px,34vw,520px)/.78 var(--disp);color:var(--bone);position:relative;display:inline-block}
+.rate__big sup{font:italic 400 .16em var(--serif);color:var(--terra2);position:absolute;right:-.9em;top:.25em}
+.rate__stars{font-size:clamp(20px,2.6vw,32px);letter-spacing:.3em;color:var(--terra2);margin:28px 0 10px}
+.rate__sub{color:var(--soft)}
+.rate__sub b{color:var(--bone)}
+.words{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:56px auto 0;max-width:900px}
+.words span{border:1px solid var(--line);border-radius:99px;padding:10px 18px;font-size:15px;color:var(--bone2)}
+.words span b{font-weight:600;color:var(--terra2);margin-left:6px}
+.words + p{color:var(--soft);font-size:13px;margin-top:18px}
+
+/* ===== visit ===== */
+.visit{background:var(--bone);color:#141210;padding:clamp(100px,12vw,170px) 0}
+.visit .kick{color:var(--terra)}
+.visit__g{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(30px,5vw,80px);margin-top:40px;align-items:stretch}
+.visit h2{font:400 clamp(50px,7vw,110px)/.88 var(--disp);text-transform:uppercase}
+.addr{font-size:19px;margin:26px 0 8px}
+.near{color:#6A6258;font-size:15px}
+.hours{margin-top:38px;border-top:1px solid rgba(20,18,16,.16)}
+.hours div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(20,18,16,.16);font-size:16px}
+.hours div.today{color:var(--terra);font-weight:600}
+.hours div span:last-child{font-variant-numeric:tabular-nums}
+.open{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:14px;font-weight:600}
+.open i{width:9px;height:9px;border-radius:50%;background:#2E8B57;box-shadow:0 0 0 4px rgba(46,139,87,.18)}
+.open.closed i{background:#B23A2A;box-shadow:0 0 0 4px rgba(178,58,42,.18)}
+.map{border-radius:22px;overflow:hidden;min-height:420px;position:relative;background:#DDD5C7}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.05) sepia(.18)}
+.visit__b{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.visit .btn--o{border-color:rgba(20,18,16,.3);color:#141210}
+@media(max-width:860px){.visit__g{grid-template-columns:1fr}.map{min-height:340px}}
+
+/* ===== close ===== */
+.close{padding:clamp(120px,16vw,230px) 0 60px;text-align:center;position:relative;overflow:hidden}
+.close h2{font:400 clamp(64px,13vw,230px)/.82 var(--disp);text-transform:uppercase}
+.close h2 em{display:block;font:italic 400 .4em/1.2 var(--serif);text-transform:none;color:var(--terra2)}
+.close .btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:46px}
+.policy{max-width:640px;margin:70px auto 0;color:var(--soft);font-size:13px;border-top:1px solid var(--line);padding-top:22px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:60px var(--pad) 34px;color:var(--soft);font-size:13px;border-top:1px solid var(--line);margin-top:90px}
+.foot a:hover{color:var(--bone)}
+.credit{display:inline-flex;align-items:center;gap:7px}
+.credit b{color:var(--bone);font-weight:600}
+
+/* sticky mobile booking */
+.mbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:none;gap:8px;transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.mbar.on{transform:none}
+.mbar a{flex:1;justify-content:center;padding:16px 10px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.mbar .btn--o{background:var(--bg);flex:0 0 58px;padding:0}
+@media(max-width:700px){.mbar{display:flex}}
+
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  body::after{animation:none}
+  .hero{height:auto}.hero__in{position:relative}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="#top" aria-label="Terrá Barbearia"><small>BARBEARIA</small><b>TERRÁ</b></a>
+  <div class="nav__r">
+    <a href="#servicos" data-t="navS">Serviços</a>
+    <a href="#visita" data-t="navV">Visite-nos</a>
+    <a href="https://pt.zappysoftware.com/m/terrabarbearia" target="_blank" rel="noopener" data-t="navB">Marcar</a>
+    <button class="lang" id="lang" type="button">EN</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero__in">
+    <div class="hero__top"><span>Saldanha · Lisboa</span><span data-t="since">Corte · Barba · Navalha</span></div>
+    <div class="word" id="word" aria-hidden="true">
+      <div class="half half--top" id="hTop"><span>TERRÁ</span></div>
+      <div class="half half--bot" id="hBot"><span>TERRÁ</span></div>
+      <div class="blade" id="blade"><i></i></div>
+      <div class="gap" id="gap"><p data-t="tag">O refúgio <em>do seu estilo.</em></p>
+<div class="hero__cta" id="heroCta">
+      <a class="btn btn--t" href="https://pt.zappysoftware.com/m/terrabarbearia" target="_blank" rel="noopener"><span data-t="book">Marcar o meu corte</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn--o" href="#servicos" data-t="seeS">Ver preços</a>
+    </div>
+      </div>
+    </div>
+    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Terrá Barbearia — O refúgio do seu estilo. Barbearia no Saldanha, Lisboa.</h1>
+
+    <div class="hero__bot" id="heroBot">
+      <div class="stars"><b>5,0</b><div><i>★★★★★</i><small data-t="revs">559 avaliações no Google</small></div></div>
+      <div class="scrollcue" data-t="scroll">Deslize</div>
+    </div>
+  </div>
+</header>
+
+<!-- MANIFESTO -->
+<section class="mani">
+  <div class="wrap">
+    <div class="kick rv" data-t="k1">A casa</div>
+    <h2 class="mani__t rv"><span class="fill" data-t="m1">Corte nobre.</span><span data-t="m2">Toalha quente.</span><span class="fill" data-t="m3">Sem pressa.</span></h2>
+    <div class="mani__grid">
+      <div class="rv"><b>01</b><h3 data-t="g1h">O seu tempo</h3><p data-t="g1p">Marcação certa, cadeira à sua espera. Aqui não se fica uma hora na fila a olhar para o telemóvel.</p></div>
+      <div class="rv"><b>02</b><h3 data-t="g2h">O ofício</h3><p data-t="g2p">Tesoura, máquina e navalha. Barba feita à moda antiga, com toalha quente e acabamento ao detalhe.</p></div>
+      <div class="rv"><b>03</b><h3 data-t="g3h">O refúgio</h3><p data-t="g3p">Um espaço para desligar meia hora. Sai daqui com outro corte — e outra cara.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="servicos">
+  <div class="wrap">
+    <div class="menu__head">
+      <div><div class="kick rv" data-t="k2">Serviços & preços</div><h2 class="h2 rv" style="margin-top:22px" data-t="mh">A carta <em>da casa.</em></h2></div>
+      <p class="rv" data-t="mp">Preços reais, sem surpresas. Escolha, marque online em menos de um minuto e apareça.</p>
+    </div>
+
+    <div class="feat rv">
+      <div class="feat__l">
+        <span class="tag" data-t="ft">O mais pedido</span>
+        <h3 data-t="fh">O Ritual<br>completo</h3>
+        <p data-t="fp">Corte & style, barba de toalha quente e sobrancelha à navalha. Hora e meia só para si.</p>
+      </div>
+      <div class="feat__r">
+        <div class="feat__price">50€<small>· 90 min</small></div>
+        <div class="feat__steps"><span data-t="s1">Corte & style</span><span data-t="s2">Toalha quente</span><span data-t="s3">Navalha</span><span data-t="s4">Sobrancelha</span></div>
+        <a class="btn btn--t" style="align-self:flex-start" href="https://pt.zappysoftware.com/m/terrabarbearia" target="_blank" rel="noopener" data-t="fb">Marcar o Ritual</a>
+      </div>
+    </div>
+
+    <div class="list">
+      <div class="grp" data-t="gc">Cabelo</div>
+      <div class="row rv"><h4><span data-t="r1">Corte & Style</span><small data-t="r1s">Corte à tesoura ou máquina, lavagem e finalização</small></h4><span class="min">60 min</span><span class="eur">25€</span></div>
+      <div class="row rv"><h4><span data-t="r2">Corte & Style + Sobrancelha</span><small data-t="r2s">Com sobrancelha desenhada à navalha</small></h4><span class="min">60 min</span><span class="eur">32€</span></div>
+      <div class="row rv"><h4><span data-t="r3">Corte & Style + Barba</span><small data-t="r3s">Corte completo com barba de toalha quente</small></h4><span class="min">90 min</span><span class="eur">43€</span></div>
+      <div class="grp" data-t="gb">Barba</div>
+      <div class="row rv"><h4><span data-t="r4">Barba de toalha quente</span><small data-t="r4s">Toalha quente, navalha e hidratação</small></h4><span class="min">30 min</span><span class="eur">20€</span></div>
+      <div class="row rv"><h4><span data-t="r5">Barba + Sobrancelha</span><small data-t="r5s">Barba completa e sobrancelha à navalha</small></h4><span class="min">30 min</span><span class="eur">27€</span></div>
+      <div class="grp" data-t="gd">Detalhes</div>
+      <div class="row rv"><h4><span data-t="r6">Sobrancelha à navalha</span></h4><span class="min">10 min</span><span class="eur">7€</span></div>
+      <div class="row rv"><h4><span data-t="r7">Depilação de nariz com cera</span></h4><span class="min">10 min</span><span class="eur">7€</span></div>
+      <div class="row rv"><h4><span data-t="r8">Depilação de ouvido com cera</span></h4><span class="min">10 min</span><span class="eur">7€</span></div>
+    </div>
+    <div class="menu__cta rv">
+      <a class="btn btn--t" href="https://pt.zappysoftware.com/m/terrabarbearia" target="_blank" rel="noopener" data-t="book2">Marcar online</a>
+      <a class="btn btn--o" href="https://wa.me/351931782525" target="_blank" rel="noopener">WhatsApp</a>
+      <p data-t="mnote">Confirmação imediata · 24h por dia</p>
+    </div>
+  </div>
+</section>
+
+<!-- RITUAL (horizontal) -->
+<section class="rit" id="ritual">
+  <div class="rit__in">
+    <div class="rit__head">
+      <div><div class="kick" data-t="k3">O ritual da barba</div><h2 class="h2" style="margin-top:20px;font-size:clamp(48px,7vw,110px)" data-t="rh">Cinco passos. <em>Zero pressa.</em></h2></div>
+      <div class="rit__bar" id="ritBar"><i></i></div>
+    </div>
+    <div class="track" id="track">
+      <article class="card"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="18" r="8"/><path d="M8 42c2-9 9-14 16-14s14 5 16 14"/></svg><span class="n">01</span><div><h3 data-t="c1h">Conversa</h3><p data-t="c1p">Dois minutos para perceber o que quer — e o que lhe fica bem.</p></div></article>
+      <article class="card"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="13" cy="36" r="6"/><circle cx="35" cy="36" r="6"/><path d="M17 31 38 6M31 31 10 6"/></svg><span class="n">02</span><div><h3 data-t="c2h">Corte</h3><p data-t="c2p">Tesoura e máquina, com o tempo que o seu cabelo pede.</p></div></article>
+      <article class="card card--hot"><div class="steam"><i></i><i></i><i></i></div><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 8c-3 4 3 6 0 10M24 6c-3 4 3 6 0 10M32 8c-3 4 3 6 0 10"/><rect x="8" y="24" width="32" height="16" rx="4"/></svg><span class="n">03</span><div><h3 data-t="c3h">Toalha quente</h3><p data-t="c3p">Abre o poro, amacia a barba. O momento em que toda a gente fecha os olhos.</p></div></article>
+      <article class="card"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 30 34 10l8 4-26 22z"/><path d="M16 36l-4 6"/></svg><span class="n">04</span><div><h3 data-t="c4h">Navalha</h3><p data-t="c4p">Linhas limpas, contorno perfeito. Precisão que a máquina não dá.</p></div></article>
+      <article class="card"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M24 6l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z"/></svg><span class="n">05</span><div><h3 data-t="c5h">Finalização</h3><p data-t="c5p">Hidratação, styling e um último olhar ao espelho. Pronto.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- RATING -->
+<section class="rate">
+  <div class="wrap">
+    <div class="kick rv" style="justify-content:center" data-t="k4">O que dizem</div>
+    <div class="rate__big rv" style="margin-top:40px"><span id="cnt">0,0</span><sup>/5</sup></div>
+    <div class="rate__stars rv">★★★★★</div>
+    <p class="rate__sub rv" data-t="rs"><b>559 avaliações</b> no Google. Nenhuma abaixo da média.</p>
+    <div class="words rv">
+      <span data-t="w1">corte nobre<b>49</b></span><span data-t="w2">atendimento<b>17</b></span><span data-t="w3">equipa<b>14</b></span><span data-t="w4">certeza<b>10</b></span><span data-t="w5">espaço<b>7</b></span><span data-t="w6">toalhas<b>6</b></span><span data-t="w7">barba<b>5</b></span>
+    </div>
+    <p class="rv" data-t="wn">As palavras que mais se repetem nas avaliações do Google.</p>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visita">
+  <div class="wrap">
+    <div class="kick rv" data-t="k5">Visite-nos</div>
+    <div class="visit__g">
+      <div class="rv">
+        <h2 data-t="vh">Rua Visconde<br>de Santarém,<br>71B.</h2>
+        <p class="addr">1000-286 Lisboa</p>
+        <p class="near" data-t="near">A 3 minutos a pé do metro Saldanha e de Arroios.</p>
+        <div class="open" id="open"><i></i><span></span></div>
+        <div class="hours" id="hours"></div>
+        <div class="visit__b">
+          <a class="btn btn--t" href="https://maps.app.goo.gl/sXGY8Mukup2boUGL8" target="_blank" rel="noopener" data-t="dir">Como chegar</a>
+          <a class="btn btn--o" href="tel:+351931782525">+351 931 782 525</a>
+        </div>
+      </div>
+      <div class="map rv"><iframe title="Mapa Terrá Barbearia" loading="lazy" src="https://www.google.com/maps?q=Terr%C3%A1+Barbearia,+R.+Visc.+de+Santar%C3%A9m+71B,+1000-286+Lisboa&z=16&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section class="close">
+  <div class="wrap">
+    <h2 class="rv"><span data-t="ch">A cadeira<br>está livre.</span><em data-t="ce">E o seu estilo, à espera.</em></h2>
+    <div class="btns rv">
+      <a class="btn btn--t" href="https://pt.zappysoftware.com/m/terrabarbearia" target="_blank" rel="noopener" data-t="book3">Marcar agora</a>
+      <a class="btn btn--o" href="https://wa.me/351931782525" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn--o" href="https://www.instagram.com/aterrabarbearia/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <p class="policy rv" data-t="pol">Cancelamentos no próprio dia têm um custo de 50% do serviço; faltas sem aviso são cobradas na totalidade. Reagende quando quiser, com antecedência.</p>
+  </div>
+  <footer class="foot">
+    <span>© 2026 Terrá Barbearia · Lisboa</span>
+    <a class="credit" href="https://noqode.es" target="_blank" rel="noopener"><span data-t="cred">Demo criada por</span> <b>{noqode}</b></a>
+  </footer>
+</section>
+
+<div class="mbar" id="mbar">
+  <a class="btn btn--t" href="https://pt.zappysoftware.com/m/terrabarbearia" target="_blank" rel="noopener" data-t="book4">Marcar corte</a>
+  <a class="btn btn--o" href="https://wa.me/351931782525" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" style="width:22px;height:22px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2c.2-.6.2-1.1.2-1.2l-.6-.3z"/></svg></a>
+</div>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
+  var ease=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+  var seg=function(p,a,b){return clamp((p-a)/(b-a),0,1)};
+
+  /* --- hero: the razor cut --- */
+  var hero=document.getElementById('top'), top=document.getElementById('hTop'), bot=document.getElementById('hBot'),
+      blade=document.getElementById('blade'), gap=document.getElementById('gap'), cta=document.getElementById('heroCta'),
+      hb=document.getElementById('heroBot'), word=document.getElementById('word');
+  function heroFrame(){
+    var r=hero.getBoundingClientRect(), span=hero.offsetHeight-innerHeight;
+    var p = reduce?1:clamp(-r.top/span,0,1);
+    var cut=ease(seg(p,.04,.3)), open=ease(seg(p,.3,.62)), out=seg(p,.82,1);
+    var mob=innerWidth<700, tilt=(mob?1.6:3.2)*innerHeight/100;
+    var ang=Math.atan2(tilt*2, innerWidth)*180/Math.PI;
+    blade.style.transform='translateY(-1px) rotate('+(-ang)+'deg)';
+    blade.firstElementChild.style.setProperty('--b',cut);
+    blade.style.opacity = cut<1?1:Math.max(0,1-open*3);
+    var d=open*(mob?17:21)*innerHeight/100;
+    top.style.transform='translate('+(-open*2.2)+'vw,'+(-d)+'px) rotate('+(-open*1.2)+'deg)';
+    bot.style.transform='translate('+(open*2.2)+'vw,'+(d)+'px) rotate('+(open*1.2)+'deg)';
+    gap.style.opacity=seg(p,.42,.6);
+    gap.style.transform='translateY(-50%) scale('+(0.94+0.06*seg(p,.42,.62))+')';
+    var c=seg(p,.58,.74);
+    cta.style.opacity=c; cta.style.transform='translateY('+(16-16*c)+'px)';
+    cta.style.pointerEvents=c>.5?'auto':'none';
+    hb.style.opacity=1-seg(p,.05,.2)*0.0;
+    top.style.opacity=bot.style.opacity=1-out*0.8;
+  }
+
+  /* --- ritual: horizontal travel --- */
+  var rit=document.getElementById('ritual'), track=document.getElementById('track'), bar=document.getElementById('ritBar');
+  function ritFrame(){
+    if(innerWidth<0) return;
+    var r=rit.getBoundingClientRect(), span=rit.offsetHeight-innerHeight;
+    var p=clamp(-r.top/span,0,1);
+    var max=track.scrollWidth-innerWidth;
+    track.style.transform='translateX('+(-max*ease(p))+'px)';
+    bar.style.setProperty('--p',p);
+  }
+
+  /* --- mobile bar --- */
+  var mbar=document.getElementById('mbar'), visit=document.getElementById('visita');
+  function barFrame(){
+    var past = scrollY > hero.offsetHeight-innerHeight*0.6;
+    var nearEnd = (innerHeight+scrollY) > document.body.scrollHeight-500;
+    mbar.classList.toggle('on', past && !nearEnd);
+  }
+
+  var ticking=false;
+  function frame(){ticking=false;heroFrame();ritFrame();barFrame();}
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
+  addEventListener('resize',frame);
+  frame();
+
+  /* --- reveals --- */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=((i%4)*70)+'ms';io.observe(el)});
+
+  /* --- rating counter --- */
+  var cnt=document.getElementById('cnt'), done=false;
+  new IntersectionObserver(function(es,o){if(es[0].isIntersecting&&!done){done=true;o.disconnect();var t0=performance.now();
+    (function step(t){var k=clamp((t-t0)/1400,0,1);cnt.textContent=(5*ease(k)).toFixed(1).replace('.',lang==='pt'?',':'.');if(k<1)requestAnimationFrame(step)})(t0)}},{threshold:.5}).observe(cnt);
+
+  /* --- hours + open now (Lisbon time) --- */
+  var H=[null,[10,20],[10,20],[10,20],[10,20],[10,20],[9,15]]; // 0=Sun
+  var D={pt:['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']};
+  function lisbonNow(){var s=new Date().toLocaleString('en-US',{timeZone:'Europe/Lisbon'});return new Date(s)}
+  function renderHours(){
+    var now=lisbonNow(), d=now.getDay(), h=now.getHours()+now.getMinutes()/60, el=document.getElementById('hours'), html='';
+    [1,2,3,4,5,6,0].forEach(function(i){var x=H[i];html+='<div class="'+(i===d?'today':'')+'"><span>'+D[lang][i]+'</span><span>'+(x?(x[0]+':00 – '+x[1]+':00'):(lang==='pt'?'Fechado':'Closed'))+'</span></div>'});
+    el.innerHTML=html;
+    var t=H[d], isOpen=t&&h>=t[0]&&h<t[1], o=document.getElementById('open');
+    o.classList.toggle('closed',!isOpen);
+    o.querySelector('span').textContent= isOpen ? (lang==='pt'?'Aberto agora · fecha às '+t[1]+':00':'Open now · closes at '+t[1]+':00') : (lang==='pt'?'Fechado agora':'Closed now');
+  }
+
+  /* --- i18n --- */
+  var EN={navS:'Services',navV:'Visit',navB:'Book',since:'Cut · Beard · Razor',tag:'Your style\'s <em>refuge.</em>',book:'Book my cut',seeS:'See prices',revs:'559 Google reviews',scroll:'Scroll',
+    k1:'The house',m1:'A proper cut.',m2:'Hot towel.',m3:'No rush.',g1h:'Your time',g1p:'A real appointment, a chair waiting for you. No sitting in line for an hour scrolling your phone.',g2h:'The craft',g2p:'Scissors, clippers and a straight razor. Old-school hot-towel shaves, finished to the detail.',g3h:'The refuge',g3p:'Half an hour to switch off. You walk out with a new cut — and a new face.',
+    k2:'Services & prices',mh:'The house <em>menu.</em>',mp:'Real prices, no surprises. Pick one, book online in under a minute and show up.',ft:'Most booked',fh:'The full<br>Ritual',fp:'Haircut & style, hot-towel shave and razor eyebrow. An hour and a half just for you.',s1:'Haircut & style',s2:'Hot towel',s3:'Straight razor',s4:'Eyebrow',fb:'Book the Ritual',
+    gc:'Hair',r1:'Haircut & Style',r1s:'Scissors or clippers, wash and finish',r2:'Haircut & Style + Eyebrow',r2s:'With razor-shaped eyebrow',r3:'Haircut & Style + Beard',r3s:'Full haircut with hot-towel shave',gb:'Beard',r4:'Hot-towel shave',r4s:'Hot towel, straight razor and moisturising',r5:'Beard + Eyebrow',r5s:'Full beard and razor eyebrow',gd:'Details',r6:'Razor eyebrow',r7:'Nose waxing',r8:'Ear waxing',book2:'Book online',mnote:'Instant confirmation · 24/7',
+    k3:'The beard ritual',rh:'Five steps. <em>Zero rush.</em>',c1h:'Talk',c1p:'Two minutes to understand what you want — and what suits you.',c2h:'Cut',c2p:'Scissors and clippers, with the time your hair needs.',c3h:'Hot towel',c3p:'Opens the pores, softens the beard. The moment everyone closes their eyes.',c4h:'Razor',c4p:'Clean lines, perfect contour. Precision clippers can\'t give.',c5h:'Finish',c5p:'Moisturiser, styling and one last look in the mirror. Done.',
+    k4:'What they say',rs:'<b>559 reviews</b> on Google. Not one below the average.',w1:'proper cut<b>49</b>',w2:'service<b>17</b>',w3:'team<b>14</b>',w4:'precision<b>10</b>',w5:'space<b>7</b>',w6:'towels<b>6</b>',w7:'beard<b>5</b>',wn:'The words that come up most in Google reviews.',
+    k5:'Visit us',vh:'Rua Visconde<br>de Santarém,<br>71B.',near:'3 minutes\' walk from Saldanha and Arroios metro.',dir:'Get directions',
+    ch:'The chair<br>is free.',ce:'And your style is waiting.',book3:'Book now',book4:'Book a cut',pol:'Same-day cancellations are charged 50% of the service; no-shows are charged in full. Reschedule any time, in advance.',cred:'Demo made by'};
+  var PT={}; document.querySelectorAll('[data-t]').forEach(function(el){PT[el.dataset.t]=el.innerHTML});
+  var lang='pt';
+  function setLang(l){lang=l;var T=l==='pt'?PT:EN;document.documentElement.lang=l==='pt'?'pt-PT':'en';
+    document.querySelectorAll('[data-t]').forEach(function(el){if(T[el.dataset.t]!=null)el.innerHTML=T[el.dataset.t]});
+    document.getElementById('lang').textContent=l==='pt'?'EN':'PT';
+    if(done)cnt.textContent=l==='pt'?'5,0':'5.0';
+    renderHours();}
+  document.getElementById('lang').addEventListener('click',function(){setLang(lang==='pt'?'en':'pt')});
+  /* the rate sub line contains <b>; seed PT with it */
+  setLang('pt');
+})();
+</script>
+</body>
+</html>
