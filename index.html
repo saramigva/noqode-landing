@@ -37,6 +37,7 @@
     padding: 8px 12px; border-radius: 999px; cursor: pointer; transition: background-color .15s var(--ease), color .15s var(--ease); }
   .lang button[aria-pressed="true"] { background: var(--sc-ink); color: var(--sc-canvas); }
   .lang button:active { transform: scale(.97); }
+  .mark__b { color: #8F8BFF; font-weight: 400; margin: 0 .12em; }
   .mark { position: fixed; z-index: 60; top: 16px; left: var(--g); padding: 9px 14px; border-radius: 999px; background: rgba(14,14,23,.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 0 0 1px rgba(241,239,234,.1); font: 700 15px/1 var(--sc-font-display); font-stretch: 110%; letter-spacing: -.01em; text-decoration: none;
     opacity: var(--mark-o, 0); transition: opacity .3s var(--ease); }
 
@@ -194,7 +195,7 @@
 </head>
 <body>
 <a class="skip" href="#demo" data-i18n="skip">Ir al formulario</a>
-<a class="mark" href="#top" aria-label="Noqode">noqode</a>
+<a class="mark" href="#top" aria-label="Noqode"><span class="mark__b" aria-hidden="true">{</span>noqode<span class="mark__b" aria-hidden="true">}</span></a>
 <div class="lang" role="group" aria-label="Idioma / Língua">
   <button type="button" data-lang="es" aria-pressed="true">ES</button>
   <button type="button" data-lang="pt" aria-pressed="false">PT</button>
