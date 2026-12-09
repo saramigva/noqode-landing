@@ -22,7 +22,9 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0B0C" media="(prefers-color-scheme: dark)">
+<meta property="og:image:alt" content="Noqode: Tu web, antes de pagarla.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,900&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet">
@@ -575,6 +577,18 @@
   function cl(v) { return Math.max(0, Math.min(1, v)); }
   function ez(v) { return v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; }
 
+  // the photo in the example site follows the kind of business the visitor types
+  var PICS = [
+    ['cafe', /caf[eé]|bar\b|pastel|padar|panad|confeit|coffee|brunch|tea\b/i],
+    ['salon', /peluq|cabel|barb|hair|estilis|cortes/i],
+    ['estetica', /est[eé]tic|beaut|bellez|belez|spa\b|u[ñn]as|unhas|nail|cl[ií]nic|fisio|masaj|massag|dent|nutri|osteo|depil|laser|tattoo|tatu/i],
+    ['restaurante', /restau|tasca|tabern|cervec|marisq|pizz|comida|cocina|cozinh|churras|grill|sushi|bistr|bodega|asador|food/i]
+  ];
+  function pickPic() {
+    var k = 'tienda';
+    if (!name) k = 'cafe'; else for (var i = 0; i < PICS.length; i++) if (PICS[i][1].test(name)) { k = PICS[i][0]; break; }
+    root0.style.setProperty('--pic', 'url(assets/' + k + '.webp)');
+  }
   function render() {
     var d = T[lang];
     document.documentElement.lang = lang === 'pt' ? 'pt-PT' : 'es';
@@ -590,6 +604,7 @@
     document.querySelectorAll('[data-i18n-ph]').forEach(function (el) { el.placeholder = d[el.getAttribute('data-i18n-ph')]; });
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     document.querySelectorAll('.nm').forEach(function (el) { el.textContent = name || 'Café Lusitano'; });
+    pickPic();
     document.querySelector('.url').textContent = slug(name) + (lang === 'pt' ? '.pt' : '.es');
     document.querySelectorAll('.act').forEach(function (a) { a.querySelector('.L').setAttribute('data-vs', '↓ ' + d.vs[a.id]); });
     var wa = document.getElementById('wa'), wt = lang === 'pt'
@@ -714,6 +729,7 @@
     btn.disabled = false;
   });
 
+  ['cafe', 'salon', 'estetica', 'restaurante', 'tienda'].forEach(function (k) { var im = new Image(); im.src = 'assets/' + k + '.webp'; });
   render(); build(); requestAnimationFrame(frame);
 })();
 </script>
