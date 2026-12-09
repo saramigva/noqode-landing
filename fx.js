@@ -46,9 +46,9 @@
     'void main(){',
     ' vec2 d=gl_PointCoord-0.5; float r=length(d); if(r>0.5) discard;',
     ' float a=smoothstep(0.5,0.0,r); a*=a;',
-    ' vec3 c1=vec3(0.07,0.08,0.09), c2=vec3(0.04,0.30,0.26), c3=vec3(0.06,0.48,0.40);',
+    ' vec3 c1=vec3(0.07,0.08,0.09), c2=vec3(0.10,0.16,0.32), c3=vec3(0.20,0.30,0.55);',
     ' vec3 col=vSeed<0.55?mix(c1,c2,vSeed/0.55):mix(c2,c3,(vSeed-0.55)/0.45);',
-    ' if(vSeed>0.982) col=vec3(1.0,0.42,0.29);',
+    ' if(vSeed>0.982) col=vec3(0.78,0.33,0.24);',
     ' float al=min(a*vA*0.9,1.0); gl_FragColor=vec4(col*al,al);',
     '}'].join('\n')));
   gl.linkProgram(prog); gl.useProgram(prog);
