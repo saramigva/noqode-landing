@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="noqode-version" content="v11">
+<meta name="noqode-version" content="v12">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Noqode · Tu web, antes de pagarla</title>
 <meta name="description" content="Te hago la demo de la web de tu negocio gratis. Si te gusta, es tuya desde 49 €. España y Portugal.">
@@ -240,8 +240,21 @@
   .gone { position: absolute; inset: 0; z-index: 1; background: var(--today); clip-path: inset(0 calc(100% - var(--g2, 30) * 1%) 0 0); display: flex; align-items: center; padding: 0 var(--g); }
   .gone p { margin: 0; font: 600 clamp(2rem, 3.6vw, 3.8rem)/.95 var(--disp); letter-spacing: -.05em; color: var(--today-soft); }
 
+
+  /* ---------- who ---------- */
+  .who { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 50px clamp(40px, 6vw, 110px); align-items: center; padding: clamp(100px, 16vh, 170px) var(--g) clamp(40px, 6vh, 70px); }
+  .who__pic { margin: 0; width: min(100%, 440px); justify-self: end; }
+  .who__pic img { width: 100%; height: auto; max-height: 76vh; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 25%; border-radius: clamp(18px, 2vw, 28px); }
+  .who__txt .lbl { color: var(--soft); }
+  .who h2 { font-size: clamp(3.4rem, 8vw, 8.4rem); margin-bottom: 28px; }
+  .who__lead { margin: 0 0 18px; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.55; color: var(--soft); max-width: 40ch; }
+  .who__sign { margin: 0 0 34px; font: 700 clamp(1.5rem, 2.4vw, 2.4rem)/1.08 var(--disp); letter-spacing: -.04em; max-width: 20ch; }
+  .who__facts { margin: 0 0 36px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; border-top: 1px solid var(--line); padding-top: 22px; max-width: 640px; }
+  .who__facts dt { font: 700 clamp(1.8rem, 2.6vw, 2.6rem)/1 var(--disp); letter-spacing: -.05em; margin-bottom: 8px; }
+  .who__facts dd { margin: 0; font-size: 14px; color: var(--soft); line-height: 1.4; }
+
   /* ---------- close ---------- */
-  .close { padding: clamp(100px, 16vh, 170px) var(--g) 50px; }
+  .close { padding: clamp(70px, 11vh, 120px) var(--g) 50px; }
   .close__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 40px 80px; }
   .close .d { font-size: clamp(2.6rem, 5vw, 5rem); margin-bottom: 18px; }
   .close .lead { margin: 0; color: var(--soft); max-width: 32ch; }
@@ -301,6 +314,7 @@
     .full__pic { margin: 22px var(--g) 100px; }
     .stamp { white-space: normal; text-align: center; width: calc(100% - 2 * var(--g) - 70px); left: var(--g); translate: none; bottom: 24px; font-size: 13px; }
     .sara { flex-direction: column; align-items: flex-start; } .sara img { width: 120px; }
+    .who { grid-template-columns: 1fr; padding-top: 90px; gap: 30px; } .who__pic { width: 200px; justify-self: start; } .who__facts { grid-template-columns: 1fr 1fr 1fr; gap: 12px; } .who__facts dd { font-size: 12.5px; }
     .close__grid { grid-template-columns: 1fr; }
     #lead { grid-template-columns: 1fr; }
   }
@@ -458,10 +472,6 @@
         <button type="button" aria-pressed="true" data-w="0">Stoporosis</button><button type="button" aria-pressed="false" data-w="1">UGC Creators</button>
         <a id="wlink" href="https://stoporosis.es" target="_blank" rel="noopener" data-i18n="seeLive">Verla en vivo ↗</a>
       </div>
-      <div class="sara rise">
-        <img src="assets/sara.webp" width="800" height="1000" alt="Sara, de Noqode" loading="lazy">
-        <p data-i18n="sara"><b>Soy Sara.</b> Sé lo que cuesta sacar tiempo para la web cuando estás atendiendo tu negocio. He trabajado en proyectos de tecnología para más de 70 clientes, en Accenture y ahora en Cognizant, y he aprendido algo sencillo: todo sale mejor cuando hablas con quien lo hace. Por eso tu web la hago yo, y te contesto yo.</p>
-      </div>
     </div></div>
   </section>
 </main>
@@ -490,6 +500,23 @@
       <div class="full__pic"></div>
     </div>
     <p class="stamp" id="stamp" data-i18n="stamp">Esta podría ser tu portada. Gratis hasta que te guste.</p>
+  </div>
+</section>
+
+<!-- who: the person behind it, right before the ask -->
+<section class="who" id="sara">
+  <figure class="who__pic"><img src="assets/sara.webp" width="800" height="1000" alt="Sara, de Noqode" loading="lazy"></figure>
+  <div class="who__txt">
+    <p class="lbl" data-i18n="whoK">Quién está detrás</p>
+    <h2 class="d" data-i18n="whoH">Soy Sara.</h2>
+    <p class="who__lead" data-i18n="who1">Sé lo que cuesta sacar tiempo para la web cuando estás atendiendo tu negocio. He trabajado en proyectos de tecnología para más de 70 clientes, en Accenture y ahora en Cognizant, y he aprendido algo sencillo: todo sale mejor cuando hablas con quien lo hace.</p>
+    <p class="who__sign" data-i18n="who2">Por eso tu web la hago yo, y te contesto yo.</p>
+    <dl class="who__facts">
+      <div><dt>+70</dt><dd data-i18n="f1">clientes en proyectos de tecnología</dd></div>
+      <div><dt>4</dt><dd data-i18n="f2">idiomas: español, català, português, English</dd></div>
+      <div><dt>24 h</dt><dd data-i18n="f3">máximo para responderte</dd></div>
+    </dl>
+    <a class="btn" href="#demo" data-i18n="whoCta">Escríbeme</a>
   </div>
 </section>
 
@@ -546,6 +573,7 @@
       perMonth: '€/mes', p3b: 'Mantenimiento, opcional', p3: 'Hosting y cambios pequeños. Sin permanencia.', launch: 'Precio para los 10 primeros negocios. Después, desde 290 €.', fine: 'Pago único. El dominio va aparte (unos 10–15 € al año).',
       a4L: 'Lo que haces tú:', a4Lp: 'Decirme cómo se llama tu negocio y a qué te dedicas.', mins: 'minutos',
       a4R: 'Lo que hago yo: todo lo demás.', m1: 'Diseño', m2: 'Textos', m3: 'Fotos', m4: 'Versión móvil', m5: 'Reservas', m6: 'Dominio y publicación', seeLive: 'Verla en vivo ↗',
+      whoK: 'Quién está detrás', whoH: 'Soy Sara.', who1: 'Sé lo que cuesta sacar tiempo para la web cuando estás atendiendo tu negocio. He trabajado en proyectos de tecnología para más de 70 clientes, en Accenture y ahora en Cognizant, y he aprendido algo sencillo: todo sale mejor cuando hablas con quien lo hace.', who2: 'Por eso tu web la hago yo, y te contesto yo.', f1: 'clientes en proyectos de tecnología', f2: 'idiomas: español, català, português, English', f3: 'máximo para responderte', whoCta: 'Escríbeme',
       sara: '<b>Soy Sara.</b> Sé lo que cuesta sacar tiempo para la web cuando estás atendiendo tu negocio. He trabajado en proyectos de tecnología para más de 70 clientes, en Accenture y ahora en Cognizant, y he aprendido algo sencillo: todo sale mejor cuando hablas con quien lo hace. Por eso tu web la hago yo, y te contesto yo.',
       gone: 'Hoy.', n1: 'Servicios', n2: 'Precios', n3: 'Contacto', fullK: 'Bienvenidos', fullP: 'Reserva en un minuto, mira precios y escríbenos por WhatsApp. Estamos a dos pasos.',
       stamp: 'Esta podría ser tu portada. Gratis hasta que te guste.', stampN: 'Esta podría ser la portada de {n}. Gratis hasta que te guste.',
@@ -573,6 +601,7 @@
       perMonth: '€/mês', p3b: 'Manutenção, opcional', p3: 'Alojamento e pequenas alterações. Sem fidelização.', launch: 'Preço para os 10 primeiros negócios. Depois, a partir de 290 €.', fine: 'Pagamento único. O domínio é à parte (cerca de 10–15 € por ano).',
       a4L: 'O que fazes tu:', a4Lp: 'Dizer-me como se chama o teu negócio e o que fazes.', mins: 'minutos',
       a4R: 'O que faço eu: tudo o resto.', m1: 'Design', m2: 'Textos', m3: 'Fotos', m4: 'Versão telemóvel', m5: 'Marcações', m6: 'Domínio e publicação', seeLive: 'Ver ao vivo ↗',
+      whoK: 'Quem está por trás', whoH: 'Sou a Sara.', who1: 'Sei o que custa arranjar tempo para o site quando estás a tratar do teu negócio. Trabalhei em projetos de tecnologia para mais de 70 clientes, na Accenture e agora na Cognizant, e aprendi uma coisa simples: tudo corre melhor quando falas com quem o faz.', who2: 'Por isso o teu site faço-o eu, e respondo-te eu.', f1: 'clientes em projetos de tecnologia', f2: 'línguas: español, català, português, English', f3: 'no máximo para te responder', whoCta: 'Escreve-me',
       sara: '<b>Sou a Sara.</b> Sei o que custa arranjar tempo para o site quando estás a tratar do teu negócio. Trabalhei em projetos de tecnologia para mais de 70 clientes, na Accenture e agora na Cognizant, e aprendi uma coisa simples: tudo corre melhor quando falas com quem o faz. Por isso o teu site faço-o eu, e respondo-te eu.',
       gone: 'Hoje.', n1: 'Serviços', n2: 'Preços', n3: 'Contacto', fullK: 'Bem-vindos', fullP: 'Marca em um minuto, vê preços e fala connosco por WhatsApp. Estamos aqui ao lado.',
       stamp: 'Esta podia ser a tua página inicial. Grátis até gostares.', stampN: 'Esta podia ser a página de {n}. Grátis até gostares.',
