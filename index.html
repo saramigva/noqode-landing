@@ -215,6 +215,9 @@
   .grow { position: relative; z-index: 2; width: clamp(220px, 19vw, 300px); aspect-ratio: 9/19; border-radius: 40px; padding: 9px; background: #111; will-change: transform; }
   .full { position: absolute; inset: 0; z-index: 3; background: #F5EFE7; color: #2B211B; opacity: 0; pointer-events: none; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
   .full.on { pointer-events: auto; }
+  .frame { display: none; }
+  .inpeak .logo, .inpeak .lang, .inpeak body::before { opacity: 0; pointer-events: none; }
+  .logo, .lang { transition: opacity .35s var(--ease); }
   .full__nav { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 18px var(--g) 18px calc(var(--g) + 120px); font-size: 14px; color: #8A7A6C; }
   .full__nav b { font: 500 22px/1 var(--client); color: #2B211B; }
   .full__nav nav { display: flex; gap: 26px; margin-right: 120px; }
@@ -277,7 +280,12 @@
     .browser__body { grid-template-columns: 1fr; padding: 18px; }
     .price { grid-template-columns: minmax(0, 130px) 1fr; }
     .work { height: 64vw; }
-    .peak { height: 260vh; }
+    .peak { height: 280vh; }
+    .grow { display: none; }
+    .full { opacity: 1; will-change: transform; }
+    .frame { display: block; position: absolute; z-index: 4; left: 0; top: 0; border: 9px solid #111; pointer-events: none; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); }
+    .frame::before { content: ""; position: absolute; top: 10px; left: 50%; translate: -50% 0; width: 30%; height: 22px; border-radius: 99px; background: #111; }
+    body::before { transition: opacity .35s var(--ease); }
     .gone { display: none; }
     .full { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
     .full__nav nav { display: none; }
@@ -461,6 +469,7 @@
         <div class="s-list"><div><span data-i18n="sL1">Servicios y precios</span><i>→</i></div><div><span data-i18n="sL2">Opiniones en Google</span><i>4,6 ★</i></div></div>
       </div>
     </div>
+    <div class="frame" id="frame" aria-hidden="true"></div>
     <div class="full" id="full">
       <div class="full__nav"><b class="nm">Café Lusitano</b><nav><span data-i18n="n1">Servicios</span><span data-i18n="n2">Precios</span><span data-i18n="n3">Contacto</span></nav></div>
       <div class="full__copy">
@@ -683,19 +692,38 @@
 
   // ---- PEAK: "today" collapses, the phone grows to the screen, your site is all there is ----
   var peak = document.getElementById('peak'), grow = document.getElementById('grow'), full = document.getElementById('full'), stamp = document.getElementById('stamp');
+  var frameEl = document.getElementById('frame');
   function peakFrame() {
     var r = peak.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) return;
+    if (r.bottom < 0 || r.top > innerHeight) { root.classList.remove('inpeak'); return; }
     var p = cl(-r.top / (r.height - innerHeight));
     var sweep = ez(cl(p / .18));
     peak.style.setProperty('--g2', (32 * (1 - sweep)).toFixed(2));
+    if (small()) {
+      // phone: the real site sits behind a phone-shaped window that opens to the whole screen
+      var W = innerWidth, H = innerHeight, s0 = Math.min(.66, (H * .74) / H, 300 / W);
+      var g = ez(cl((p - .08) / .55)), k = s0 + (1 - s0) * g, rad = 40 * (1 - g);
+      var w = W * k, h = H * k, x = (W - w) / 2, y = (H - h) / 2;
+      full.style.transformOrigin = '50% 50%';
+      full.style.transform = g >= 1 ? 'none' : 'scale(' + k.toFixed(4) + ')';
+      full.style.borderRadius = (rad / k).toFixed(1) + 'px';
+      full.style.overflow = 'hidden';
+      full.style.opacity = 1;
+      frameEl.style.cssText = 'width:' + (w + 18) + 'px;height:' + (h + 18) + 'px;transform:translate(' + (x - 9) + 'px,' + (y - 9) + 'px);border-radius:' + (rad + 9) + 'px;opacity:' + (1 - cl((g - .8) / .2));
+      full.classList.toggle('on', g > .98);
+      root.classList.toggle('inpeak', g > .5 && p < .995);
+      stamp.classList.toggle('on', p > .7 && p < .995);
+      return;
+    }
+    full.style.clipPath = ''; full.style.transform = ''; full.style.borderRadius = '';
     var gp = ez(cl((p - .12) / .48));
     var S = Math.max(innerWidth / grow.offsetWidth, innerHeight / grow.offsetHeight) * 1.04;
-    grow.style.transform = 'translateX(' + ((small() ? 0 : 16) * (1 - sweep)) + 'vw) scale(' + (1 + (S - 1) * gp) + ')';
+    grow.style.transform = 'translateX(' + (16 * (1 - sweep)) + 'vw) scale(' + (1 + (S - 1) * gp) + ')';
     grow.style.borderRadius = (40 * (1 - gp)) + 'px';
     var f = cl((p - .6) / .05);
     grow.style.opacity = 1 - f;
     full.style.opacity = f; full.classList.toggle('on', f > .9);
+    root.classList.toggle('inpeak', f > .5 && p < .995);
     stamp.classList.toggle('on', p > .72 && p < .995);
   }
 
