@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inauto Rent a Car · Alquiler de coches en Puerto Rico, Gran Canaria</title>
+<meta name="claude:search" content="Website demo for a small car rental company on a sunny island, built as a working booking request tool. The visitor picks a car group, number of days, delivery point and extras, and a chat bubble composes the request live, then sends it as a WhatsApp message. Clean light app interface with a sun-yellow accent.">
+<meta name="description" content="Alquiler de coches en Puerto Rico, Gran Canaria. Seguro completo, kilometraje ilimitado y sin depósito. Pide tu coche por WhatsApp al 669 306 411.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23F2B705'/><path d='M7 19h18l-2-6H9z' fill='%23132A33'/><circle cx='11' cy='21' r='2.5' fill='%23132A33'/><circle cx='21' cy='21' r='2.5' fill='%23132A33'/></svg>">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  @font-face { font-family: "Inter"; src: url(fonts/inter-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url(fonts/inter-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url(fonts/inter-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url(fonts/inter-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Mono"; src: url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+
+  :root {
+    --sc-canvas: #E9EEEC; --sc-surface: #FFFFFF; --sc-ink: #132A33; --sc-ink-soft: #4D6168;
+    --sc-accent: #F2B705; --sc-accent-ink: #132A33;
+    --sc-font-display: "Inter", system-ui, sans-serif; --sc-font-text: "Inter", system-ui, sans-serif;
+    --wa: #1A8D4A; --line: #DCE3E1; --sel: #FFF4CC;
+  }
+  body { font-size: 15px; }
+  .mono { font-family: "Mono", ui-monospace, monospace; font-size: 12px; letter-spacing: 0.02em; }
+  button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--sc-ink); outline-offset: 2px; }
+
+  /* ── The surface: the page is the booking tool ───────── */
+  .app [data-sc-stage] { padding: clamp(12px, 2vw, 24px); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  .win, .body, .panel, .titlebar { min-width: 0; }
+  .win { background: var(--sc-surface); border-radius: 14px; box-shadow: var(--sc-e3), 0 0 0 1px var(--line); display: grid; grid-template-rows: auto auto 1fr auto; overflow: hidden; min-height: 0; }
+  .prog { height: 3px; background: var(--line); }
+  .prog i { display: block; height: 100%; width: calc(var(--sc-p, 0) * 100%); background: var(--sc-accent); }
+  .titlebar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 18px; border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand .logo { width: 28px; height: 28px; border-radius: 7px; background: var(--sc-accent); display: grid; place-items: center; flex: none; }
+  .brand h1 { font-size: 15px; font-weight: 600; margin: 0; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand h1 span { color: var(--sc-ink-soft); font-weight: 400; }
+  .status { display: flex; align-items: center; gap: 8px; color: var(--sc-ink-soft); white-space: nowrap; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #9AA7AB; }
+  .dot.on { background: var(--wa); box-shadow: 0 0 0 3px rgb(26 141 74 / 0.18); }
+
+  .body { display: grid; grid-template-columns: 200px minmax(0, 1fr) 320px; min-height: 0; }
+  .steps { border-right: 1px solid var(--line); padding: 14px 10px; margin: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+  .steps a { display: grid; grid-template-columns: 26px 1fr; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; color: var(--sc-ink-soft); text-decoration: none; font-weight: 500; }
+  .steps a .n { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid currentColor; display: grid; place-items: center; font-size: 11px; font-weight: 600; }
+  .steps a:hover { background: #F3F6F5; color: var(--sc-ink); }
+  .steps a[aria-current="step"] { background: var(--sel); color: var(--sc-ink); }
+  .steps a[aria-current="step"] .n { background: var(--sc-ink); border-color: var(--sc-ink); color: #fff; }
+  .steps a.done .n { background: var(--sc-accent); border-color: var(--sc-accent); color: var(--sc-ink); }
+  .steps .sep { flex: 1; }
+  .steps .help { padding: 10px; color: var(--sc-ink-soft); font-size: 12px; line-height: 1.5; }
+  .steps .help a { display: inline; padding: 0; color: var(--sc-ink); text-decoration: underline; }
+
+  .panel { position: relative; min-height: 0; overflow: hidden; }
+  .pane { position: absolute; inset: 0; padding: 22px 26px; overflow: auto; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 220ms var(--sc-ease-out), transform 220ms var(--sc-ease-out), visibility 0s 220ms; }
+  .pane.on { opacity: 1; visibility: visible; transform: none; transition: opacity 220ms var(--sc-ease-out), transform 220ms var(--sc-ease-out); }
+  .pane h2 { font-size: 22px; letter-spacing: -0.02em; margin: 0 0 4px; font-weight: 700; }
+  .pane > p { margin: 0 0 18px; color: var(--sc-ink-soft); max-width: 52ch; }
+
+  .cars { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+  .car { text-align: left; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 12px; cursor: pointer; display: grid; gap: 6px; transition: border-color 140ms, background-color 140ms, transform 120ms; }
+  .car:hover { border-color: #A9B8B4; }
+  .car:active { transform: scale(0.98); }
+  .car[aria-pressed="true"] { border-color: var(--sc-ink); background: var(--sel); }
+  .car svg { width: 100%; height: 44px; }
+  .car b { font-size: 14px; }
+  .car .mono { color: var(--sc-ink-soft); }
+
+  .stepper { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .stepper button { width: 48px; height: 48px; background: #F3F6F5; border: 0; cursor: pointer; font-size: 20px; }
+  .stepper button:hover { background: #E6ECEA; }
+  .stepper output { min-width: 90px; text-align: center; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .note { margin-top: 14px; padding: 10px 12px; border-radius: 8px; background: #F3F6F5; color: var(--sc-ink-soft); font-size: 13px; max-width: 52ch; }
+  .note.warn { background: #FFF1E0; color: #7A4300; }
+
+  .opts { display: grid; gap: 8px; max-width: 560px; }
+  .opt { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 10px; cursor: pointer; }
+  .opt:has(input:checked) { border-color: var(--sc-ink); background: var(--sel); }
+  .opt input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--sc-ink); }
+  .opt b { display: block; font-weight: 600; }
+  .opt small { color: var(--sc-ink-soft); }
+  .group-label { font-weight: 600; margin: 18px 0 8px; }
+
+  .chat { border-left: 1px solid var(--line); background: #EFEAE2; display: grid; grid-template-rows: auto 1fr auto; min-height: 0; }
+  .chat header { padding: 12px 14px; background: #F7F5F1; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 10px; }
+  .chat header .av { width: 30px; height: 30px; border-radius: 50%; background: var(--sc-accent); display: grid; place-items: center; font-weight: 700; font-size: 12px; }
+  .chat header b { display: block; font-size: 13px; } .chat header small { color: var(--sc-ink-soft); font-size: 12px; }
+  .thread { padding: 14px; overflow: auto; display: flex; flex-direction: column; justify-content: flex-end; }
+  .bubble { align-self: flex-end; max-width: 100%; background: #D9FDD3; border-radius: 10px 10px 2px 10px; padding: 10px 12px; box-shadow: 0 1px 1px rgb(0 0 0 / 0.08); font-size: 13.5px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .bubble .ln { display: block; }
+  .bubble .ln.new { animation: typein 420ms var(--sc-ease-out); }
+  .bubble .blank { color: #6B7F76; }
+  @keyframes typein { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  .chat footer { padding: 10px 14px; color: var(--sc-ink-soft); font-size: 12px; border-top: 1px solid var(--line); background: #F7F5F1; }
+
+  .incl { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 10px 18px; border-top: 1px solid var(--line); color: var(--sc-ink-soft); font-size: 13px; }
+  .incl b { color: var(--sc-ink); font-weight: 600; }
+  .incl span::before { content: "✓ "; color: var(--wa); font-weight: 700; }
+
+  /* ── 5 · Enviar: the actual input ───────────────────── */
+  .enviar { padding: 56px clamp(12px, 2vw, 24px) 40px; }
+  .form { max-width: 880px; margin: 0 auto; background: var(--sc-surface); border-radius: 14px; box-shadow: var(--sc-e2), 0 0 0 1px var(--line); padding: clamp(20px, 3vw, 32px); }
+  .form h2 { margin: 0 0 4px; font-size: 24px; letter-spacing: -0.02em; }
+  .form > p { margin: 0 0 22px; color: var(--sc-ink-soft); }
+  .fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  label.f { display: grid; gap: 6px; font-weight: 500; font-size: 13px; }
+  label.f input { height: 46px; border: 1.5px solid var(--line); border-radius: 9px; padding: 0 12px; font-size: 16px; background: #fff; }
+  label.f input:focus { border-color: var(--sc-ink); outline: none; }
+  .send { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+  .btn-wa { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px; border-radius: 10px; background: var(--wa); color: #fff; font-weight: 600; text-decoration: none; border: 0; cursor: pointer; font-size: 16px; transition: background-color 140ms, transform 120ms; }
+  .btn-wa:hover { background: #157A3F; } .btn-wa:active { transform: scale(0.98); }
+  .send small { color: var(--sc-ink-soft); max-width: 46ch; }
+  .contact { max-width: 880px; margin: 22px auto 0; display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--sc-ink-soft); font-size: 13px; }
+  .contact a { color: var(--sc-ink); }
+  .foot { max-width: 880px; margin: 26px auto 0; color: var(--sc-ink-soft); font-size: 12px; }
+  .foot a { color: var(--sc-ink-soft); }
+
+  @media (max-width: 980px) {
+    .body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; }
+    .steps { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 8px; scrollbar-width: none; }
+    .steps a { grid-template-columns: 22px auto; white-space: nowrap; padding: 8px 10px; }
+    .steps .sep, .steps .help { display: none; }
+    .chat { border-left: 0; border-top: 1px solid var(--line); grid-template-rows: auto auto; max-height: 34vh; }
+    .chat header, .chat footer { display: none; }
+    .thread { max-height: 30vh; }
+    .bubble { font-size: 12.5px; }
+    .pane { padding: 16px; }
+    .pane h2 { font-size: 19px; }
+    .cars { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .car { padding: 8px; gap: 2px; } .car svg { height: 30px; } .car .mono { font-size: 11px; }
+    .incl { display: none; }
+    .brand h1 span { display: none; }
+    .status .mono { display: none; }
+    .app [data-sc-stage] { padding: 8px; }
+    .fields { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pane, .pane.on { transition: none; transform: none; }
+    .bubble .ln.new { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="w"><circle r="7" fill="#132A33"/><circle r="3" fill="#C9D3D0"/></g>
+    <symbol id="small" viewBox="0 0 160 50"><path d="M18 36h124c4 0 6-3 5-7l-4-6c-2-3-5-4-9-4h-16l-14-9c-3-2-6-3-10-3H58c-4 0-7 1-10 4l-10 8H26c-5 0-9 3-10 8l-1 5c0 2 1 4 3 4z" fill="#F2B705"/><path d="M52 13l-9 7h30V11H60c-3 0-5 1-8 2zM79 11v9h28l-12-7c-2-1-4-2-7-2z" fill="#CFE6EE"/><use href="#w" x="44" y="38"/><use href="#w" x="118" y="38"/></symbol>
+    <symbol id="suv" viewBox="0 0 160 50"><path d="M16 38h128c3 0 5-2 5-5v-8c0-3-2-6-6-6h-12l-12-11c-2-2-5-3-8-3H54c-3 0-6 1-8 3l-9 10H24c-5 0-9 4-9 9v6c0 3 0 5 1 5z" fill="#F2B705"/><path d="M50 9l-8 9h32V8H56c-2 0-4 0-6 1zM80 8v10h34l-9-8c-2-1-4-2-6-2z" fill="#CFE6EE"/><use href="#w" x="42" y="40"/><use href="#w" x="120" y="40"/></symbol>
+    <symbol id="seven" viewBox="0 0 160 50"><path d="M14 38h132c3 0 5-2 5-5V22c0-4-2-7-6-8l-8-2-10-6c-2-1-5-2-8-2H40c-4 0-7 2-9 5l-6 9h-5c-4 0-7 3-7 7v8c0 3 0 5 1 5z" fill="#F2B705"/><path d="M38 9l-6 9h34V8H43c-2 0-4 0-5 1zM72 8v10h30V8zM108 8v10h26l-8-7c-2-2-4-3-7-3z" fill="#CFE6EE"/><use href="#w" x="40" y="40"/><use href="#w" x="122" y="40"/></symbol>
+    <symbol id="bus" viewBox="0 0 160 50"><path d="M10 38h138c3 0 5-2 5-5V12c0-5-4-9-9-9H22c-5 0-8 3-10 7l-4 12c-1 2-1 4-1 6v8c0 1 1 2 3 2z" fill="#F2B705"/><path d="M18 8l-5 12h22V8zM40 8v12h28V8zM73 8v12h28V8zM106 8v12h28V8zM139 8v12h9V11c0-2-1-3-3-3z" fill="#CFE6EE"/><use href="#w" x="38" y="40"/><use href="#w" x="126" y="40"/></symbol>
+  </defs>
+</svg>
+
+<main>
+  <!-- The page is the tool: one pinned surface whose step advances with scroll -->
+  <section class="app" id="reserva" data-sc-act="pin" data-sc-span="3.2">
+    <div data-sc-stage>
+      <div class="win">
+        <div class="titlebar">
+          <div class="brand">
+            <div class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 32 32"><path d="M5 19h22l-2-6H7z" fill="#132A33"/><circle cx="10" cy="21" r="2.6" fill="#132A33"/><circle cx="22" cy="21" r="2.6" fill="#132A33"/></svg></div>
+            <h1>Inauto Rent a Car <span>· Pide tu coche en Puerto Rico, Gran Canaria</span></h1>
+          </div>
+          <div class="status"><span class="dot" id="dot"></span><span class="mono" id="status">WhatsApp de 8:00 a 19:00</span></div>
+        </div>
+
+        <div class="prog" aria-hidden="true"><i></i></div>
+        <div class="body">
+          <ol class="steps" id="steps">
+            <li><a href="#reserva" data-step="0"><span class="n">1</span>Coche</a></li>
+            <li><a href="#reserva" data-step="1"><span class="n">2</span>Días</a></li>
+            <li><a href="#reserva" data-step="2"><span class="n">3</span>Entrega</a></li>
+            <li><a href="#reserva" data-step="3"><span class="n">4</span>Extras</a></li>
+            <li><a href="#enviar" data-step="4"><span class="n">5</span>Enviar</a></li>
+            <li class="sep" aria-hidden="true"></li>
+            <li class="help">Precio y disponibilidad te los confirmamos por WhatsApp. ¿Prefieres llamar? <a href="tel:+34928560148">928 560 148</a></li>
+          </ol>
+
+          <div class="panel">
+            <div class="pane on" data-pane="0" role="group" aria-labelledby="t0">
+              <h2 id="t0">¿Qué coche necesitas?</h2>
+              <p>Elige un grupo. Todos incluyen seguro completo y kilometraje ilimitado.</p>
+              <div class="cars" id="cars"></div>
+            </div>
+            <div class="pane" data-pane="1" role="group" aria-labelledby="t1">
+              <h2 id="t1">¿Cuántos días?</h2>
+              <p>Cuenta los días que tendrás el coche.</p>
+              <div class="stepper"><button type="button" id="minus" aria-label="Un día menos">−</button><output id="days" aria-live="polite">7 días</output><button type="button" id="plus" aria-label="Un día más">+</button></div>
+              <div class="note" id="daysNote">Si lo recoges en el aeropuerto, el mínimo son 5 días.</div>
+            </div>
+            <div class="pane" data-pane="2" role="group" aria-labelledby="t2">
+              <h2 id="t2">¿Dónde te lo damos?</h2>
+              <p>Lo llevamos y lo recogemos en tu hotel según la zona.</p>
+              <div class="opts" id="pickup">
+                <label class="opt"><input type="radio" name="pickup" value="hotel" checked><span><b>En mi hotel</b><small>Entrega y recogida según la zona de servicio.</small></span></label>
+                <label class="opt"><input type="radio" name="pickup" value="oficina"><span><b>En la oficina</b><small>Avenida de Mogán 5, Puerto Rico.</small></span></label>
+                <label class="opt"><input type="radio" name="pickup" value="aeropuerto"><span><b>En el aeropuerto</b><small>Reservas de 5 días como mínimo.</small></span></label>
+              </div>
+              <div class="group-label">Devolución</div>
+              <div class="opts" id="dropoff">
+                <label class="opt"><input type="radio" name="dropoff" value="mismo" checked><span><b>En el mismo sitio</b></span></label>
+                <label class="opt"><input type="radio" name="dropoff" value="aeropuerto"><span><b>En el aeropuerto, solo ida</b><small>Mínimo 3 días. Puede tener un coste extra.</small></span></label>
+              </div>
+              <div class="note warn" id="pickupNote" hidden></div>
+            </div>
+            <div class="pane" data-pane="3" role="group" aria-labelledby="t3">
+              <h2 id="t3">¿Algo más?</h2>
+              <p>Las sillas infantiles y el conductor adicional están incluidos.</p>
+              <div class="opts" id="extras">
+                <label class="opt"><input type="checkbox" value="Silla infantil grupo 1"><span><b>Silla infantil grupo 1</b></span></label>
+                <label class="opt"><input type="checkbox" value="Silla infantil grupo 2"><span><b>Silla infantil grupo 2</b></span></label>
+                <label class="opt"><input type="checkbox" value="Silla infantil grupo 3"><span><b>Silla infantil grupo 3</b></span></label>
+                <label class="opt"><input type="checkbox" value="Conductor adicional"><span><b>Conductor adicional</b></span></label>
+              </div>
+            </div>
+          </div>
+
+          <aside class="chat" aria-label="Tu mensaje de WhatsApp">
+            <header><div class="av" aria-hidden="true">IN</div><div><b>Inauto Rent a Car</b><small>669 306 411</small></div></header>
+            <div class="thread"><div class="bubble" id="bubble" aria-live="polite"></div></div>
+            <footer>Este mensaje se escribe solo mientras eliges. Lo envías tú al final.</footer>
+          </aside>
+        </div>
+
+        <div class="incl"><b>Incluido:</b><span>Seguro completo</span><span>Kilometraje ilimitado</span><span>Sin depósito</span><span>Conductor adicional</span><span>Sillas infantiles</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Enviar: an actual input, then a real WhatsApp message -->
+  <section class="enviar" id="enviar">
+    <form class="form" id="form" data-sc-in>
+      <h2>Envía tu solicitud</h2>
+      <p>Añade la fecha y tu nombre. Te contestamos por WhatsApp con el precio y la disponibilidad.</p>
+      <div class="fields">
+        <label class="f">Desde el día<input type="date" id="from" name="from"></label>
+        <label class="f">Tu nombre<input type="text" id="name" name="name" autocomplete="name" placeholder="Nombre"></label>
+        <label class="f">Hotel o dirección<input type="text" id="hotel" name="hotel" placeholder="Si lo llevamos a tu hotel"></label>
+      </div>
+      <div class="send">
+        <a class="btn-wa" id="sendBtn" href="https://wa.me/34669306411" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3 0 .2 0 .8-.2 1.4z"/></svg>
+          Enviar por WhatsApp
+        </a>
+        <small>Se abre WhatsApp con tu mensaje ya escrito. Si no lo tienes, escribe a <a href="mailto:info@inautorentacar.com">info@inautorentacar.com</a>.</small>
+      </div>
+    </form>
+    <div class="contact">
+      <span>Avenida de Mogán 5, 35130 Puerto Rico, Gran Canaria</span>
+      <span>Teléfono <a href="tel:+34928560148">928 560 148</a></span>
+      <span>WhatsApp <a href="https://wa.me/34669306411">669 306 411</a>, de 8:00 a 19:00</span>
+    </div>
+    <p class="foot">Demo de rediseño por <a href="https://noqode.es">Noqode</a>.</p>
+  </section>
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+/* Signature: the request writes itself. The whole page is Inauto's booking tool;
+   scrolling walks the steps, and a WhatsApp bubble composes the request line by
+   line as each step is reached. The last step sends exactly that text to
+   Inauto's real WhatsApp number. Every rule shown comes from their own site. */
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const CARS = [
+    { id: 'B',  name: 'Grupo B',  kind: 'Básico, manual', icon: 'small' },
+    { id: 'C1', name: 'Grupo C1', kind: 'Básico, automático', icon: 'small' },
+    { id: 'D',  name: 'Grupo D',  kind: 'Confort', icon: 'small' },
+    { id: 'E',  name: 'Grupo E',  kind: 'Confort, automático', icon: 'small' },
+    { id: 'D1', name: 'Grupo D1', kind: 'SUV, automático', icon: 'suv' },
+    { id: 'F',  name: 'Grupo F',  kind: 'Familiar 7 plazas, manual', icon: 'seven' },
+    { id: 'MB', name: 'Minibús',  kind: '9 plazas', icon: 'bus' }
+  ];
+  const state = { car: 'D', days: 7, pickup: 'hotel', dropoff: 'mismo', extras: [], from: '', name: '', hotel: '' };
+  const PICK = { hotel: 'en mi hotel', oficina: 'en la oficina de Puerto Rico', aeropuerto: 'en el aeropuerto' };
+  const DROP = { mismo: 'en el mismo sitio', aeropuerto: 'en el aeropuerto (solo ida)' };
+
+  const $ = (s) => document.querySelector(s);
+  const cars = $('#cars');
+  cars.innerHTML = CARS.map(c => `<button type="button" class="car" data-car="${c.id}" aria-pressed="${c.id === state.car}"><svg aria-hidden="true"><use href="#${c.icon}"/></svg><b>${c.name}</b><span class="mono">${c.kind}</span></button>`).join('');
+  cars.addEventListener('click', e => { const b = e.target.closest('.car'); if (!b) return; state.car = b.dataset.car; cars.querySelectorAll('.car').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
+
+  const minDays = () => state.pickup === 'aeropuerto' ? 5 : state.dropoff === 'aeropuerto' ? 3 : 1;
+  function setDays(n) { state.days = Math.max(minDays(), Math.min(60, n)); render(); }
+  $('#minus').onclick = () => setDays(state.days - 1);
+  $('#plus').onclick = () => setDays(state.days + 1);
+  document.querySelectorAll('input[name=pickup]').forEach(r => r.onchange = () => { state.pickup = r.value; setDays(state.days); });
+  document.querySelectorAll('input[name=dropoff]').forEach(r => r.onchange = () => { state.dropoff = r.value; setDays(state.days); });
+  document.querySelectorAll('#extras input').forEach(c => c.onchange = () => { state.extras = [...document.querySelectorAll('#extras input:checked')].map(x => x.value); render(); });
+  ['from', 'name', 'hotel'].forEach(k => $('#' + k).addEventListener('input', e => { state[k] = e.target.value.trim(); render(); }));
+
+  // Opening hours of the WhatsApp line, in Canary time.
+  function statusNow() {
+    try {
+      const h = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Atlantic/Canary', hour: '2-digit', hour12: false }).format(new Date());
+      const open = h >= 8 && h < 19;
+      $('#dot').classList.toggle('on', open);
+      $('#status').textContent = open ? 'WhatsApp atendido ahora' : 'WhatsApp desde las 8:00 (hora canaria)';
+    } catch (e) {}
+  }
+  statusNow(); setInterval(statusNow, 60000);
+
+  let reached = 0;           // how many steps the visitor has passed: lines appear as they do
+  let shownLines = [];
+  function lines() {
+    const car = CARS.find(c => c.id === state.car);
+    const L = ['Hola Inauto, quiero pedir un coche:'];
+    L.push(`• Coche: ${car.name}, ${car.kind.toLowerCase()}`);
+    if (reached >= 1) L.push(`• Días: ${state.days}`);
+    if (reached >= 2) { L.push(`• Entrega: ${PICK[state.pickup]}`); L.push(`• Devolución: ${DROP[state.dropoff]}`); }
+    if (reached >= 3) L.push(`• Extras: ${state.extras.length ? state.extras.join(', ') : 'ninguno'}`);
+    if (reached >= 4) {
+      L.push(`• Desde: ${state.from ? new Date(state.from + 'T12:00').toLocaleDateString('es-ES') : '___'}`);
+      if (state.pickup === 'hotel') L.push(`• Hotel: ${state.hotel || '___'}`);
+      L.push(`• Nombre: ${state.name || '___'}`);
+      L.push('¿Tenéis disponibilidad y precio?');
+    }
+    return L;
+  }
+  function render() {
+    $('#days').textContent = state.days + (state.days === 1 ? ' día' : ' días');
+    const m = minDays();
+    $('#daysNote').textContent = m > 1 ? `Con esta entrega o devolución, el mínimo son ${m} días.` : 'Si lo recoges en el aeropuerto, el mínimo son 5 días.';
+    const warn = $('#pickupNote');
+    if (state.dropoff === 'aeropuerto') { warn.hidden = false; warn.textContent = 'La devolución solo ida en el aeropuerto puede tener un coste extra. Te lo confirmamos por WhatsApp.'; } else warn.hidden = true;
+    const L = lines();
+    const b = $('#bubble');
+    b.innerHTML = L.map((t, i) => {
+      const isNew = !shownLines.includes(t) && !reduce;
+      const html = t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/___/g, '<span class="blank">___</span>');
+      return `<span class="ln${isNew ? ' new' : ''}">${html}</span>`;
+    }).join('');
+    shownLines = L;
+    const text = L.join('\n').replace(/___/g, '').replace(/: \n/g, ':\n');
+    $('#sendBtn').href = 'https://wa.me/34669306411?text=' + encodeURIComponent(text);
+  }
+
+  // Scroll walks the steps of the pinned surface.
+  const app = $('#reserva'), panes = [...document.querySelectorAll('.pane')], links = [...document.querySelectorAll('#steps a')];
+  const enviar = $('#enviar');
+  let cur = -1;
+  function step() {
+    const r = app.getBoundingClientRect(), travel = Math.max(1, app.offsetHeight - innerHeight);
+    const p = Math.max(0, Math.min(1, -r.top / travel));
+    const inSend = enviar.getBoundingClientRect().top < innerHeight * 0.6;
+    const s = inSend ? 4 : Math.min(3, Math.floor(p * 4));
+    const want = Math.max(reached, s);
+    if (want !== reached) { reached = want; render(); }
+    if (s !== cur) {
+      cur = s;
+      panes.forEach((el, i) => el.classList.toggle('on', i === Math.min(s, 3)));
+      links.forEach((a, i) => { if (i === s) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); a.classList.toggle('done', i < s); });
+    }
+    // Each step is an intentional hold: the visitor stops here to choose.
+    const stage = app.querySelector('[data-sc-stage]');
+    stage.setAttribute('data-sc-verify-state', 'step' + s + '-lines' + shownLines.length);
+    stage.setAttribute('data-sc-verify-hold', String(p > 0 && p < 1));
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+  links.forEach(a => a.addEventListener('click', e => {
+    const i = +a.dataset.step; if (i === 4) return;
+    e.preventDefault();
+    const travel = app.offsetHeight - innerHeight;
+    scrollTo({ top: app.offsetTop + travel * (i / 4 + 0.1), behavior: reduce ? 'auto' : 'smooth' });
+  }));
+  $('#form').addEventListener('submit', e => e.preventDefault());
+  render();
+}
+</script>
+</body>
+</html>

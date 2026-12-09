@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A33 · Pizza napoletana en Barcelona</title>
+<meta name="claude:search" content="Website demo for a Neapolitan pizzeria, built as a fast sequence of hard cuts in tomato red, cream, black and basil green. A pizza lives in the loud top bar, spins as you scroll, flies out to fill the screen at the oven and returns to the bar. Ends on a full-screen reservation button for WhatsApp.">
+<meta name="description" content="A33, pizza napoletana en horno de piedra y pasta fresca en Carrer de Villarroel 101, Barcelona. En mesa, para llevar o a domicilio con Glovo. Reserva por WhatsApp.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23C8261C'/><text x='16' y='22' font-family='Arial Black,Arial' font-weight='900' font-size='13' fill='%23F4ECDD' text-anchor='middle'>A33</text></svg>">
+<link rel="preload" href="fonts/oswald-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  @font-face { font-family: "Oswald"; src: url(fonts/oswald-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Oswald"; src: url(fonts/oswald-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Grotesk"; src: url(fonts/space-grotesk-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Grotesk"; src: url(fonts/space-grotesk-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+
+  :root {
+    --red: #C8261C; --cream: #F4ECDD; --ink: #1A1412; --basil: #2F5D34;
+    --sc-canvas: var(--red); --sc-ink: var(--cream); --sc-ink-soft: #F4DCCB;
+    --sc-accent: var(--cream); --sc-accent-ink: var(--ink);
+    --sc-font-display: "Oswald", "Arial Narrow", sans-serif; --sc-font-text: "Grotesk", system-ui, sans-serif;
+    --bar: 64px;
+  }
+  body { background: var(--red); }
+  .cut { position: relative; min-height: 100svh; display: grid; padding: calc(var(--bar) + 4vh) var(--sc-gutter) 6vh; overflow: hidden; }
+  .big { font-family: "Oswald", sans-serif; font-weight: 700; text-transform: uppercase; line-height: 0.86; letter-spacing: -0.01em; margin: 0; }
+  .small { font-size: var(--sc-t-lg); max-width: 34ch; margin: 1.2rem 0 0; font-weight: 400; }
+  a { color: inherit; }
+
+  /* ── The loud bar (chrome) ─────────────────────────── */
+  .bar { position: fixed; inset: 0 0 auto 0; height: var(--bar); z-index: 80; background: var(--ink); color: var(--cream); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+  .bar .mark { display: flex; align-items: center; gap: 12px; padding: 0 18px; height: 100%; text-decoration: none; font: 700 26px/1 "Oswald", sans-serif; letter-spacing: 0.02em; }
+  .bar .slot { width: 44px; height: 44px; flex: none; }
+  .marquee { overflow: hidden; white-space: nowrap; height: 100%; display: flex; align-items: center; border-inline: 1px solid rgb(244 236 221 / 0.18); }
+  .marquee span { display: inline-block; padding-left: 100%; animation: mq 26s linear infinite; font: 500 15px/1 "Oswald", sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }
+  @keyframes mq { to { transform: translateX(-100%); } }
+  .bar .cta { height: 100%; display: flex; align-items: center; padding: 0 22px; background: var(--red); color: var(--cream); text-decoration: none; font: 700 22px/1 "Oswald", sans-serif; letter-spacing: 0.04em; text-transform: uppercase; transition: background-color 140ms; }
+  .bar .cta:hover { background: #A81E16; }
+  .bar a:focus-visible, .cta-big:focus-visible { outline: 3px solid var(--cream); outline-offset: -6px; }
+
+  /* Signature: the pizza that lives in the bar */
+  .pz { position: fixed; left: 0; top: 0; width: 44px; height: 44px; z-index: 70; pointer-events: none; will-change: transform; filter: drop-shadow(0 10px 22px rgb(0 0 0 / 0.35)); }
+  .pz img { width: 100%; height: 100%; max-width: none; display: block; }
+
+  /* ── Cuts ────────────────────────────────────────── */
+  .c1 { background: var(--red); align-content: end; }
+  .c1 .big { font-size: clamp(9rem, 34vw, 30rem); color: var(--cream); margin-bottom: 4vh; }
+  .c1 .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 3rem; }
+  .c1 h1 { font: 500 clamp(1.5rem, 1rem + 1.6vw, 2.4rem)/1.1 "Oswald", sans-serif; text-transform: uppercase; letter-spacing: 0.02em; margin: 0; max-width: 18ch; }
+  .c1 p { margin: 0; color: var(--sc-ink-soft); }
+
+  .photo { color: var(--cream); align-content: end; }
+  .photo .bg { position: absolute; inset: 0; z-index: 0; }
+  .photo .bg img { width: 100%; height: 100%; object-fit: cover; max-width: none; }
+  .photo .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(15 10 8 / 0.78), rgb(15 10 8 / 0) 55%); }
+  .photo > *:not(.bg) { position: relative; z-index: 1; }
+  .photo .big { font-size: clamp(5rem, 16vw, 15rem); }
+
+  .c3 { align-content: start; }
+  .c3 .bg::after { background: linear-gradient(to right, rgb(15 10 8 / 0.85), rgb(15 10 8 / 0) 50%); }
+  .c3 .big { font-size: clamp(4.5rem, 12vw, 11rem); max-width: 6ch; }
+
+  .c4 { background: var(--cream); color: var(--ink); align-content: space-between; }
+  .c4 .big { font-size: clamp(4rem, 9vw, 9rem); color: var(--red); }
+  .c4 .still { display: none; }
+
+  .c6 { background: var(--basil); align-content: center; min-height: 80svh; }
+  .c6 .big { font-size: clamp(3.4rem, 10vw, 9rem); max-width: 12ch; }
+
+  .c7 { background: var(--ink); align-content: center; min-height: 90svh; }
+  .c7 .big { font-size: clamp(3.6rem, 13vw, 12rem); }
+  .c7 .big span { display: block; }
+  .c7 .big span:nth-child(2) { color: var(--red); padding-left: 8vw; }
+  .c7 .big span:nth-child(3) { padding-left: 16vw; }
+  .c7 .small { color: #CDBFB4; }
+
+  .c8 { background: var(--cream); color: var(--ink); align-content: center; min-height: 80svh; }
+  .c8 .big { font-size: clamp(3rem, 8.5vw, 8rem); }
+  .c8 .big em { font-style: normal; color: var(--red); }
+
+  .c9 { background: var(--red); align-content: center; min-height: 80svh; }
+  .c9 .big { font-size: clamp(4rem, 14vw, 13rem); }
+  .c9 .small a { text-underline-offset: 5px; }
+
+  .c10 { background: var(--ink); padding: 0; min-height: 100svh; grid-template-rows: 1fr auto; }
+  .cta-big { display: grid; place-items: center; text-decoration: none; background: var(--cream); color: var(--red); margin: calc(var(--bar) + 2vh) var(--sc-gutter) 0; transition: background-color 160ms, color 160ms; }
+  .cta-big:hover { background: var(--red); color: var(--cream); }
+  .cta-big .big { font-size: clamp(5rem, 22vw, 22rem); text-align: center; }
+  .cta-big small { display: block; text-align: center; font: 500 clamp(1rem, 0.8rem + 0.8vw, 1.6rem)/1.2 "Oswald", sans-serif; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 1rem; }
+  .c10 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 18px var(--sc-gutter); color: #CDBFB4; font-size: var(--sc-t-sm); }
+
+  @media (max-width: 760px) {
+    :root { --bar: 56px; }
+    .bar .mark { font-size: 22px; padding: 0 12px; gap: 8px; } .bar .slot { width: 36px; height: 36px; }
+    .bar .cta { font-size: 17px; padding: 0 14px; }
+    .marquee span { font-size: 12px; }
+    .photo .big { font-size: 22vw; }
+    .c3 .big { font-size: 17vw; }
+    .c3 .bg img { object-position: 70% 50%; }
+    .c3 .bg::after { background: linear-gradient(to bottom, rgb(15 10 8 / 0.85), rgb(15 10 8 / 0) 55%); }
+    .c4 .big { font-size: 19vw; }
+    .c7 .big span:nth-child(2) { padding-left: 4vw; } .c7 .big span:nth-child(3) { padding-left: 8vw; }
+    .cta-big .big { font-size: 21vw; }
+    .c1 .big { font-size: 40vw; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee span { animation: none; padding-left: 0; }
+    .c4 .still { display: block; width: min(60vw, 52vh); margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+
+<span data-sc-progress></span>
+
+<header class="bar">
+  <a class="mark" href="#top"><span class="slot" id="slot" aria-hidden="true"></span>A33</a>
+  <div class="marquee" aria-hidden="true"><span>Pizza napoletana · Horno de piedra · Pasta fresca · Carrer de Villarroel 101 · Barcelona · En mesa, para llevar o a domicilio · Pizza napoletana · Horno de piedra · Pasta fresca · Carrer de Villarroel 101 · Barcelona ·</span></div>
+  <a class="cta" href="https://wa.me/34695649286">Reservar</a>
+</header>
+
+<div class="pz" id="pz" aria-hidden="true"><img src="assets/pizza.webp" width="1024" height="1024" alt=""></div>
+
+<main id="top">
+
+  <section class="cut c1">
+    <p class="big" aria-hidden="true">A33</p>
+    <div class="row" data-sc-in data-sc-stagger="40">
+      <h1>A33, pizza napoletana en Barcelona</h1>
+      <p>Carrer de Villarroel 101, Eixample</p>
+    </div>
+  </section>
+
+  <section class="cut photo c2">
+    <div class="bg" data-sc-reveal="up" data-sc-reveal-at="0 0.3"><img src="assets/masa.webp" width="1344" height="768" alt="Manos enharinadas estirando una masa de pizza sobre mármol."></div>
+    <h2 class="big" data-sc-in>Masa.</h2>
+  </section>
+
+  <section class="cut photo c3" id="horno">
+    <div class="bg"><img src="assets/forno.webp" width="1344" height="768" alt="Boca de un horno de piedra con fuego de leña y una pizza dentro."></div>
+    <h2 class="big" data-sc-in>Horno de piedra.</h2>
+  </section>
+
+  <section class="cut c4" id="napoletana">
+    <p class="big" data-sc-in>Pizza</p>
+    <img class="still" src="assets/pizza.webp" width="1024" height="1024" alt="">
+    <h2 class="big b2" data-sc-in>Napoletana.</h2>
+  </section>
+
+  <section class="cut photo c5">
+    <div class="bg" data-sc-reveal="left" data-sc-reveal-at="0 0.3"><img src="assets/pasta.webp" width="1344" height="768" alt="Plato de tagliatelle con salsa de tomate, albahaca y parmesano."></div>
+    <h2 class="big" data-sc-in>Pasta fresca.</h2>
+  </section>
+
+  <section class="cut c6">
+    <h2 class="big" data-sc-in>Y entrantes italianos.</h2>
+  </section>
+
+  <section class="cut c7">
+    <h2 class="big" data-sc-in data-sc-stagger="60"><span>En mesa.</span><span>Para llevar.</span><span>A domicilio.</span></h2>
+    <p class="small" data-sc-in>A domicilio con Glovo. Para llevar, recoges en el local.</p>
+  </section>
+
+  <section class="cut c8">
+    <h2 class="big" data-sc-in data-sc-stagger="60"><span>Lunes, <em>cenas.</em></span><br><span>Martes a domingo, <em>comidas y cenas.</em></span></h2>
+  </section>
+
+  <section class="cut c9">
+    <h2 class="big" data-sc-in>Villarroel 101.</h2>
+    <p class="small" data-sc-in>08011 Barcelona. <a href="https://www.google.com/maps/search/?api=1&query=Carrer+de+Villarroel+101+Barcelona">Cómo llegar</a></p>
+  </section>
+
+  <section class="cut c10">
+    <a class="cta-big" href="https://wa.me/34695649286"><span><span class="big">Reserva.</span><small>Por WhatsApp al 695 649 286</small></span></a>
+    <footer class="foot">
+      <span>O llama al <a href="tel:+34931575724">931 57 57 24</a> · <a href="https://www.instagram.com/a33bcn/">Instagram</a></span>
+      <span>Demo de rediseño por <a href="https://noqode.es">Noqode</a> · imágenes ilustrativas</span>
+    </footer>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+/* Signature: the pizza lives in the loud bar and spins with the scroll like a
+   peel turning it in the oven. At the oven cut it leaves the bar, fills the
+   screen and holds through "Napoletana", then goes back to its slot. The peak
+   runs in the chrome, so no act on the page is pinned. */
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pz = document.getElementById('pz'), slot = document.getElementById('slot');
+  const horno = document.getElementById('horno'), napo = document.getElementById('napoletana');
+  const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const clamp = v => Math.max(0, Math.min(1, v));
+  let spin = 0, last = scrollY;
+  function frame() {
+    const H = innerHeight, W = innerWidth, s = slot.getBoundingClientRect();
+    const h = horno.getBoundingClientRect(), n = napo.getBoundingClientRect();
+    // out: horno enters (top 80% -> 0). back: napoletana leaves (bottom 70% -> 10%).
+    let t = 0;
+    if (!reduce) {
+      const out = clamp((H * 0.8 - h.top) / (H * 0.8));
+      const back = clamp((H * 0.7 - n.bottom) / (H * 0.6));
+      t = ease(out) * (1 - ease(back));
+    }
+    const mobile = W < 760;
+    const big = Math.min(mobile ? W * 0.8 : W * 0.42, H * 0.62);
+    const cx = mobile ? W / 2 : W * 0.72, cy = mobile ? H * 0.68 : H * 0.56;
+    const size = s.width + (big - s.width) * t;
+    const x = (s.left + s.width / 2) + (cx - (s.left + s.width / 2)) * t - size / 2;
+    const y = (s.top + s.height / 2) + (cy - (s.top + s.height / 2)) * t - size / 2;
+    spin += (scrollY - last) * 0.12; last = scrollY;
+    pz.style.width = pz.style.height = size + 'px';
+    pz.style.transform = `translate(${x}px, ${y}px) rotate(${reduce ? 0 : spin}deg)`;
+    pz.style.zIndex = t > 0.02 ? 60 : 85;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

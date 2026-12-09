@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Club Pyrámidos · Gimnasia acrobática en Sevilla</title>
+<meta name="claude:search" content="Website demo for an acrobatic gymnastics club, built as a typographic poster in sand yellow and deep indigo. Huge condensed words climb on top of each other as you scroll to form a human pyramid of the club's activities, hold, then the page ends in small quiet contact type.">
+<meta name="description" content="Club Deportivo Pyrámidos: gimnasia acrobática en Sevilla. Escuelas en colegios, grupos de base, competición y adultos. Preinscripción escuelas deportivas 26/27.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23E7B541'/><path d='M16 6l11 20H5z' fill='%231B1530'/></svg>">
+<link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  @font-face { font-family: "Anton"; src: url(fonts/anton-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Grotesk"; src: url(fonts/space-grotesk-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Grotesk"; src: url(fonts/space-grotesk-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Grotesk"; src: url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+  :root {
+    --sand: #E7B541; --indigo: #1B1530; --rose: #E0325A; --paper: #F6EFE2;
+    --sc-canvas: var(--sand); --sc-ink: var(--indigo); --sc-ink-soft: #3E3554;
+    --sc-accent: var(--indigo); --sc-accent-ink: var(--sand);
+    --sc-font-display: "Anton", Impact, sans-serif; --sc-font-text: "Grotesk", system-ui, sans-serif;
+  }
+  body { background: var(--sand); color: var(--indigo); }
+  .A { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; line-height: 0.84; letter-spacing: 0.005em; margin: 0; }
+  .t { font-size: 17px; line-height: 1.55; max-width: 38ch; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  a { color: inherit; text-underline-offset: 4px; }
+  a:focus-visible { outline: 3px solid var(--indigo); outline-offset: 3px; }
+
+  /* ── 1 · Title: the wordmark is the composition ───────── */
+  .hero { min-height: 100svh; display: grid; grid-template-rows: 1fr auto; padding: 7vh 3vw 4vh; overflow: hidden; }
+  .hero .word { font-size: min(30vw, 46vh); align-self: center; }
+  .hero .word span:first-child { padding-top: 0.12em; }
+  .hero .word span { display: block; }
+  .hero .word span:last-child { padding-left: 18vw; color: var(--rose); }
+  .hero .foot { display: flex; justify-content: space-between; align-items: end; gap: 1rem 2rem; flex-wrap: wrap; }
+  .hero .foot p { margin: 0; font-weight: 500; }
+
+  /* ── 2 · PEAK: the pyramid builds itself ──────────────── */
+  .piramide [data-sc-stage] { background: var(--indigo); color: var(--paper); display: grid; place-items: end center; padding-bottom: 14vh; }
+  .stack { display: grid; justify-items: center; gap: 0.6vh; font-size: min(7.4vw, 13vh); }
+  .row { display: flex; gap: 0.18em; }
+  .r1 { font-size: 1.22em; } .r3 { font-size: 0.86em; }
+  .blk { display: block; font-family: "Anton", Impact, sans-serif; text-transform: uppercase; line-height: 0.86;
+    --l: clamp(0, calc((var(--sc-p, 0) - var(--a)) / 0.12), 1);
+    transform: translateY(calc((1 - var(--l)) * 110vh)) rotate(calc((1 - var(--l)) * var(--r, -10deg)));
+    opacity: clamp(0, calc(var(--l) * 4), 1);
+    will-change: transform; }
+  .blk.apex { color: var(--sand); }
+  .blk.hl { color: var(--rose); }
+  .caps { position: absolute; left: 4vw; top: 9vh; max-width: 34ch; }
+  .caps p { position: absolute; top: 0; left: 0; width: 34ch; margin: 0; font-size: 17px; line-height: 1.5; color: #D9D2E6; }
+  .caps p b { color: var(--paper); }
+
+  /* ── 3 · Escuelas ─────────────────────────────────────── */
+  .escuelas { padding: 14vh 4vw 12vh; display: grid; grid-template-columns: 1.4fr 1fr; gap: 4vw; align-items: end; }
+  .escuelas .A { font-size: clamp(5rem, 15vw, 16rem); }
+  .escuelas ul { list-style: none; padding: 0; margin: 0 0 1rem; font-weight: 500; font-size: 17px; line-height: 1.9; }
+  .escuelas ul li::before { content: "▲ "; font-size: 0.6em; vertical-align: 0.2em; color: var(--rose); }
+
+  /* ── 4 · Competición ─────────────────────────────────── */
+  .comp { background: var(--rose); color: var(--paper); padding: 12vh 4vw; }
+  .comp .A span { display: block; }
+  .comp .s1 { margin-bottom: 0.25em; }
+  .comp .s1 { font-size: clamp(2rem, 5vw, 5rem); }
+  .comp .s2 { font-size: clamp(5rem, 19vw, 19rem); }
+  .comp .s3 { font-size: clamp(3rem, 9vw, 9rem); text-align: right; }
+
+  /* ── 5 · Adultos ─────────────────────────────────────── */
+  .adultos { padding: 16vh 4vw; display: grid; gap: 4vh; }
+  .adultos .A { font-size: clamp(4rem, 12vw, 12rem); max-width: 9ch; }
+  .adultos .t { margin-left: auto; }
+
+  /* ── 6 · 26/27 ───────────────────────────────────────── */
+  .temporada { background: var(--indigo); color: var(--sand); padding: 10vh 4vw 12vh; text-align: center; }
+  .temporada .A { font-size: min(40vw, 62vh); line-height: 0.8; }
+  .temporada .t { margin: 3vh auto 0; color: var(--paper); }
+
+  /* ── 7 · Close: the smallest type on the site ────────── */
+  .cierre { padding: 22vh 4vw 6vh; display: grid; gap: 10vh; }
+  .cierre .t { font-size: 15px; max-width: 46ch; }
+  .cierre .t a { font-weight: 700; }
+  .cierre small { font-size: 12px; color: var(--sc-ink-soft); }
+
+  @media (max-width: 760px) {
+    .hero .word { font-size: 33vw; }
+    .hero .word span:last-child { padding-left: 6vw; }
+    .stack { font-size: 9vw; }
+    .caps { top: 7vh; left: 5vw; right: 5vw; } .caps p { width: auto; right: 0; font-size: 15px; }
+    .escuelas { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .blk { transform: none; opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<span data-sc-progress></span>
+
+<main>
+  <header class="hero">
+    <h1 class="vh">Club Pyrámidos, gimnasia acrobática en Sevilla</h1>
+    <p class="A word" aria-hidden="true"><span>Pyrá</span><span>midos</span></p>
+    <div class="foot" data-sc-in>
+      <p>Gimnasia acrobática en Sevilla</p>
+      <p><a href="#temporada">Preinscripción 26/27</a></p>
+    </div>
+  </header>
+
+  <!-- PEAK: words climb on each other into a pyramid, then hold -->
+  <section class="piramide" data-sc-act="pin" data-sc-span="2.8">
+    <div data-sc-stage>
+      <div class="caps" aria-live="polite">
+        <p data-sc-cue="0.02 0.34 0.04 0.04"><b>Base.</b> Escuelas en colegios de Sevilla, grupos de base y grupo de adultos.</p>
+        <p data-sc-cue="0.36 0.6 0.04 0.04"><b>Medio.</b> Grupos de competición y la Sevilla Acro Cup.</p>
+        <p data-sc-cue="0.62 1 0.04 0"><b>Arriba.</b> Un club entero de gimnasia acrobática.</p>
+      </div>
+      <h2 class="vh">Escuelas, base, adultos, competición, Acro Cup: Pyrámidos</h2>
+      <div class="stack" aria-hidden="true">
+        <div class="row r3"><span class="blk apex" style="--a:.56;--r:6deg">Pyrámidos</span></div>
+        <div class="row r2"><span class="blk hl" style="--a:.34;--r:-8deg">Competición</span><span class="blk" style="--a:.42;--r:9deg">Acro&nbsp;Cup</span></div>
+        <div class="row r1"><span class="blk" style="--a:.04;--r:-12deg">Escuelas</span><span class="blk" style="--a:.12;--r:7deg">Base</span><span class="blk" style="--a:.2;--r:-6deg">Adultos</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="escuelas">
+    <h2 class="A" data-sc-in>En tu cole.</h2>
+    <div data-sc-in data-sc-stagger="50">
+      <ul>
+        <li>Amate</li><li>Montequinto</li><li>Alcosa</li><li>Mendigorría</li><li>Joaquín Turina</li>
+      </ul>
+      <p class="t">Y otros centros de Sevilla. También como actividad complementaria para colegios e institutos.</p>
+    </div>
+  </section>
+
+  <section class="comp">
+    <h2 class="A" data-sc-in data-sc-stagger="70"><span class="s1">Campeonatos de</span><span class="s2">España</span><span class="s3">y de Andalucía.</span></h2>
+  </section>
+
+  <section class="adultos">
+    <h2 class="A" data-sc-in>Adultos también.</h2>
+    <p class="t" data-sc-in>Hay grupo de adultos. Y si tu centro o tu empresa necesita espacio, alquilamos las instalaciones.</p>
+  </section>
+
+  <section class="temporada" id="temporada">
+    <h2 class="A" data-sc-in><span class="vh">Temporada </span>26/27</h2>
+    <p class="t" data-sc-in>Preinscripción en las escuelas deportivas para la temporada 2026/27.</p>
+  </section>
+
+  <footer class="cierre">
+    <p class="t">Para apuntarte, escribe a <a href="mailto:clubpyramidos@gmail.com?subject=Preinscripci%C3%B3n%2026%2F27">clubpyramidos@gmail.com</a> o llama al <a href="tel:+34722618557">722 618 557</a>, los lunes, miércoles y viernes de 10:00 a 13:00. También en <a href="https://instagram.com/clubpyramidos/">Instagram</a>.</p>
+    <small>Club Deportivo Pyrámidos · Calle Tenerife 8, 41012 Sevilla · Demo de rediseño por <a href="https://noqode.es">Noqode</a></small>
+  </footer>
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+/* Signature: a human pyramid of words. Each word climbs into place from below as
+   the pinned act plays; the finished pyramid then balances like real acrobats,
+   leaning against the scroll speed and settling back when the visitor stops. */
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stack = document.querySelector('.stack');
+  let last = scrollY, vel = 0, lean = 0;
+  function frame() {
+    vel += ((scrollY - last) - vel) * 0.15; last = scrollY;
+    const want = reduce ? 0 : Math.max(-4, Math.min(4, -vel * 0.12));
+    lean += (want - lean) * 0.06;
+    stack.style.transform = `rotate(${lean.toFixed(2)}deg)`;
+    stack.style.transformOrigin = '50% 100%';
+    // The finished pyramid holds on purpose, as acrobats hold a figure.
+    const act = stack.closest('[data-sc-act]'), r = act.getBoundingClientRect();
+    const p = -r.top / Math.max(1, act.offsetHeight - innerHeight);
+    const st = act.querySelector('[data-sc-stage]');
+    st.setAttribute('data-sc-verify-state', 'built' + Math.round(Math.max(0, Math.min(1, (p - 0.04) / 0.64)) * 6));
+    st.setAttribute('data-sc-verify-hold', String(p > 0.62 && p < 1.02));
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
