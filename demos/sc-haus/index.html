@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SC Haus · Unhas de gel e BIAB em Arroios, Lisboa</title>
+<meta name="description" content="Manicure de gel, BIAB, builder gel e pedicure em Arroios, Lisboa. Estúdio feito por mulheres, inclusivo e pet-friendly. Marque online.">
+<meta name="theme-color" content="#FBF3EE">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%232B1B1F'/><path d='M11 25V13a5 5 0 0 1 10 0v12z' fill='%23E9A3B3'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF3EE; --cream2:#F4E6DD; --ink:#2B1B1F; --soft:#7A6469;
+  --c:#E9A3B3; --d:#B03A5B; --on:#2B1B1F;
+  --disp:"Gloock",Georgia,serif; --text:"Outfit",system-ui,sans-serif;
+  --pad:clamp(20px,5vw,76px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--c);color:var(--on)}
+
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px var(--pad);transition:background .4s,padding .4s}
+.nav.solid{background:rgba(251,243,238,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-top:10px;padding-bottom:10px}
+.brand{font:400 28px/1 var(--disp);letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.brand i{width:12px;height:18px;border-radius:6px 6px 3px 3px;background:var(--c);display:inline-block;transition:background .6s}
+.pal{display:flex;gap:7px;align-items:center}
+.pal button{width:22px;height:22px;border-radius:50%;border:2px solid var(--cream);box-shadow:0 0 0 1px rgba(43,27,31,.18);transition:transform .25s}
+.pal button:hover{transform:scale(1.2)}
+.pal button.on{box-shadow:0 0 0 2px var(--ink)}
+@media(max-width:560px){.pal button{width:19px;height:19px}.pal{gap:5px}.brand{font-size:24px}}
+.nav__r{display:flex;align-items:center;gap:22px}
+.nav__r a.l{display:none;font-size:14.5px;font-weight:500}
+@media(min-width:900px){.nav__r a.l{display:inline}}
+
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:99px;font:600 15px/1 var(--text);transition:transform .25s,background .5s,color .5s,box-shadow .3s}
+.btn svg{width:18px;height:18px}
+.btn--c{background:var(--c);color:var(--on);box-shadow:0 14px 34px -14px var(--c)}
+.btn--c:hover{transform:translateY(-2px)}
+.btn--i{background:var(--ink);color:var(--cream)}
+.btn--i:hover{transform:translateY(-2px)}
+.btn--l{border:1.5px solid rgba(43,27,31,.25)}
+.btn--l:hover{border-color:var(--ink)}
+.btn--sm{padding:11px 18px;font-size:13.5px}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;min-height:100svh;padding:120px var(--pad) 70px;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(20px,4vw,60px);align-items:center;overflow:hidden}
+.blob{position:absolute;right:-12%;top:-8%;width:70vmax;height:70vmax;border-radius:50%;background:radial-gradient(circle,var(--c) 0%,transparent 62%);opacity:.38;transition:background .8s;pointer-events:none}
+.hero__t{position:relative;z-index:2}
+.eyebrow{font:600 12px/1 var(--text);letter-spacing:.24em;text-transform:uppercase;color:var(--d);display:flex;gap:12px;align-items:center;transition:color .6s}
+.eyebrow::before{content:"";width:26px;height:1.5px;background:currentColor}
+.hero h1{font:400 clamp(54px,8vw,128px)/.94 var(--disp);letter-spacing:-.025em;margin:22px 0 24px}
+.hero h1 em{font-style:normal;color:var(--d);transition:color .6s;position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.14em;background:var(--c);opacity:.55;border-radius:99px;transition:background .6s;z-index:-1}
+.hero p.lead{font-size:clamp(17px,1.4vw,20px);color:var(--soft);max-width:30em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.rating{display:flex;align-items:center;gap:14px;margin-top:34px;font-size:14.5px;color:var(--soft)}
+.rating b{font:400 38px/1 var(--disp);color:var(--ink)}
+.rating i{font-style:normal;color:var(--d);letter-spacing:2px;transition:color .6s}
+.pick{margin-top:26px;font-size:13.5px;color:var(--soft);display:flex;align-items:center;gap:10px}
+.pick svg{width:18px;height:18px;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(5px)}}
+
+.hand{position:relative;z-index:2;display:grid;place-items:center}
+.hand svg{width:100%;max-width:560px;height:auto;overflow:visible;touch-action:none}
+.finger{fill:#F2CFBB;stroke:#E2B29B;stroke-width:2.5}
+.finger-sh{fill:#E5B6A0;opacity:.55}
+.nail{transition:fill .7s cubic-bezier(.3,.8,.3,1)}
+.gloss{fill:#fff;opacity:.5}
+.hand .f{transform-box:fill-box;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.hand .f:hover,.hand .f.tap{transform:translateY(-14px) rotate(var(--r,0deg))}
+.hand .tip{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-size:13px;color:var(--soft);white-space:nowrap}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:104px;gap:6px}.hand{order:-1;margin:-6px auto 0;max-width:340px}.hero h1{margin-top:14px}}
+
+/* TICKER */
+.tick{background:var(--ink);color:var(--cream);overflow:hidden;padding:20px 0;transform:rotate(-1.2deg);margin:0 -20px;position:relative;z-index:3}
+.tick div{display:flex;gap:44px;width:max-content;animation:tick 34s linear infinite;font:400 clamp(24px,3vw,38px)/1 var(--disp);white-space:nowrap}
+.tick span::after{content:"✦";margin-left:44px;color:var(--c);transition:color .6s}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* shared */
+section{position:relative}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+.kick{font:600 12px/1 var(--text);letter-spacing:.24em;text-transform:uppercase;color:var(--d);display:flex;gap:12px;align-items:center;transition:color .6s}
+.kick::before{content:"";width:26px;height:1.5px;background:currentColor}
+.h2{font:400 clamp(42px,6vw,92px)/.98 var(--disp);letter-spacing:-.02em}
+.h2 em{font-style:normal;color:var(--d);transition:color .6s}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+
+/* MENU */
+.menu{padding:clamp(110px,13vw,190px) 0 clamp(70px,8vw,120px)}
+.menu__g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.svc{background:#fff;border-radius:28px;padding:30px 28px 26px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;border:1px solid rgba(43,27,31,.06);transition:transform .35s,box-shadow .35s}
+.svc:hover{transform:translateY(-6px);box-shadow:0 34px 60px -34px rgba(43,27,31,.35)}
+.svc::before{content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;background:var(--c);opacity:.28;transition:background .7s,transform .5s}
+.svc:hover::before{transform:scale(1.5)}
+.svc .tag{font:600 11.5px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--d);transition:color .6s;position:relative}
+.svc h3{font:400 30px/1.05 var(--disp);letter-spacing:-.01em;position:relative}
+.svc p{color:var(--soft);font-size:15.5px;flex:1;position:relative}
+.svc .row{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed rgba(43,27,31,.18);padding-top:16px;margin-top:8px;position:relative}
+.svc .row b{font:400 32px/1 var(--disp)}
+.svc .row b small{font:500 14px var(--text);color:var(--soft);margin-right:4px}
+.svc .row span{font-size:14px;color:var(--soft)}
+@media(max-width:900px){.menu__g{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.menu__g{grid-template-columns:1fr}}
+.menu__more{margin-top:34px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;color:var(--soft);font-size:15px}
+
+/* ABOUT */
+.about{padding:clamp(70px,9vw,130px) 0;background:var(--cream2)}
+.about__g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.stack{position:relative;aspect-ratio:1;max-width:480px;margin:0 auto;width:100%}
+.stack i{position:absolute;border-radius:50% 50% 46% 46%/58% 58% 42% 42%;transition:background .8s;box-shadow:0 30px 50px -30px rgba(43,27,31,.4)}
+.stack i:nth-child(1){left:6%;top:14%;width:34%;height:56%;background:var(--c);transform:rotate(-12deg)}
+.stack i:nth-child(2){left:30%;top:2%;width:36%;height:62%;background:var(--d);transform:rotate(-3deg)}
+.stack i:nth-child(3){left:56%;top:12%;width:34%;height:58%;background:var(--ink);transform:rotate(8deg)}
+.stack i:nth-child(4){left:22%;top:50%;width:56%;height:40%;border-radius:30px;background:#fff;display:grid;place-items:center;padding:18px;text-align:center;transform:rotate(1.5deg)}
+.stack i:nth-child(4) b{font:400 clamp(46px,6vw,70px)/1 var(--disp);color:var(--ink)}
+.stack i:nth-child(4) small{display:block;font:500 13px var(--text);color:var(--soft);letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+.about h2{margin:20px 0 22px}
+.about p{color:var(--soft);max-width:32em;margin-bottom:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.chips span{background:#fff;border-radius:99px;padding:9px 16px;font-size:14px;font-weight:500;border:1px solid rgba(43,27,31,.08)}
+@media(max-width:860px){.about__g{grid-template-columns:1fr}}
+
+/* REVIEWS */
+.revs{padding:clamp(90px,11vw,160px) 0;overflow:hidden}
+.revs__top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.big{font:400 clamp(70px,9vw,130px)/.8 var(--disp);letter-spacing:-.03em}
+.big small{font:400 14px var(--text);color:var(--soft);display:block;letter-spacing:0;margin-top:10px}
+.rg{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:50px}
+.rev{background:#fff;border-radius:24px;padding:24px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;border:1px solid rgba(43,27,31,.06)}
+.rev:nth-child(2n){transform:translateY(22px)}
+.rev p{font:400 19px/1.3 var(--disp)}
+.rev small{font-size:13px;color:var(--soft)}
+.rev small i{font-style:normal;color:var(--d);letter-spacing:2px;display:block;margin-bottom:4px;transition:color .6s}
+@media(max-width:1000px){.rg{grid-template-columns:1fr 1fr}.rev:nth-child(2n){transform:none}}
+@media(max-width:560px){.rg{grid-template-columns:1fr}}
+
+/* HOW */
+.how{padding:clamp(60px,8vw,110px) 0 clamp(90px,10vw,150px)}
+.how__g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.step{background:var(--ink);color:var(--cream);border-radius:28px;padding:32px 28px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.step b{font:400 70px/.8 var(--disp);color:var(--c);transition:color .6s}
+.step h3{font:400 26px/1.1 var(--disp);margin-bottom:8px}
+.step p{color:#C7B8BB;font-size:15.5px}
+@media(max-width:860px){.how__g{grid-template-columns:1fr}.step{min-height:0}}
+
+/* VISIT */
+.visit{padding:0 0 clamp(90px,10vw,140px)}
+.visit__g{display:grid;grid-template-columns:1fr 1.2fr;gap:16px}
+.card{background:#fff;border-radius:30px;padding:clamp(28px,4vw,48px);border:1px solid rgba(43,27,31,.06)}
+.card h2{font:400 clamp(36px,4vw,56px)/1.02 var(--disp);letter-spacing:-.02em;margin:18px 0 16px}
+.card .addr{font-size:19px;font-weight:600}
+.card .sub{color:var(--soft);margin-top:2px}
+.card ul{list-style:none;margin:24px 0;display:grid;gap:10px}
+.card li{display:flex;gap:12px;align-items:center;font-size:15.5px}
+.card li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);flex:0 0 auto;transition:background .6s}
+.card .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.map{border-radius:30px;overflow:hidden;min-height:420px;position:relative;background:var(--cream2)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:860px){.visit__g{grid-template-columns:1fr}.map{min-height:320px}}
+
+.end{background:var(--ink);color:var(--cream);text-align:center;padding:clamp(100px,13vw,190px) 0 40px;position:relative;overflow:hidden}
+.end::before{content:"";position:absolute;left:50%;top:-40%;width:900px;height:900px;transform:translateX(-50%);background:radial-gradient(circle,var(--c),transparent 62%);opacity:.3;transition:background .8s}
+.end h2{font:400 clamp(54px,9vw,140px)/.94 var(--disp);letter-spacing:-.03em;position:relative}
+.end h2 em{font-style:normal;color:var(--c);transition:color .6s}
+.end p{color:#C7B8BB;margin:20px auto 34px;max-width:28em;position:relative}
+.end .btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;position:relative}
+.end .btn--l{border-color:rgba(251,243,238,.35)}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:100px;padding:26px var(--pad) 0;border-top:1px solid rgba(251,243,238,.12);font-size:13px;color:#C7B8BB;position:relative}
+.foot b{color:var(--cream)}
+
+.wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(37,211,102,.55);transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.wa.on{transform:scale(1)}
+.wa svg{width:30px;height:30px}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.tick div{animation:none}.pick svg{animation:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="#top"><i></i>SC Haus</a>
+  <div class="nav__r">
+    <a class="l" href="#carta">Serviços</a>
+    <a class="l" href="#visita">Estúdio</a>
+    <div class="pal" id="pal" aria-label="Escolha uma cor"></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="blob"></div>
+  <div class="hero__t">
+    <div class="eyebrow">Nail studio · Arroios, Lisboa</div>
+    <h1>Unhas que dão vontade de <em>mostrar.</em></h1>
+    <p class="lead">Gel, BIAB e builder gel feitos com calma e cuidado, num estúdio feito por mulheres, onde toda a gente é bem-vinda.</p>
+    <div class="cta">
+      <a class="btn btn--c" href="https://www.fresha.com/a/schaus-musa-studio-lisboa-lisbon-rua-de-arroios-160a-bq43m0k1" target="_blank" rel="noopener">Marcar online</a>
+      <a class="btn btn--l" href="#carta">Ver preços</a>
+    </div>
+    <div class="rating"><b>5,0</b><div><i>★★★★★</i><br>65 avaliações no Fresha</div></div>
+    <div class="pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Escolha a sua cor nas bolinhas ao lado e toque nas unhas</div>
+  </div>
+  <div class="hand">
+    <svg viewBox="0 0 560 520" id="hand" aria-label="Mão com unhas que mudam de cor">
+      <defs>
+        <linearGradient id="sk" x1="0" x2="1"><stop offset="0" stop-color="#F6D6C4"/><stop offset="1" stop-color="#EBC0AB"/></linearGradient>
+      </defs>
+      <g id="fingers"></g>
+      <rect x="64" y="372" width="430" height="170" rx="70" fill="#F2CFBB"/>
+    </svg>
+  </div>
+</header>
+
+<div class="tick"><div id="tk"></div></div>
+
+<!-- CARTA -->
+<section class="menu" id="carta">
+  <div class="wrap">
+    <div class="kick rv">Serviços e preços</div>
+    <h2 class="h2 rv" style="margin-top:20px;max-width:14ch">Escolha o seu <em>tipo de unha.</em></h2>
+    <div class="menu__g">
+      <article class="svc rv"><span class="tag">Unhas naturais</span><h3>Builder Gel</h3><p>Camada de gel sobre a unha natural, para fortalecer e dar forma sem alongar.</p><div class="row"><b><small>€</small>34,50</b><span>1h 30</span></div></article>
+      <article class="svc rv"><span class="tag">Unhas naturais</span><h3>BIAB</h3><p>Gel de reforço para unhas que quebram ou descamam. Acabamento natural e resistente.</p><div class="row"><b><small>€</small>34,50</b><span>1h 30</span></div></article>
+      <article class="svc rv"><span class="tag">Clássico</span><h3>Manicure de gel</h3><p>Verniz gel com brilho que dura semanas. Escolhe a cor, nós tratamos do resto.</p><div class="row"><b><small>€</small>30</b><span>1h</span></div></article>
+      <article class="svc rv"><span class="tag">Extensões</span><h3>Gel extensions</h3><p>Extensões em gel nos tamanhos S e M, para ganhar comprimento com um resultado leve.</p><div class="row"><b><small>desde €</small>45</b><span>2h</span></div></article>
+      <article class="svc rv"><span class="tag">Pés</span><h3>Pedicure de gel</h3><p>Pés arranjados e verniz gel para sandálias (ou só para te sentires bem).</p><div class="row"><b><small>€</small>42</b><span>1h 30</span></div></article>
+      <article class="svc rv"><span class="tag">Remoção</span><h3>Remoção suave</h3><p>Retirada cuidadosa do gel, sem estragar a unha por baixo.</p><div class="row"><b><small>€</small>12</b><span>30 min</span></div></article>
+    </div>
+    <div class="menu__more rv"><span>Há mais serviços na marcação online.</span><a class="btn btn--i btn--sm" href="https://www.fresha.com/a/schaus-musa-studio-lisboa-lisbon-rua-de-arroios-160a-bq43m0k1" target="_blank" rel="noopener">Ver todos no Fresha →</a></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="wrap about__g">
+    <div class="stack rv"><i></i><i></i><i></i><i><span><b>Sandra</b><small>nail tech</small></span></i></div>
+    <div>
+      <div class="kick rv">O estúdio</div>
+      <h2 class="h2 rv">Um sítio <em>calmo</em> para ficares com as unhas que querias.</h2>
+      <p class="rv">A SC Haus é o espaço da Sandra, dentro do Musa Studio, em Arroios. Aqui o foco é gel bem feito e atenção a cada detalhe, sem pressas.</p>
+      <p class="rv">É um estúdio feito por mulheres, inclusivo e pensado para que te sintas bem-vinda. Podes vir com o teu cão, e o espaço é acessível a cadeira de rodas.</p>
+      <div class="chips rv"><span>Feito por mulheres</span><span>Inclusivo</span><span>Pet-friendly</span><span>Perto de transportes</span><span>Acessível</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="revs">
+  <div class="wrap">
+    <div class="revs__top">
+      <div><div class="kick rv">O que dizem</div><h2 class="h2 rv" style="margin-top:20px">Quem veio, <em>voltou a falar.</em></h2></div>
+      <div class="big rv">5,0<small>65 avaliações no Fresha</small></div>
+    </div>
+    <div class="rg">
+      <div class="rev rv"><p>«Adorei o atendimento e o serviço. Minhas unhas ficaram lindas!»</p><small><i>★★★★★</i>Cliente · Fresha</small></div>
+      <div class="rev rv"><p>«Excelente serviço e simpatia ☺️»</p><small><i>★★★★★</i>Cliente · Fresha</small></div>
+      <div class="rev rv"><p>«Sandra is amazing! Great experience! Love the nails!»</p><small><i>★★★★★</i>Cliente · Fresha</small></div>
+      <div class="rev rv"><p>«Boa energia do chão ao teto nesta loja!»</p><small><i>★★★★★</i>Cliente · Fresha</small></div>
+      <div class="rev rv"><p>«It was so nice! Went with Sandra, I truly recommend!»</p><small><i>★★★★★</i>Cliente · Fresha</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how">
+  <div class="wrap">
+    <div class="kick rv">Como marcar</div>
+    <h2 class="h2 rv" style="margin-top:20px">Três passos, <em>um minuto.</em></h2>
+    <div class="how__g">
+      <div class="step rv"><b>1</b><div><h3>Escolhe o serviço</h3><p>Builder gel, BIAB, gel ou pedicure. Se tiveres dúvidas, pergunta no WhatsApp.</p></div></div>
+      <div class="step rv"><b>2</b><div><h3>Marca online</h3><p>Confirmação imediata e pagamento pela app. Sem telefonemas.</p></div></div>
+      <div class="step rv"><b>3</b><div><h3>Vem relaxar</h3><p>Aparece em Arroios e deixa as unhas connosco.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visita">
+  <div class="wrap visit__g">
+    <div class="card rv">
+      <div class="kick">Onde estamos</div>
+      <h2>Em Arroios, <span style="color:var(--d)">no Musa Studio.</span></h2>
+      <p class="addr">Rua de Arroios, 160A</p>
+      <p class="sub">1000-059 Lisboa</p>
+      <ul><li>Confirmação imediata na marcação online</li><li>Pagamento pela app</li><li>Animais de estimação bem-vindos</li></ul>
+      <div class="btns">
+        <a class="btn btn--i btn--sm" href="https://www.google.com/maps/dir/?api=1&destination=Rua+de+Arroios+160A,+1000-059+Lisboa" target="_blank" rel="noopener">Como chegar</a>
+        <a class="btn btn--l btn--sm" href="tel:+351932457851">932 457 851</a>
+      </div>
+    </div>
+    <div class="map rv"><iframe title="Mapa" loading="lazy" src="https://www.google.com/maps?q=Rua+de+Arroios+160A,+1000-059+Lisboa&z=16&output=embed"></iframe></div>
+  </div>
+</section>
+
+<!-- END -->
+<section class="end">
+  <div class="wrap">
+    <h2 class="rv">A tua cor <em>está à espera.</em></h2>
+    <p class="rv">Marca em menos de um minuto, ou escreve-nos no WhatsApp.</p>
+    <div class="btns rv">
+      <a class="btn btn--c" href="https://www.fresha.com/a/schaus-musa-studio-lisboa-lisbon-rua-de-arroios-160a-bq43m0k1" target="_blank" rel="noopener">Marcar online</a>
+      <a class="btn btn--l wa-link" href="#">WhatsApp</a>
+    </div>
+  </div>
+  <footer class="foot"><span>© 2026 SC Haus · Musa Studio · Lisboa</span><a href="https://noqode.es" target="_blank" rel="noopener">Demo criada por <b>{noqode}</b></a></footer>
+</section>
+
+<a class="wa wa-link" id="wa" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2c.2-.6.2-1.1.2-1.2l-.6-.3z"/></svg></a>
+
+<script>
+(function(){
+  var SW=[
+    {n:'Rosé',c:'#E9A3B3',d:'#B03A5B',on:'#2B1B1F'},
+    {n:'Cereja',c:'#9C1F3A',d:'#9C1F3A',on:'#FFFFFF'},
+    {n:'Nude',c:'#D8A58C',d:'#9A5B3F',on:'#2B1B1F'},
+    {n:'Lilás',c:'#B7A1E8',d:'#6A4BB5',on:'#2B1B1F'},
+    {n:'Menta',c:'#9ED8C0',d:'#1F7A5C',on:'#2B1B1F'},
+    {n:'Coral',c:'#FF7A62',d:'#C2432B',on:'#2B1B1F'},
+    {n:'Preto',c:'#2A2023',d:'#2A2023',on:'#FFFFFF'}
+  ];
+  var root=document.documentElement, pal=document.getElementById('pal'), cur=0;
+
+  /* fingers: x, top y, width, height, rotation */
+  var F=[[70,215,78,215,-18],[165,120,84,300,-5],[270,86,88,330,0],[375,128,84,290,5],[462,230,74,205,14]];
+  var g=document.getElementById('fingers'), html='';
+  F.forEach(function(f,i){
+    var x=f[0],y=f[1],w=f[2],h=f[3],r=f[4], nh=w*.78, cx=x+w/2;
+    html+='<g class="f" data-i="'+i+'" style="--r:'+r+'deg;transform:rotate('+r+'deg)">'+
+      '<rect class="finger" x="'+x+'" y="'+y+'" width="'+w+'" height="'+(h+40)+'" rx="'+(w/2)+'"/>'+
+      '<path class="nail" id="n'+i+'" d="M'+(x+9)+' '+(y+nh)+' V'+(y+w/2)+' a'+(w/2-9)+' '+(w/2-9)+' 0 0 1 '+(w-18)+' 0 V'+(y+nh)+' q0 8 -8 8 H'+(x+17)+' q-8 0 -8 -8z" fill="'+SW[0].c+'" style="transition-delay:'+(i*70)+'ms"/>'+
+      '<ellipse class="gloss" cx="'+(x+w*.34)+'" cy="'+(y+w*.58)+'" rx="'+(w*.07)+'" ry="'+(w*.22)+'" transform="rotate(8 '+(x+w*.34)+' '+(y+w*.58)+')"/>'+
+      '</g>';
+  });
+  g.innerHTML=html;
+
+  function paint(i){
+    cur=i; var s=SW[i];
+    root.style.setProperty('--c',s.c); root.style.setProperty('--d',s.d); root.style.setProperty('--on',s.on);
+    document.querySelectorAll('.nail').forEach(function(n){n.setAttribute('fill',s.c)});
+    document.querySelectorAll('#pal button').forEach(function(b,k){b.classList.toggle('on',k===i)});
+    document.querySelector('meta[name=theme-color]').setAttribute('content','#FBF3EE');
+  }
+  pal.innerHTML=SW.map(function(s,i){return '<button type="button" aria-label="'+s.n+'" title="'+s.n+'" data-i="'+i+'" style="background:'+s.c+'"></button>'}).join('');
+  pal.addEventListener('click',function(e){var b=e.target.closest('button');if(b)paint(+b.dataset.i)});
+  paint(0);
+  /* tapping a nail cycles the colour */
+  document.getElementById('hand').addEventListener('click',function(e){var f=e.target.closest('.f');if(!f)return;f.classList.add('tap');setTimeout(function(){f.classList.remove('tap')},350);paint((cur+1)%SW.length)});
+  /* finger "ripple" on hover is CSS; gentle parallax on pointer */
+  var hand=document.getElementById('hand');
+  document.querySelector('.hero').addEventListener('pointermove',function(e){var r=this.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;hand.style.transform='translate('+(x*14)+'px,'+(y*10)+'px) rotate('+(x*2)+'deg)'});
+
+  /* ticker (real services only) */
+  var words=['Builder Gel','BIAB','Manicure de gel','Gel extensions','Pedicure de gel','Remoção suave'];
+  var t=words.map(function(w){return '<span>'+w+'</span>'}).join('');
+  document.getElementById('tk').innerHTML=t+t+t+t;
+
+  /* nav + wa + reveal */
+  var nav=document.getElementById('nav'), wa=document.getElementById('wa');
+  function sc(){nav.classList.toggle('solid',scrollY>40);wa.classList.toggle('on',scrollY>innerHeight*.7)}
+  addEventListener('scroll',sc,{passive:true});sc();
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=((i%3)*80)+'ms';io.observe(el)});
+
+  var m='Olá! Vi o vosso site e queria marcar umas unhas.';
+  document.querySelectorAll('.wa-link').forEach(function(a){a.href='https://wa.me/351932457851?text='+encodeURIComponent(m);a.target='_blank';a.rel='noopener'});
+})();
+</script>
+</body>
+</html>
