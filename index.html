@@ -300,7 +300,7 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .rise, .b { opacity: 1; transform: none; }
     .peak { height: auto; } .peak__pin { position: relative; height: auto; min-height: 100svh; }
-    .grow, .gone { display: none; } .full { position: relative; opacity: 1; min-height: 100svh; pointer-events: auto; }
+    .grow, .gone, .frame { display: none !important; } .full { position: relative; opacity: 1; min-height: 100svh; pointer-events: auto; }
   }
 </style>
 </head>
@@ -512,7 +512,7 @@
       <p class="form__msg" id="form-msg" role="status" aria-live="polite"></p>
     </form>
   </div>
-  <footer class="foot"><b>noqode.</b><span><span data-i18n="tag">Webs para negocios pequeños · España y Portugal</span> · © 2026</span></footer>
+  <footer class="foot"><b>noqode.</b><span><span data-i18n="tag">Webs para negocios pequeños · España y Portugal</span> · © 2026 · <span id="ver">v7</span></span></footer>
 </section>
 
 <script src="fx.js"></script>
