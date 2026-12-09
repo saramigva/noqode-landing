@@ -23,16 +23,16 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#F5F5F7">
+<meta name="theme-color" content="#F6F5F1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="scrollcraft.css">
 <style>
   :root {
-    --sc-canvas: #F5F5F7; --sc-surface: #FFFFFF; --plate: #111114;
-    --sc-ink: #111114;    --sc-ink-soft: #6E6E78; --line: rgba(17,17,20,.12);
-    --sc-accent: #4F4BFF; --sc-accent-ink: #FFFFFF;
+    --sc-canvas: #F6F5F1; --sc-surface: #FFFFFF; --plate: #0E1A18; --hot: #FF6B4A; --tint: #DCEFEA;
+    --sc-ink: #121417;    --sc-ink-soft: #5F646B; --line: rgba(18,20,23,.12);
+    --sc-accent: #0F6B5C; --sc-accent-ink: #FFFFFF;
     --sc-font-display: "Archivo", system-ui, sans-serif;
     --sc-font-text: "Inter", system-ui, sans-serif;
     --g: clamp(20px, 4vw, 56px);
@@ -58,10 +58,10 @@
 
   /* ---------- 1 · the particle stage (arrival WOW + morphs + Gratis peak) ---------- */
   .stage [data-sc-stage] { overflow: clip; background:
-    radial-gradient(55% 50% at 72% 32%, rgba(79,75,255,.10), transparent 70%), var(--sc-canvas); }
+    radial-gradient(55% 50% at 72% 32%, rgba(15,107,92,.10), transparent 70%), var(--sc-canvas); }
   #fx { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .no-fx .stage [data-sc-stage]::before { content: ""; position: absolute; right: 8%; top: 12%; width: 38vmin; aspect-ratio: 1; border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #CFCBFF, #4F4BFF 45%, transparent 70%); filter: blur(2px); opacity: .8; }
+    background: radial-gradient(circle at 35% 35%, #DCEFEA, #0F6B5C 45%, transparent 70%); filter: blur(2px); opacity: .8; }
   .stage__hero { position: absolute; inset: 0; z-index: 2; display: grid; align-content: end; gap: 28px; padding: 0 var(--g) clamp(36px, 8vh, 84px);
     transition: opacity .6s var(--ease), transform .8s var(--ease); }
   .stage:not([data-step="0"]) .stage__hero { opacity: 0; transform: translateY(-30px); pointer-events: none; }
@@ -94,9 +94,9 @@
   .ask input:focus { outline: none; } .ask__field:focus-within { border-color: var(--sc-accent); }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; font: 600 15px/1 var(--sc-font-text);
     background: var(--sc-accent); color: var(--sc-accent-ink); text-decoration: none; border: 0; border-radius: 999px; padding: 15px 22px; cursor: pointer;
-    transition: transform .14s var(--ease), box-shadow .16s var(--ease); box-shadow: 0 10px 24px -12px rgba(47,43,224,.55); }
+    transition: transform .14s var(--ease), box-shadow .16s var(--ease); box-shadow: 0 10px 24px -12px rgba(15,107,92,.55); }
   .btn:active { transform: scale(.97); }
-  @media (hover:hover) and (pointer:fine) { .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -14px rgba(47,43,224,.95); } }
+  @media (hover:hover) and (pointer:fine) { .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -14px rgba(15,107,92,.7); } }
   .ask .btn { margin: 6px 0; }
   .hero__meta { font-size: 14px; color: var(--sc-ink-soft); max-width: 30ch; }
 
@@ -123,7 +123,7 @@
   .card--m { width: 156px; aspect-ratio: 9/19.5; border-radius: 26px; box-shadow: 0 0 0 6px #111114, 0 30px 60px -24px rgba(17,17,20,.45); }
   .card span { position: absolute; left: 10px; bottom: 10px; font: 600 12px/1 var(--sc-font-text); background: rgba(255,255,255,.9); color: #111114; padding: 7px 10px; border-radius: 999px; backdrop-filter: blur(6px); }
   .ring::after { content: ""; position: absolute; left: 50%; bottom: 6%; width: 60%; height: 40px; translate: -50% 0; background: radial-gradient(closest-side, rgba(17,17,20,.12), transparent); filter: blur(6px); pointer-events: none; }
-  .sites { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 40px; margin-top: clamp(20px, 4vh, 40px); }
+  .sites { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 40px; margin-top: clamp(20px, 4vh, 40px); }
   .label { display: grid; gap: 4px; font-size: 15px; border-top: 1px solid var(--line); padding-top: 14px; align-content: start; }
   .label b { font: 700 1.35rem/1.15 var(--sc-font-display); letter-spacing: -.01em; }
   .label span { color: var(--sc-ink-soft); }
@@ -171,9 +171,9 @@
   .price dd b { display: block; font: 700 1.3rem/1.2 var(--sc-font-display); margin-bottom: 4px; }
   .price dd span { color: var(--sc-ink-soft); }
   .launch { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 0 0 clamp(26px, 4vh, 40px); }
-  .launch__pill { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; background: rgba(79,75,255,.08); box-shadow: inset 0 0 0 1px rgba(79,75,255,.3); font: 600 14px/1 var(--sc-font-text); color: #3532C9; }
-  .launch__pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--sc-accent); box-shadow: 0 0 0 0 rgba(143,139,255,.7); animation: ping 1.8s infinite; }
-  @keyframes ping { 70% { box-shadow: 0 0 0 10px rgba(143,139,255,0); } 100% { box-shadow: 0 0 0 0 rgba(143,139,255,0); } }
+  .launch__pill { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; background: rgba(255,107,74,.1); box-shadow: inset 0 0 0 1px rgba(255,107,74,.4); font: 600 14px/1 var(--sc-font-text); color: #B83A1E; }
+  .launch__pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--hot); box-shadow: 0 0 0 0 rgba(255,107,74,.6); animation: ping 1.8s infinite; }
+  @keyframes ping { 70% { box-shadow: 0 0 0 10px rgba(255,107,74,0); } 100% { box-shadow: 0 0 0 0 rgba(255,107,74,0); } }
   .launch p { margin: 0; font-size: 15px; color: var(--sc-ink-soft); }
   .launch p b { color: var(--sc-ink); font-weight: 600; }
   .wa { position: fixed; z-index: 70; right: var(--g); bottom: 22px; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #25D366; color: #fff;
@@ -195,9 +195,9 @@
   .who { --sc-ink: #F1EFEA; --sc-ink-soft: #9C9AA8; background: var(--plate); color: var(--sc-ink); border-radius: clamp(24px, 3vw, 44px); margin: 0 clamp(8px, 1.4vw, 20px); padding: clamp(90px, 14vh, 150px) var(--g); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px clamp(40px, 7vw, 110px); align-items: center; }
   .who figure { margin: 0; position: relative; max-width: 520px; }
   .who img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border-radius: 6px; }
-  .who .pin { position: absolute; z-index: 1; top: 18px; right: 18px; rotate: 4deg; background: var(--sc-accent); color: #fff; font: 700 14px/1 var(--sc-font-text); letter-spacing: .02em; padding: 11px 16px; border-radius: 999px; box-shadow: 0 14px 30px -12px rgba(47,43,224,.7); }
+  .who .pin { position: absolute; z-index: 1; top: 18px; right: 18px; rotate: 4deg; background: var(--sc-accent); color: #fff; font: 700 14px/1 var(--sc-font-text); letter-spacing: .02em; padding: 11px 16px; border-radius: 999px; box-shadow: 0 14px 30px -12px rgba(15,107,92,.6); }
   .who figcaption { margin-top: 12px; font-size: 13px; color: #8E8B83; letter-spacing: .02em; }
-  .who .kicker { color: #A9A6FF; }
+  .who .kicker { color: #7FD3BF; }
   .who h2 { margin: 0 0 24px; font: 800 clamp(3rem, 7.4vw, 7rem)/.88 var(--sc-font-display); font-stretch: 112%; letter-spacing: -.045em; }
   .who .lead { margin: 0 0 34px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; max-width: 40ch; color: #DAD7CF; }
   .who dl { margin: 0 0 40px; border-top: 1px solid rgba(243,241,236,.16); max-width: 560px; }
@@ -205,7 +205,7 @@
   .who dt { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #8E8B83; padding-top: 3px; }
   .who dd { margin: 0; font-size: 17px; color: var(--sc-ink); }
   .who .sign { margin: 0 0 26px; font: 700 clamp(1.5rem, 2.6vw, 2.2rem)/1.1 var(--sc-font-display); letter-spacing: -.02em; max-width: 18ch; }
-  .who .sign em { font-style: normal; color: #A9A6FF; }
+  .who .sign em { font-style: normal; color: #7FD3BF; }
   .who .btn { display: inline-block; background: var(--sc-ink); color: var(--plate); box-shadow: none; font: 600 16px/1 var(--sc-font-text); padding: 17px 26px; border-radius: 999px; text-decoration: none; transition: transform .2s var(--ease), background-color .2s var(--ease); }
   .who .btn:hover { background: #fff; transform: translateY(-2px); }
 
@@ -325,16 +325,13 @@
     <div class="ring" id="ring" aria-label="Webs hechas por Noqode">
       <div class="ring__spin" id="spin">
         <a class="card card--d" style="--a:0deg" href="https://stoporosis.es" target="_blank" rel="noopener"><img src="assets/stop-d.webp" width="1440" height="900" alt="Web de Stoporosis en ordenador" draggable="false"><span>stoporosis.es</span></a>
-        <a class="card card--m" style="--a:72deg" href="/demos/equilibrio/" target="_blank" rel="noopener"><img src="assets/eq-m.webp" width="390" height="844" alt="Demo de Equilibrio en el móvil" draggable="false"></a>
         <a class="card card--d" style="--a:144deg" href="https://ugccreators.es" target="_blank" rel="noopener"><img src="assets/ugc-d.webp" width="1600" height="773" alt="Web de UGC Creators en ordenador" draggable="false"><span>ugccreators.es</span></a>
         <a class="card card--m" style="--a:216deg" href="https://stoporosis.es" target="_blank" rel="noopener"><img src="assets/stop-m.webp" width="560" height="1211" alt="Web de Stoporosis en el móvil" draggable="false"></a>
-        <a class="card card--d" style="--a:288deg" href="/demos/equilibrio/" target="_blank" rel="noopener"><img src="assets/eq-d.webp" width="1440" height="900" alt="Demo de Equilibrio en ordenador" draggable="false"><span data-i18n="eqTag">Demo · Equilibrio</span></a>
       </div>
     </div>
     <div class="sites">
       <div class="label" data-sc-in><b>Stoporosis</b><span data-i18n="stopWhat">Programa online de fuerza para la osteoporosis.</span><span data-i18n="stopDid">Web completa, WhatsApp y móvil.</span><a href="https://stoporosis.es" target="_blank" rel="noopener" data-i18n="stopLink">Ver stoporosis.es ↗</a></div>
       <div class="label" data-sc-in><b>UGC Creators</b><span data-i18n="ugcWhat">Agencia de vídeos UGC para marcas.</span><span data-i18n="ugcDid">Web completa, blog y móvil.</span><a href="https://ugccreators.es" target="_blank" rel="noopener" data-i18n="ugcLink">Ver ugccreators.es ↗</a></div>
-      <div class="label" data-sc-in><b>Equilibrio</b><span data-i18n="eqWhat">Demo para un salón de estética en Benfica, Lisboa.</span><span data-i18n="eqDid">Así es una demo gratis.</span><a href="/demos/equilibrio/" target="_blank" rel="noopener" data-i18n="eqLink">Ver la demo ↗</a></div>
     </div>
   </section>
 
