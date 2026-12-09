@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fisiovital Benidorm · Fisioterapia y osteopatía</title>
+<meta name="claude:search" content="Landing page demo for a physiotherapy and osteopathy clinic, built as a split screen. Each pain on the dark side meets its treatment on the light side while the dividing line, drawn as a spine, straightens as you scroll and finally sweeps aside to leave the appointment buttons. Slate and sage green; a clinic website redesign.">
+<meta name="description" content="Fisioterapia y osteopatía en Benidorm para bebés, niños y adultos. Carrer de Sant Antoni 6. Pide cita por WhatsApp o en el 697 652 566.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23F3F5F1'/><path d='M16 4v24' stroke='%232F6B4F' stroke-width='2.4'/><path d='M12 9h8M12 14h8M12 19h8M12 24h8' stroke='%232F6B4F' stroke-width='2'/></svg>">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  @font-face { font-family: "Outfit"; src: url(fonts/outfit-latin-300-normal.woff2) format("woff2"); font-weight: 300; font-display: swap; }
+  @font-face { font-family: "Outfit"; src: url(fonts/outfit-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Outfit"; src: url(fonts/outfit-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Outfit"; src: url(fonts/outfit-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Outfit"; src: url(fonts/outfit-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+  :root {
+    --sc-canvas:     #F3F5F1;
+    --sc-surface:    #FFFFFF;
+    --sc-ink:        #15201B;
+    --sc-ink-soft:   #47564E;
+    --sc-accent:     #2F6B4F;
+    --sc-accent-ink: #FFFFFF;
+    --sc-font-display: "Outfit", system-ui, sans-serif;
+    --sc-font-text:    "Outfit", system-ui, sans-serif;
+    --dark: #1C2427; --dark-ink: #E6ECE8; --dark-soft: #A9B6AF; --dark-accent: #8FC9A9;
+    --split: 50vw;
+  }
+  body { background: var(--sc-canvas); }
+  .sc-display { font-weight: 600; letter-spacing: -0.03em; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* ── The two grounds, held for the whole page ──────────── */
+  .ground { position: fixed; top: 0; bottom: 0; left: 0; width: var(--split); background: var(--dark); z-index: 0; }
+  .ground::after { content: ""; position: absolute; inset: 0; background: radial-gradient(80% 60% at 30% 30%, rgb(143 201 169 / 0.06), transparent 70%); }
+
+  /* ── The divider is the chrome: a spine that straightens ── */
+  .spine { position: fixed; top: 0; height: 100vh; left: var(--split); width: 120px; translate: -60px 0; z-index: 30; pointer-events: none; overflow: visible; }
+  .spine path { fill: none; stroke-linecap: round; }
+  .spine .cord { stroke: var(--dark-accent); stroke-width: 2.2; }
+  .spine .vert { stroke: #C9DCCF; stroke-width: 2.6; }
+  .sides { position: fixed; top: var(--sc-5); left: var(--split); translate: -50% 0; z-index: 61; display: flex; align-items: center; gap: var(--sc-5); font-size: var(--sc-t-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+  .sides .l { color: var(--dark-soft); } .sides .r { color: var(--sc-ink-soft); }
+  .sides .l, .sides .r { transition: opacity 200ms var(--sc-ease-out); }
+  .brand { position: fixed; top: var(--sc-4); left: var(--sc-gutter); z-index: 60; color: var(--dark-ink); text-decoration: none; font-weight: 600; letter-spacing: -0.01em; font-size: var(--sc-t-base); }
+  .brand span { color: var(--dark-accent); }
+  .cita { position: fixed; top: var(--sc-3); right: var(--sc-gutter); z-index: 60; }
+
+  .btn { display: inline-flex; align-items: center; gap: var(--sc-2); font: 500 var(--sc-t-sm)/1 var(--sc-font-text); color: var(--sc-accent-ink); background: var(--sc-accent); padding: 0.85em 1.3em; border-radius: var(--sc-r-sm); text-decoration: none; white-space: nowrap; box-shadow: var(--sc-e1); transition: background-color 160ms var(--sc-ease-out), transform 120ms var(--sc-ease-out); }
+  .btn:hover { background: #245740; }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible, a:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 3px; }
+  .btn--line { background: transparent; color: var(--sc-ink); box-shadow: inset 0 0 0 1.5px var(--sc-ink); }
+  .btn--line:hover { background: rgb(21 32 27 / 0.06); }
+
+  main { position: relative; z-index: 10; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; }
+  .row > * { padding: 0 clamp(2rem, 5vw, 6rem); }
+  .izq { color: var(--dark-ink); }
+  .izq .soft { color: var(--dark-soft); }
+  .der { color: var(--sc-ink); }
+
+  /* ── 1 · Portada partida ──────────────────────────────── */
+  .portada { min-height: 100svh; align-items: center; padding-top: 4rem; }
+  .portada .big { font-size: clamp(3.4rem, 1.6rem + 6vw, 8rem); line-height: 0.94; margin: 0; font-weight: 600; letter-spacing: -0.045em; }
+  .portada .der .big { color: var(--sc-accent); }
+  .portada p:not(.big) { font-size: var(--sc-t-lg); font-weight: 300; line-height: 1.45; max-width: 26ch; margin: var(--sc-5) 0 0; }
+  .portada .der p:not(.big) { color: var(--sc-ink-soft); }
+  .portada .der .acc { margin-top: var(--sc-6); display: flex; gap: var(--sc-3); flex-wrap: wrap; }
+
+  /* ── 2 · Casos: problem left, answer right ────────────── */
+  .casos { padding-block: clamp(3rem, 8vh, 6rem); }
+  .caso { min-height: 62svh; align-items: center; }
+  .caso .izq p { font-size: var(--sc-t-2xl); line-height: 1.1; letter-spacing: -0.03em; font-weight: 500; margin: 0; max-width: 14ch; }
+  .caso .der h2 { font-size: var(--sc-t-xl); line-height: 1.15; margin: 0; font-weight: 600; letter-spacing: -0.02em; max-width: 22ch; }
+  .caso .der p { color: var(--sc-ink-soft); margin: var(--sc-3) 0 0; max-width: 34ch; }
+  .caso .der .tag { display: inline-block; font-size: var(--sc-t-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sc-accent); margin-bottom: var(--sc-3); }
+
+  /* ── 3 · Manos ────────────────────────────────────────── */
+  .manos { min-height: 100svh; align-items: center; padding-block: 8vh; }
+  .manos .izq p { font-size: var(--sc-t-2xl); line-height: 1.1; letter-spacing: -0.03em; font-weight: 500; margin: 0; max-width: 13ch; }
+  .manos figure { margin: 0; }
+  .manos figure img { width: 100%; max-width: 30rem; height: auto; display: block; border-radius: var(--sc-r-md); box-shadow: var(--sc-e3); }
+  .manos figcaption { font-size: var(--sc-t-sm); color: var(--sc-ink-soft); margin-top: var(--sc-4); max-width: 34ch; }
+
+  /* ── 4 · Cita: the collapse ───────────────────────────── */
+  .final [data-sc-stage] { display: grid; grid-template-rows: 1fr auto; }
+  .final .win { align-self: center; justify-self: end; width: calc(100vw - var(--split)); display: grid; place-items: center; padding: 0 var(--sc-gutter); }
+  .final .win > div { max-width: 40rem; width: 100%; }
+  .final h2 { font-size: clamp(3rem, 1.4rem + 6vw, 7.5rem); line-height: 0.94; letter-spacing: -0.045em; margin: 0; color: var(--sc-accent); }
+  .final .acc { display: flex; gap: var(--sc-3); flex-wrap: wrap; margin-top: var(--sc-6); }
+  .final .acc .btn { font-size: var(--sc-t-base); padding: 1em 1.5em; }
+  .final dl { margin: var(--sc-7) 0 0; display: grid; grid-template-columns: auto 1fr; gap: var(--sc-2) var(--sc-5); font-size: var(--sc-t-sm); border-top: 1px solid var(--sc-hairline); padding-top: var(--sc-4); }
+  .final dt { color: var(--sc-ink-soft); }
+  .final dd { margin: 0; }
+  .final dd a { color: var(--sc-ink); text-underline-offset: 4px; }
+  .final .leftover { position: absolute; left: clamp(2rem, 5vw, 6rem); top: 50%; translate: 0 -50%; color: var(--dark-ink); font-size: var(--sc-t-2xl); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; max-width: 12ch; margin: 0; opacity: calc(1 - var(--sc-p, 0) * 2.4); }
+  .foot { padding: var(--sc-4) var(--sc-gutter); font-size: var(--sc-t-xs); color: var(--sc-ink-soft); display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--sc-2); border-top: 1px solid var(--sc-hairline); background: var(--sc-canvas); }
+  .foot a { color: var(--sc-ink-soft); }
+
+  /* ── Mobile: the split becomes bands, the spine runs the left edge ── */
+  @media (max-width: 820px) {
+    .ground { display: none; }
+    .spine { left: 14px; translate: -60px 0; }
+    .sides { display: none; }
+    .brand { position: absolute; }
+    .cita .btn { padding: 0.75em 1em; }
+    .row { grid-template-columns: 1fr; }
+    .row > * { padding: 3rem var(--sc-gutter) 3rem calc(var(--sc-gutter) + 14px); }
+    .row .izq { background: var(--dark); }
+    .portada { padding-top: 0; min-height: auto; }
+    .portada .izq { padding-top: 6rem; }
+    .portada .big { font-size: clamp(3rem, 15vw, 4.4rem); }
+    .caso, .manos { min-height: auto; }
+    .caso .izq p, .manos .izq p { font-size: var(--sc-t-xl); }
+    .final .win { width: 100vw; padding-left: calc(var(--sc-gutter) + 14px); }
+    .final .leftover { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .final .leftover { opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<span data-sc-progress></span>
+
+<div class="ground" aria-hidden="true"></div>
+<svg class="spine" aria-hidden="true"><path class="cord" id="cord" d=""/><path class="vert" id="vert" d=""/></svg>
+<div class="sides" aria-hidden="true"><span class="l" id="sl">Cómo llegas</span><span class="r" id="sr">Qué hacemos</span></div>
+
+<a class="brand" href="#top">Fisio<span>vital</span> Benidorm</a>
+<div class="cita"><a class="btn" href="https://wa.me/34697652566">Pedir cita</a></div>
+
+<main id="top">
+  <h1 class="vh">Fisiovital Benidorm: fisioterapia y osteopatía para bebés, niños y adultos</h1>
+
+  <!-- 1 · Reconocimiento: both sides readable at once -->
+  <section class="row portada" aria-label="Presentación">
+    <div class="izq" data-sc-in>
+      <p class="big">Te duele.</p>
+      <p class="soft">El hombro, la espalda, el embarazo, el postparto. O tu bebé no está cómodo.</p>
+    </div>
+    <div class="der" data-sc-in>
+      <p class="big">Te mueves.</p>
+      <p>Fisioterapia y osteopatía en Benidorm, con técnicas manuales no invasivas.</p>
+      <div class="acc"><a class="btn" href="https://wa.me/34697652566">Pedir cita</a><a class="btn btn--line" href="#casos">Ver tratamientos</a></div>
+    </div>
+  </section>
+
+  <!-- 2 · Tensión que cede: every problem meets its answer -->
+  <section class="casos" id="casos" aria-label="Tratamientos">
+    <div class="row caso">
+      <div class="izq" data-sc-in><p>El hombro no sube como antes.</p></div>
+      <div class="der" data-sc-in><span class="tag">Hombro</span><h2>Readaptación neuromuscular específica del hombro.</h2></div>
+    </div>
+    <div class="row caso">
+      <div class="izq" data-sc-in><p>La espalda te avisa cada mañana.</p></div>
+      <div class="der" data-sc-in><span class="tag">Adultos</span><h2>Fisioterapia general y osteopatía.</h2></div>
+    </div>
+    <div class="row caso">
+      <div class="izq" data-sc-in><p>Estás embarazada o acabas de dar a luz.</p></div>
+      <div class="der" data-sc-in><span class="tag">Embarazo</span><h2>Fisioterapia en embarazo, lactancia y postparto.</h2></div>
+    </div>
+    <div class="row caso">
+      <div class="izq" data-sc-in><p>Tu hijo o tu bebé necesita que lo vean.</p></div>
+      <div class="der" data-sc-in><span class="tag">Infantil</span><h2>Fisioterapia infantil y osteopatía pediátrica.</h2></div>
+    </div>
+    <div class="row caso">
+      <div class="izq" data-sc-in><p>Quieres entender cómo se mueve el cuerpo.</p></div>
+      <div class="der" data-sc-in><span class="tag">Método BMT</span><h2>Neuromecánica funcional.</h2><p>Tratamiento con el Método BMT y curso de formación para profesionales.</p></div>
+    </div>
+  </section>
+
+  <!-- 3 · Confianza -->
+  <section class="row manos" aria-label="Cómo trabajamos">
+    <div class="izq" data-sc-in><p>Bebés, niños y adultos.</p></div>
+    <div class="der">
+      <figure data-sc-reveal="up" data-sc-reveal-at="0 0.35">
+        <img src="assets/manos.webp" width="896" height="1120" alt="Manos de una fisioterapeuta tratando el hombro de una paciente sentada, de espaldas.">
+        <figcaption>Técnicas manuales y no invasivas. Imagen ilustrativa.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4 · PICO + cierre: the spine sweeps left, one side wins -->
+  <section class="final" id="final" data-sc-act="pin" data-sc-span="2">
+    <div data-sc-stage>
+      <p class="leftover" aria-hidden="true">Ya sabes dónde te duele.</p>
+      <div class="win">
+        <div>
+          <h2 class="sc-display" data-sc-cue="0.2" data-sc-kinetic="lines">Pide cita.</h2>
+          <div class="acc" data-sc-cue="0.3" data-sc-rise="0">
+            <a class="btn" href="https://wa.me/34697652566">Pedir cita</a>
+            <a class="btn btn--line" href="tel:+34697652566">Llamar al 697 652 566</a>
+          </div>
+          <dl data-sc-cue="0.36">
+            <dt>Dónde</dt><dd>Carrer de Sant Antoni 6, 03501 Benidorm</dd>
+            <dt>Correo</dt><dd><a href="mailto:info@fisiovitalbenidorm.com">info@fisiovitalbenidorm.com</a></dd>
+          </dl>
+        </div>
+      </div>
+      <footer class="foot"><span>Fisiovital Benidorm</span><span>Demo de rediseño por <a href="https://noqode.es">Noqode</a> · imagen ilustrativa</span></footer>
+    </div>
+  </section>
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+/* Signature: the divider is a spine. It starts twisted, straightens as the
+   visitor scrolls through the treatments, and in the final act it sweeps to the
+   left edge, collapsing the "pain" side so only the appointment remains. */
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mobile = matchMedia('(max-width: 820px)');
+  var cord = document.getElementById('cord'), vert = document.getElementById('vert');
+  var sl = document.getElementById('sl'), sr = document.getElementById('sr');
+  var fin = document.getElementById('final'), root = document.documentElement;
+  var amp = 54, t = 0;
+
+  function frame(now) {
+    t = now / 1000;
+    var H = innerHeight, max = Math.max(1, fin.offsetTop - H * 0.6);
+    var g = Math.max(0, Math.min(1, scrollY / max));
+    var c = Math.max(0, Math.min(1, (scrollY - (fin.offsetTop - H * 0.2)) / (fin.offsetHeight - H * 0.8)));
+    var wantAmp = (mobile.matches ? 6 : 54) * Math.pow(1 - g, 1.4);
+    amp += (wantAmp - amp) * (reduce ? 1 : 0.1);
+    var breathe = reduce ? 0 : Math.sin(t * 1.4) * 1.5 * (1 - g);
+
+    if (!mobile.matches) {
+      var e = c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+      root.style.setProperty('--split', (50 * (1 - e)).toFixed(3) + 'vw');
+      sl.style.opacity = String(1 - e * 1.6); sr.style.opacity = String(1 - e * 1.6);
+    }
+    var d = '', v = '', step = 30;
+    for (var y = -10, i = 0; y <= H + 10; y += 6, i++) {
+      var x = 60 + (amp + breathe) * Math.sin(y / H * Math.PI * 3 + 0.6) * Math.sin(y / H * Math.PI);
+      d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y;
+    }
+    for (var yy = 14; yy < H; yy += step) {
+      var xx = 60 + (amp + breathe) * Math.sin(yy / H * Math.PI * 3 + 0.6) * Math.sin(yy / H * Math.PI);
+      var slope = (amp + breathe) * Math.cos(yy / H * Math.PI * 3 + 0.6) * (Math.PI * 3 / H) * 0.6;
+      var w = 9 + 2 * Math.sin(yy * 0.05);
+      v += 'M' + (xx - w).toFixed(1) + ' ' + (yy + slope * w * 8).toFixed(1) + 'L' + (xx + w).toFixed(1) + ' ' + (yy - slope * w * 8).toFixed(1);
+    }
+    cord.setAttribute('d', d); vert.setAttribute('d', v);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

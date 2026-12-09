@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sutargi · Merluza a la ondarresa en Ondarroa</title>
+<meta name="claude:search" content="Landing page demo for a seafood restaurant in a Basque fishing port, built as a scroll experience. The visitor scrolls past a misty harbour while a fishing line lowers, a hake dish appears under the hook, and the line finally hooks the reservation button. Dark sea-green, bone type, one red accent; a restaurant website redesign mock-up.">
+<meta name="description" content="Restaurante Sutargi en Ondarroa: pescado del Cantábrico y merluza a la ondarresa. De martes a domingo, de 12:00 a 00:00. Reserva en el 946 832 258.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B1513'/><path d='M20 5v13a5 5 0 1 1-10 0' fill='none' stroke='%23EEE8DC' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<link rel="preload" href="fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  @font-face { font-family: "Archivo"; src: url(fonts/archivo-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Archivo"; src: url(fonts/archivo-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Archivo"; src: url(fonts/archivo-latin-800-normal.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+  @font-face { font-family: "Outfit"; src: url(fonts/outfit-latin-300-normal.woff2) format("woff2"); font-weight: 300; font-display: swap; }
+  @font-face { font-family: "Outfit"; src: url(fonts/outfit-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Outfit"; src: url(fonts/outfit-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+
+  :root {
+    --sc-canvas:     #0B1513;
+    --sc-surface:    #13211E;
+    --sc-ink:        #EEE8DC;
+    --sc-ink-soft:   #AEB8B1;
+    --sc-accent:     #C2402B;
+    --sc-accent-ink: #FFF8F2;
+    --sc-font-display: "Archivo", system-ui, sans-serif;
+    --sc-font-text:    "Outfit", system-ui, sans-serif;
+    --sc-shadow-color: 165 40% 3%;
+    --line-x: 63vw;
+    --hook-y: 30vh;
+  }
+  body { font-weight: 400; letter-spacing: 0.005em; }
+  .sc-display { font-weight: 800; }
+
+  /* ── Bar ───────────────────────────────────────────────── */
+  .bar {
+    position: fixed; inset: 0 0 auto 0; z-index: var(--sc-z-chrome);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: var(--sc-4) var(--sc-gutter);
+  }
+  .bar::before { content: ""; position: absolute; inset: 0 0 -40px 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(to bottom, color-mix(in oklab, var(--sc-canvas) 78%, transparent), transparent); }
+  .mark { font-family: var(--sc-font-display); font-weight: 800; letter-spacing: 0.18em; font-size: var(--sc-t-sm); color: var(--sc-ink); text-decoration: none; }
+  .mark small { font-family: var(--sc-font-text); font-weight: 400; letter-spacing: 0.04em; color: var(--sc-ink-soft); margin-left: var(--sc-3); font-size: var(--sc-t-xs); }
+  .btn {
+    display: inline-flex; align-items: center; gap: var(--sc-2);
+    font: 500 var(--sc-t-sm)/1 var(--sc-font-text); letter-spacing: 0.01em;
+    color: var(--sc-accent-ink); background: var(--sc-accent);
+    padding: 0.85em 1.3em; border-radius: var(--sc-r-sm); text-decoration: none; white-space: nowrap;
+    box-shadow: var(--sc-e1); transition: background-color 160ms var(--sc-ease-out), transform 120ms var(--sc-ease-out);
+  }
+  .btn:hover { background: #A93522; }
+  .btn:active { transform: translateY(1px) scale(0.98); }
+  .btn:focus-visible { outline: 2px solid var(--sc-ink); outline-offset: 3px; }
+  .btn--ghost { background: transparent; color: var(--sc-ink); box-shadow: inset 0 0 0 1px var(--sc-hairline-strong); }
+  .btn--ghost:hover { background: color-mix(in oklab, var(--sc-ink) 8%, transparent); }
+
+  /* ── Signature: el sedal ───────────────────────────────── */
+  .sedal { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 40; pointer-events: none; overflow: visible; }
+  .sedal path, .sedal line { fill: none; stroke: color-mix(in oklab, var(--sc-ink) 72%, transparent); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+  .sedal .hook { stroke: var(--sc-ink); stroke-width: 2; stroke-linecap: round; }
+  .sedal .plomo { fill: #8C9590; stroke: none; }
+  .sedal .boya { fill: var(--sc-accent); stroke: none; }
+
+  /* ── 1 · Puerto (layered hero) ─────────────────────────── */
+  .puerto [data-sc-stage] { background: var(--sc-canvas); }
+  .puerto .plane { position: absolute; inset: 0; will-change: transform, opacity; }
+  .puerto .plate-far img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; max-width: none; }
+  .puerto .plate-far {
+    transform: scale(calc(1.04 + var(--sc-p, 0) * 0.12)) translateY(calc(var(--sc-p, 0) * -2.5%));
+    transform-origin: 68% 58%;
+  }
+  .puerto .mist-rear {
+    background:
+      radial-gradient(60% 34% at 22% 62%, rgb(200 212 214 / 0.42), transparent 70%),
+      radial-gradient(45% 22% at 70% 72%, rgb(200 212 214 / 0.20), transparent 70%);
+    transform: translateX(calc(var(--sc-p, 0) * -9vw));
+    opacity: calc(0.75 + var(--sc-p, 0) * 0.25);
+    filter: blur(6px);
+  }
+  .puerto .shade {
+    background: radial-gradient(70% 80% at 12% 70%, rgb(8 16 15 / 0.66), transparent 66%);
+  }
+  .puerto .titulo {
+    position: absolute; left: var(--sc-gutter); bottom: clamp(4rem, 13vh, 9rem); width: min(40rem, 46vw); z-index: 3;
+    transform: translateY(calc(var(--sc-p, 0) * -14vh));
+    opacity: calc(1 - var(--sc-p, 0) * 1.5);
+  }
+  .puerto .hero-h { font-size: clamp(2.6rem, 1.2rem + 4.6vw, 5.6rem); margin: 0; text-wrap: balance; }
+  .puerto .titulo p { margin-top: var(--sc-5); max-width: 34ch; color: #D8DDD8; font-size: var(--sc-t-lg); font-weight: 300; line-height: 1.45; }
+  .puerto .titulo .acciones { display: flex; gap: var(--sc-3); flex-wrap: wrap; margin-top: var(--sc-6); }
+  .puerto .mist-front {
+    z-index: 4;
+    background:
+      linear-gradient(to top, var(--sc-canvas) 0%, var(--sc-canvas) 18%, rgb(11 21 19 / 0) 62%),
+      radial-gradient(80% 40% at 40% 88%, rgb(196 206 206 / 0.38), transparent 70%);
+    transform: translateY(calc((1 - var(--sc-p, 0)) * 78vh));
+  }
+  .puerto .sink { z-index: 5; background: var(--sc-canvas); opacity: calc((var(--sc-p, 0) - 0.72) * 3.6); pointer-events: none; }
+
+  /* ── 2 · Silencio ──────────────────────────────────────── */
+  .silencio { padding-block: clamp(6rem, 22vh, 14rem) clamp(5rem, 16vh, 10rem); }
+  .silencio .sc-wrap { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .silencio .linea { font-family: var(--sc-font-display); font-weight: 600; font-size: var(--sc-t-xl); line-height: 1.25; letter-spacing: -0.01em; max-width: 24ch; margin: 0; }
+  .silencio .linea + .linea { margin-top: clamp(4rem, 14vh, 8rem); margin-left: clamp(0rem, 18vw, 22rem); color: var(--sc-ink-soft); }
+
+  /* ── 3 · La merluza (peak) ─────────────────────────────── */
+  .merluza [data-sc-stage] { background: #070D0C; }
+  .merluza .luz {
+    position: absolute; inset: 0;
+    background: radial-gradient(34vw 34vw at var(--line-x) 62%, rgb(255 236 200 / 0.16), transparent 70%);
+    opacity: calc(var(--sc-p, 0) * 2.2);
+  }
+  .merluza .plato {
+    position: absolute; left: var(--line-x); top: 62%;
+    width: min(44vw, 66vh); aspect-ratio: 1; translate: -50% -50%;
+    transform: translateY(calc((1 - min(1, var(--sc-p, 0) * 2.1)) * 46vh)) scale(calc(0.86 + min(1, var(--sc-p, 0) * 2.1) * 0.14)) rotate(calc((1 - min(1, var(--sc-p, 0) * 2.1)) * -14deg));
+    filter: brightness(calc(0.25 + min(1, var(--sc-p, 0) * 2.4) * 0.75)) drop-shadow(0 30px 40px rgb(0 0 0 / 0.55));
+    will-change: transform, filter;
+  }
+  .merluza .plato img { width: 100%; height: 100%; max-width: none; }
+  .merluza .vapor { position: absolute; left: var(--line-x); top: 40%; width: 22vw; height: 30vh; translate: -50% -50%;
+    background: radial-gradient(50% 50% at 50% 60%, rgb(240 236 226 / 0.10), transparent 70%); filter: blur(18px);
+    transform: translateY(calc(var(--sc-p, 0) * -8vh)); opacity: calc(var(--sc-p, 0) * 1.6 - 0.4); }
+  .merluza .texto { position: absolute; left: var(--sc-gutter); top: 50%; translate: 0 -50%; max-width: min(30rem, 34vw); }
+  .merluza h2 { margin: 0; }
+  .merluza .detalle { margin-top: var(--sc-5); color: var(--sc-ink-soft); font-size: var(--sc-t-lg); font-weight: 300; line-height: 1.5; max-width: 26ch; }
+
+  /* ── 4 · La casa ───────────────────────────────────────── */
+  .casa { padding-block: clamp(3rem, 8vh, 6rem) var(--sc-section); background: var(--sc-canvas); }
+  .casa .grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 5vw, 5rem); align-items: end; }
+  .casa figure { order: 2; margin: 0; border-radius: var(--sc-r-sm); overflow: hidden; box-shadow: var(--sc-e2); }
+  .casa figure img { width: 100%; height: auto; display: block; }
+  .casa figcaption { font-size: var(--sc-t-xs); color: var(--sc-ink-soft); padding: var(--sc-2) 0 0; }
+  .casa h2 { margin: 0; }
+  .horario { margin-top: var(--sc-7); border-top: 1px solid var(--sc-hairline); }
+  .horario div { display: flex; justify-content: space-between; gap: var(--sc-4); padding: var(--sc-4) 0; border-bottom: 1px solid var(--sc-hairline); }
+  .horario dt { color: var(--sc-ink-soft); }
+  .horario dd { margin: 0; font-variant-numeric: tabular-nums; text-align: right; }
+  .horario a { color: var(--sc-ink); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+  /* ── 5 · Reserva (close) ───────────────────────────────── */
+  .reserva [data-sc-stage] { background: radial-gradient(120% 80% at 50% 100%, #12221F, var(--sc-canvas) 70%); display: grid; grid-template-rows: 1fr auto; }
+  .reserva .inner { align-self: center; padding: 0 var(--sc-gutter); max-width: var(--sc-maxw); margin: 0 auto; width: 100%; position: relative; min-height: 70vh; }
+  .reserva h2 { position: absolute; left: var(--sc-gutter); top: 18vh; margin: 0; max-width: 11ch; }
+  .reserva .picada { position: absolute; left: calc(var(--line-x) - (100vw - min(100vw, var(--sc-maxw))) / 2); top: 50vh; translate: -50% 0; text-align: center; }
+  .reserva .picada .btn { font-size: var(--sc-t-base); padding: 1.05em 1.7em; }
+  .reserva .picada p { margin: var(--sc-4) 0 0; color: var(--sc-ink-soft); font-size: var(--sc-t-sm); }
+  .reserva .picada p a { color: var(--sc-ink); }
+  .btn.pica { animation: pica 620ms var(--sc-ease-out) 1; }
+  @keyframes pica { 0% { transform: translateY(0); } 22% { transform: translateY(-10px); } 48% { transform: translateY(3px); } 100% { transform: translateY(0); } }
+  .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--sc-3); padding: var(--sc-5) var(--sc-gutter); font-size: var(--sc-t-xs); color: var(--sc-ink-soft); border-top: 1px solid var(--sc-hairline); }
+  .foot a { color: var(--sc-ink-soft); }
+
+  /* ── Mobile art direction ──────────────────────────────── */
+  @media (max-width: 760px) {
+    :root { --line-x: 88vw; --hook-y: 24vh; }
+    .bar .mark small { display: none; }
+    .bar .btn { padding: 0.75em 1em; }
+    .puerto .plate-far img { object-position: 50% 50%; }
+    .puerto .shade { background: linear-gradient(to bottom, rgb(8 16 15 / 0.0) 30%, rgb(8 16 15 / 0.78) 78%); }
+    .puerto .titulo { bottom: 6rem; right: var(--sc-gutter); width: auto; }
+    .puerto .titulo h1 { font-size: clamp(2.3rem, 9.5vw, 3rem); }
+    .puerto .hero-h { font-size: clamp(2.6rem, 1.2rem + 4.6vw, 5.6rem); margin: 0; text-wrap: balance; }
+  .puerto .titulo p { font-size: var(--sc-t-base); }
+    .silencio .linea + .linea { margin-left: 0; }
+    .merluza .texto { top: 12vh; translate: 0 0; max-width: 78vw; }
+    .merluza .detalle { font-size: var(--sc-t-base); }
+    .merluza .plato { left: 56vw; top: 66%; width: 92vw; }
+    .merluza .luz { background: radial-gradient(70vw 70vw at 56vw 66%, rgb(255 236 200 / 0.16), transparent 70%); }
+    .casa .grid { grid-template-columns: 1fr; } .casa figure { order: 0; }
+    .reserva h2 { top: 13vh; font-size: var(--sc-t-2xl); right: 22vw; }
+    .reserva .picada { left: auto; right: var(--sc-gutter); translate: 0 0; text-align: right; top: 52vh; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .puerto .plane, .puerto .titulo, .merluza .plato, .merluza .vapor { transform: none !important; }
+    .puerto .titulo { opacity: 1; }
+    .puerto .mist-front { transform: translateY(100vh) !important; }
+    .puerto .sink { opacity: 0; }
+    .merluza .plato { filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.55)); }
+    .merluza .luz, .merluza .vapor { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<span data-sc-progress></span>
+<div class="sc-grain" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="mark" href="#top">SUTARGI<small>Ondarroa</small></a>
+  <a class="btn" href="tel:+34946832258">Reservar mesa</a>
+</header>
+
+<svg class="sedal" aria-hidden="true">
+  <path id="sedal-line" d=""/>
+  <circle class="boya" id="sedal-boya" r="5" cx="-20" cy="-20"/>
+  <ellipse class="plomo" id="sedal-plomo" rx="4" ry="7" cx="-20" cy="-20"/>
+  <path class="hook" id="sedal-hook" d=""/>
+</svg>
+
+<main id="top">
+
+  <!-- 1 · Calma: el puerto, capas que se separan -->
+  <section class="puerto" data-sc-act="pin" data-sc-span="2.4" data-sc-drift="#0B1513">
+    <div data-sc-stage>
+      <div class="plane plate-far">
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/harbour-m.webp">
+          <img src="assets/harbour.webp" width="1344" height="752" alt="Puerto pesquero del Cantábrico al anochecer, con casas de balcones verdes y rojos y barcos amarrados.">
+        </picture>
+      </div>
+      <div class="plane mist-rear" aria-hidden="true"></div>
+      <div class="plane shade" aria-hidden="true"></div>
+      <div class="titulo">
+        <h1 class="sc-display sc-display--xl hero-h">La merluza, como en Ondarroa.</h1>
+        <p>Pescado del Cantábrico en el puerto de Ondarroa.</p>
+        <div class="acciones">
+          <a class="btn" href="tel:+34946832258">Reservar mesa</a>
+          <a class="btn btn--ghost" href="#merluza">Ver la merluza</a>
+        </div>
+      </div>
+      <div class="plane mist-front" aria-hidden="true"></div>
+      <div class="plane sink" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- 2 · Curiosidad: silencio autorado, solo el sedal bajando -->
+  <section class="silencio" data-sc-drift="#0B1513">
+    <div class="sc-wrap" data-sc-in data-sc-stagger="80">
+      <p class="linea">Ondarroa vive del mar desde siempre.</p>
+      <p class="linea">Lo que sale del Cantábrico acaba aquí, en la mesa.</p>
+    </div>
+  </section>
+
+  <!-- 3 · PICO: la merluza aparece bajo el anzuelo -->
+  <section class="merluza" id="merluza" data-sc-act="pin" data-sc-span="3.2" data-sc-drift="#070D0C">
+    <div data-sc-stage>
+      <div class="luz" aria-hidden="true"></div>
+      <div class="vapor" aria-hidden="true"></div>
+      <div class="plato"><img src="assets/merluza.webp" width="1024" height="1024" alt="Dos lomos de merluza con piel dorada, láminas de ajo, guindilla y perejil, en plato blanco."></div>
+      <div class="texto">
+        <h2 class="sc-display sc-display--lg" data-sc-cue="0.18 1 0.14 0.1" data-sc-kinetic="lines">Merluza a la ondarresa.</h2>
+        <p class="detalle" data-sc-cue="0.42 1 0.14 0.1">La especialidad de la casa. Ajo, guindilla y aceite sobre el pescado del día.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Confianza: la casa, horario y teléfono -->
+  <section class="casa" data-sc-drift="#0B1513">
+    <div class="sc-wrap grid">
+      <figure data-sc-reveal="right" data-sc-reveal-at="0.05 0.45">
+        <img src="assets/casa.webp" width="1176" height="660" alt="Fachadas con balcones de madera sobre el muelle del puerto.">
+        <figcaption>Imagen ilustrativa.</figcaption>
+      </figure>
+      <div class="sc-stack" data-sc-in data-sc-stagger="60">
+        <h2 class="sc-display sc-display--md">Bar, comedor y carta de pescado.</h2>
+        <p class="sc-body">Ven a la barra o siéntate a comer. Las reservas se hacen por teléfono.</p>
+        <dl class="horario">
+          <div><dt>Martes a domingo</dt><dd>12:00 a 00:00</dd></div>
+          <div><dt>Lunes</dt><dd>Cerrado</dd></div>
+          <div><dt>Teléfono</dt><dd><a href="tel:+34946832258">946 832 258</a></dd></div>
+          <div><dt>Dónde</dt><dd>Ondarroa, Bizkaia</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Decisión: el anzuelo pica en la reserva -->
+  <section class="reserva" id="reserva" data-sc-act="pin" data-sc-span="1.3" data-sc-drift="#0B1513">
+    <div data-sc-stage>
+      <div class="inner">
+        <h2 class="sc-display sc-display--lg" data-sc-cue="0 1 0 0">¿Mesa para cuántos?</h2>
+        <div class="picada" data-sc-cue="0.02">
+          <a class="btn" id="cta-final" href="tel:+34946832258">Reservar mesa</a>
+          <p>o llama al <a href="tel:+34946832258">946 832 258</a></p>
+        </div>
+      </div>
+      <footer class="foot">
+        <span>Sutargi · Ondarroa</span>
+        <span>Demo de rediseño por <a href="https://noqode.es">Noqode</a> · imágenes ilustrativas</span>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+/* Signature: el sedal. A fishing line hangs from the top of the viewport for the
+   whole page. Scroll lowers it to its working depth, scroll speed makes it sway,
+   and in the closing act the hook travels to the reservation button and bites. */
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var line = document.getElementById('sedal-line'), hook = document.getElementById('sedal-hook');
+  var plomo = document.getElementById('sedal-plomo'), boya = document.getElementById('sedal-boya');
+  var cta = document.getElementById('cta-final'), close = document.getElementById('reserva');
+  var root = document.documentElement;
+  var lastY = scrollY, vel = 0, sway = 0, hookY = null, bitten = false;
+
+  function px(v) { var d = document.createElement('div'); d.style.cssText = 'position:absolute;visibility:hidden;width:' + v; document.body.appendChild(d); var w = d.getBoundingClientRect().width; d.remove(); return w; }
+  var cache = {};
+  function measure() { cache.x = px(getComputedStyle(root).getPropertyValue('--line-x')); cache.base = px(getComputedStyle(root).getPropertyValue('--hook-y').replace('vh', '') * innerHeight / 100 + 'px'); }
+  measure(); addEventListener('resize', measure);
+
+  function frame() {
+    var y = scrollY, H = innerHeight;
+    vel += ((y - lastY) - vel) * 0.12; lastY = y;
+    var target = reduce ? 0 : Math.max(-26, Math.min(26, vel * 0.9));
+    sway += (target - sway) * 0.08;
+
+    // depth: drops from 6vh to its working depth over the hero
+    var drop = Math.min(1, y / (H * 1.4));
+    var want = H * 0.06 + (cache.base - H * 0.06) * (1 - Math.pow(1 - drop, 3));
+
+    // closing act: the hook goes to the button
+    var cr = close.getBoundingClientRect(), b = cta.getBoundingClientRect();
+    var t = Math.max(0, Math.min(1, (H - cr.top) / (H * 0.9)));
+    var x = cache.x;
+    if (t > 0) {
+      var bx = b.left + b.width / 2, by = b.top - 6;
+      x = x + (bx - x) * t; want = want + (by - want) * t;
+      if (t > 0.98 && !bitten) { bitten = true; if (!reduce) cta.classList.add('pica'); }
+      if (t < 0.6 && bitten) { bitten = false; cta.classList.remove('pica'); }
+    }
+    hookY = hookY == null ? want : hookY + (want - hookY) * (reduce ? 1 : 0.14);
+    var hx = x + sway, hy = hookY;
+
+    line.setAttribute('d', 'M' + x + ' -4 Q ' + (x + sway * 0.35) + ' ' + (hy * 0.55) + ' ' + hx + ' ' + (hy - 30));
+    boya.setAttribute('cx', x + sway * 0.06); boya.setAttribute('cy', Math.min(hy * 0.18, 70));
+    plomo.setAttribute('cx', hx); plomo.setAttribute('cy', hy - 30);
+    hook.setAttribute('d', 'M' + hx + ' ' + (hy - 23) + ' L' + hx + ' ' + (hy - 2) + ' Q ' + hx + ' ' + (hy + 8) + ' ' + (hx - 7) + ' ' + (hy + 8) + ' Q ' + (hx - 13) + ' ' + (hy + 8) + ' ' + (hx - 13) + ' ' + (hy + 1));
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
