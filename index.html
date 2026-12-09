@@ -25,7 +25,8 @@
 <meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,900&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet">
+<script>(function(){var t;try{t=localStorage.getItem("nq-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
 <style>
   :root {
     --today: #E4E4E0; --today-2: #D6D6D1; --today-ink: #4E4E49; --today-soft: #8B8B84;
@@ -35,6 +36,12 @@
     --split: 50;  /* % of the viewport that still belongs to "today", driven by scroll */
     --pic: url(assets/cafe.webp);
   }
+  :root { --on-ink: #FFFFFF; --chrome: rgba(255,255,255,.8); --field: rgba(15,15,15,.3); --hover: #333; }
+  [data-theme="dark"] {
+    --today: #18181A; --today-2: #2B2B2E; --today-ink: #B4B3AE; --today-soft: #7B7A76;
+    --web: #0B0B0C; --ink: #F3F2ED; --soft: #9D9C97; --line: rgba(255,255,255,.1);
+    --on-ink: #0B0B0C; --chrome: rgba(24,24,26,.8); --field: rgba(255,255,255,.28); --hover: #D6D5D0;
+  }
   * { box-sizing: border-box; }
   html { background: var(--web); color: var(--ink); }
   body { margin: 0; font: 400 17px/1.55 var(--text); -webkit-font-smoothing: antialiased; overflow-x: clip; }
@@ -43,26 +50,56 @@
   .skip { position: absolute; left: -9999px; } .skip:focus { left: 12px; top: 12px; z-index: 100; background: var(--ink); color: #fff; padding: 8px 12px; }
   .d { font-family: var(--disp); font-weight: 700; letter-spacing: -.05em; line-height: .92; margin: 0; text-wrap: balance; }
   .lbl { font: 600 12px/1 var(--text); letter-spacing: .14em; text-transform: uppercase; margin: 0 0 20px; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; white-space: nowrap; font: 600 15px/1 var(--text); background: var(--ink); color: #fff; border: 0; border-radius: 999px;
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; white-space: nowrap; font: 600 15px/1 var(--text); background: var(--ink); color: var(--on-ink); border: 0; border-radius: 999px;
     padding: 17px 26px; text-decoration: none; cursor: pointer; transition: transform .2s var(--ease), background-color .2s var(--ease); }
-  .btn:hover { background: #333; } .btn:active { transform: scale(.97); }
+  .btn:hover { background: var(--hover); } .btn:active { transform: scale(.97); }
 
   /* ---------- chrome: logo, language, and the divider (the divider IS the navigation) ---------- */
   .logo { position: fixed; z-index: 70; top: 18px; left: var(--g); font: 700 22px/1 var(--disp); letter-spacing: -.05em; text-decoration: none; mix-blend-mode: difference; color: #fff; }
-  .lang { position: fixed; z-index: 70; top: 14px; right: var(--g); display: flex; padding: 3px; border-radius: 999px; background: rgba(255,255,255,.8); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 0 0 1px var(--line); }
+  .lang { position: fixed; z-index: 70; top: 14px; right: var(--g); display: flex; padding: 3px; border-radius: 999px; background: var(--chrome); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 0 0 1px var(--line); }
   .lang button { font: 600 12px/1 var(--text); letter-spacing: .06em; border: 0; background: transparent; color: var(--soft); padding: 8px 11px; border-radius: 999px; cursor: pointer; }
-  .lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+  .lang .th { color: var(--ink); font-size: 14px; padding: 6px 10px; }
   .div { position: fixed; z-index: 60; top: 0; bottom: 0; left: calc(var(--split) * 1%); width: 0; pointer-events: none; transition: opacity .4s var(--ease); }
   .div::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--ink); }
-  .div__grip { position: absolute; left: 0; bottom: 26px; translate: -50% 0; pointer-events: auto; cursor: ew-resize; touch-action: none; display: flex; align-items: center; border-radius: 999px; background: var(--ink); color: #fff;
+  .div__grip { position: absolute; left: 0; bottom: 26px; translate: -50% 0; pointer-events: auto; cursor: ew-resize; touch-action: none; display: flex; align-items: center; border-radius: 999px; background: var(--ink); color: var(--on-ink);
     font: 600 12px/1 var(--text); letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 14px 30px -12px rgba(0,0,0,.5); user-select: none; }
   .div__grip span { padding: 13px 14px; white-space: nowrap; }
-  .div__grip span:first-child { color: #A7A7A1; }
-  .div__grip i { width: 30px; height: 30px; margin: 4px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; font-style: normal; font-size: 14px; }
+  .div__grip span:first-child { opacity: .6; }
+  .div__grip i { width: 30px; height: 30px; margin: 4px; border-radius: 50%; background: var(--on-ink); color: var(--ink); display: grid; place-items: center; font-style: normal; font-size: 14px; }
   .div__acts { position: absolute; left: 0; bottom: 92px; translate: -50% 0; display: grid; gap: 6px; pointer-events: auto; }
-  .div__acts a { display: block; width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px var(--ink); }
+  .div__acts a { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--web); box-shadow: inset 0 0 0 2px var(--ink); }
   .div__acts a.on { background: var(--ink); }
   .div.off { opacity: 0; } .div.off * { pointer-events: none; }
+
+
+  /* ---------- 0 · opening: the particle stage from the original noqode.es ---------- */
+  .fxs { position: relative; height: 440vh; background: var(--web); }
+  .fxs__pin { position: sticky; top: 0; height: 100svh; overflow: hidden;
+    background: radial-gradient(55% 50% at 72% 32%, color-mix(in srgb, var(--ink) 6%, transparent), transparent 70%), var(--web); }
+  #fx { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .fx-hero { position: absolute; inset: 0; z-index: 2; display: grid; align-content: end; gap: 26px; padding: 0 var(--g) clamp(40px, 9vh, 90px); transition: opacity .6s var(--ease), transform .8s var(--ease); }
+  .fxs:not([data-step="0"]) .fx-hero { opacity: 0; transform: translateY(-30px); pointer-events: none; }
+  .fx-hero h1 { font-size: clamp(3rem, 8vw, 8.6rem); max-width: 11ch; text-shadow: 0 0 40px var(--web); }
+  .fx-in { opacity: 0; transform: translateY(26px); animation: fxup 1.1s var(--ease) forwards; } .fx-in + .fx-in { animation-delay: .25s; }
+  @keyframes fxup { to { opacity: 1; transform: none; } }
+  .fx-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 40px; }
+  .fx-row .ask { margin: 0; }
+  .ask__f { display: flex; gap: 10px; align-items: center; }
+  .ask__f input { flex: 1; min-width: 0; }
+  .ask__f .btn { margin: 0; }
+  .fx-meta { margin: 0; font-size: 14px; color: var(--soft); max-width: 30ch; }
+  .cap { position: absolute; z-index: 2; left: var(--g); top: 50%; width: min(36vw, 480px); translate: 0 -50%; pointer-events: none; margin: 0;
+    opacity: 0; transform: translateY(24px); filter: blur(6px); transition: opacity .55s var(--ease), transform .7s var(--ease), filter .55s var(--ease); }
+  .cap .lbl { color: var(--soft); }
+  .cap h2 { margin: 0 0 16px; font-size: clamp(2.2rem, 4.4vw, 4.6rem); }
+  .cap p { margin: 0; font-size: clamp(17px, 1.4vw, 20px); color: var(--soft); max-width: 34ch; }
+  .cap--free { left: var(--g); right: var(--g); width: auto; top: auto; bottom: clamp(36px, 9vh, 90px); translate: none; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 60px; }
+  .cap--free p { font: 600 clamp(1.15rem, 1.9vw, 1.7rem)/1.25 var(--disp); letter-spacing: -.02em; max-width: 26ch; color: var(--ink); }
+  .cap--free p + p { color: var(--soft); }
+  .fxs[data-step="1"] .cap[data-step="1"], .fxs[data-step="2"] .cap[data-step="2"], .fxs[data-step="3"] .cap[data-step="3"] { opacity: 1; transform: none; filter: none; }
+  .biz { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .no-fx .fxs { height: auto; } .no-fx .fxs__pin { position: relative; } .no-fx .cap { display: none; }
 
   /* ---------- the split acts ---------- */
   .act { position: relative; min-height: 100svh; display: grid; }
@@ -82,6 +119,7 @@
   .seen .rise:nth-child(2) { transition-delay: .08s; } .seen .rise:nth-child(3) { transition-delay: .16s; } .seen .rise:nth-child(4) { transition-delay: .24s; } .seen .rise:nth-child(5) { transition-delay: .32s; }
 
   /* A1 · today: a lonely listing */
+  [data-theme="dark"] .gcard, [data-theme="dark"] .wa-chat { filter: saturate(.5) brightness(.82); }
   .gcard { margin-top: 34px; background: #fff; border-radius: 14px; padding: 20px 22px; width: min(100%, 360px); font-family: Arial, sans-serif; color: #202124; box-shadow: 0 1px 3px rgba(0,0,0,.12); display: grid; gap: 8px; font-size: 14px; filter: saturate(.6); }
   .gcard b { font-size: 20px; font-weight: 400; }
   .gcard .st { color: #E7711B; } .gcard .gr { color: #70757A; }
@@ -94,14 +132,15 @@
   .ask { margin-top: 30px; max-width: 440px; }
   .ask label { display: block; font-size: 13px; color: var(--soft); margin-bottom: 6px; }
   .ask input { width: 100%; border: 0; border-bottom: 2px solid var(--ink); background: transparent; font: 600 clamp(1.3rem, 2vw, 1.7rem)/1.3 var(--disp); letter-spacing: -.03em; color: var(--ink); padding: 8px 0; }
-  .ask input::placeholder { color: rgba(15,15,15,.25); } .ask input:focus { outline: none; }
+  .ask input::placeholder { color: var(--field); } .ask input:focus { outline: none; }
   .ask .btn { margin-top: 16px; }
   .stage { position: relative; width: clamp(200px, 16vw, 270px); }
   .plane { will-change: transform; }
+  [data-theme="dark"] .glow { opacity: .18; }
   .glow { position: absolute; inset: -30% -40%; border-radius: 50%; background: radial-gradient(closest-side, #F1E3D3, transparent 70%); z-index: 0; }
   .phone { position: relative; z-index: 1; aspect-ratio: 9/19; border-radius: 40px; padding: 9px; background: #111; box-shadow: 0 50px 90px -40px rgba(0,0,0,.5); }
   .phone::before { content: ""; position: absolute; z-index: 5; top: 17px; left: 50%; translate: -50% 0; width: 32%; height: 20px; border-radius: 99px; background: #111; }
-  .chip { position: absolute; z-index: 3; background: #fff; border-radius: 14px; padding: 10px 13px; font-size: 12px; font-weight: 500; white-space: nowrap; box-shadow: 0 18px 40px -18px rgba(0,0,0,.35), 0 0 0 1px var(--line); display: flex; gap: 8px; align-items: center; }
+  .chip { position: absolute; z-index: 3; background: #fff; color: #111; border-radius: 14px; padding: 10px 13px; font-size: 12px; font-weight: 500; white-space: nowrap; box-shadow: 0 18px 40px -18px rgba(0,0,0,.35), 0 0 0 1px var(--line); display: flex; gap: 8px; align-items: center; }
   .c1 { left: -38%; top: 14%; } .c2 { right: -16%; top: 56%; } .c3 { left: -34%; bottom: 12%; }
   .c1 i { width: 8px; height: 8px; border-radius: 50%; background: #1FA855; }
   /* the client's mini site (shared by hero phone and the peak) */
@@ -136,7 +175,7 @@
 
   /* A3 · the usual way vs mine */
   .old { list-style: none; margin: 34px 0 0; padding: 0; }
-  .old li { padding: 18px 0; border-top: 1px solid var(--today-2); font: 600 clamp(1.2rem, 1.9vw, 1.7rem)/1.15 var(--disp); letter-spacing: -.03em; color: var(--today-soft); text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: rgba(78,78,73,.45); }
+  .old li { padding: 18px 0; border-top: 1px solid var(--today-2); font: 600 clamp(1.2rem, 1.9vw, 1.7rem)/1.15 var(--disp); letter-spacing: -.03em; color: var(--today-soft); text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--today-soft); }
   .prices { margin: 26px 0 0; }
   .price { display: grid; grid-template-columns: minmax(0, 220px) 1fr; gap: 6px 26px; align-items: baseline; border-top: 1px solid var(--line); padding: 16px 0; }
   .price dt { font: 700 clamp(3.4rem, 6.2vw, 6.2rem)/.85 var(--disp); letter-spacing: -.07em; font-variant-numeric: tabular-nums; }
@@ -161,7 +200,7 @@
   .swap.hide { opacity: 0; transform: translateY(16px); pointer-events: none; }
   .tabs { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; align-items: center; }
   .tabs button { font: 500 14px/1 var(--text); border: 0; background: transparent; padding: 10px 14px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; color: var(--ink); }
-  .tabs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .tabs button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
   .tabs a { font-size: 14px; padding: 10px 4px; text-underline-offset: 4px; }
   .sara { display: flex; gap: 16px; align-items: center; margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); }
   .sara img { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; }
@@ -182,7 +221,7 @@
   .full__copy p { margin: 0 0 28px; font-size: clamp(16px, 1.3vw, 20px); color: #7D6B5D; max-width: 34ch; }
   .full__copy .s-btn { font-size: 15px; padding: 15px 22px; }
   .full__pic { margin: 90px var(--g) 40px 0; border-radius: 28px; background: var(--pic); background-size: cover; background-position: center; }
-  .stamp { position: absolute; z-index: 4; left: 50%; bottom: 34px; translate: -50% 0; margin: 0; background: var(--ink); color: #fff; border-radius: 999px; padding: 14px 20px; font: 600 15px/1.2 var(--text); white-space: nowrap; opacity: 0; transform: translateY(20px); transition: opacity .5s var(--ease), transform .6s var(--ease); }
+  .stamp { position: absolute; z-index: 4; left: 50%; bottom: 34px; translate: -50% 0; margin: 0; background: #111; color: #fff; border-radius: 999px; padding: 14px 20px; font: 600 15px/1.2 var(--text); white-space: nowrap; opacity: 0; transform: translateY(20px); transition: opacity .5s var(--ease), transform .6s var(--ease); }
   .stamp.on { opacity: 1; transform: none; }
   .gone { position: absolute; inset: 0; z-index: 1; background: var(--today); clip-path: inset(0 calc(100% - var(--g2, 30) * 1%) 0 0); display: flex; align-items: center; padding: 0 var(--g); }
   .gone p { margin: 0; font: 600 clamp(2rem, 3.6vw, 3.8rem)/.95 var(--disp); letter-spacing: -.05em; color: var(--today-soft); }
@@ -195,7 +234,7 @@
   #lead { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; font-size: 14px; }
   .f { display: grid; gap: 6px; } .f--w { grid-column: 1 / -1; }
   .f label { color: var(--soft); }
-  .f input, .f select, .f textarea { font: 400 16px/1.4 var(--text); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid rgba(15,15,15,.3); border-radius: 0; padding: 9px 0; }
+  .f input, .f select, .f textarea { font: 400 16px/1.4 var(--text); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--field); border-radius: 0; padding: 9px 0; }
   .f textarea { resize: vertical; min-height: 84px; }
   .f input:focus, .f select:focus, .f textarea:focus { outline: none; border-bottom-color: var(--ink); box-shadow: 0 1px 0 var(--ink); }
   .form__end { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 6px; }
@@ -210,6 +249,11 @@
   @media (max-width: 860px) {
     body { font-size: 16px; }
     .div { display: none; }
+    .fx-hero h1 { font-size: clamp(2.8rem, 13vw, 4.2rem); }
+    .fx-row { flex-direction: column; align-items: stretch; }
+    .ask__f { flex-wrap: wrap; } .ask__f input { flex-basis: 100%; } .ask__f .btn { width: 100%; }
+    .cap { left: var(--g); right: var(--g); width: auto; top: auto; bottom: clamp(40px, 9vh, 80px); translate: none; }
+    .cap--free { grid-template-columns: 1fr; gap: 12px; }
     .logo { mix-blend-mode: normal; color: var(--ink); }
     .act { min-height: 0; }
     .act { display: flex; flex-direction: column; }
@@ -220,7 +264,7 @@
     .R { padding-top: 70px; }
     .full__nav { padding-left: calc(var(--g) + 100px); }
     .L > .in, .R > .in, .hero-r { width: auto !important; }
-    .L::after { content: attr(data-vs); position: absolute; left: var(--g); bottom: -17px; z-index: 3; background: var(--ink); color: #fff; font: 600 11px/1 var(--text); letter-spacing: .1em; text-transform: uppercase; padding: 11px 14px; border-radius: 99px; }
+    .L::after { content: attr(data-vs); position: absolute; left: var(--g); bottom: -17px; z-index: 3; background: var(--ink); color: var(--on-ink); font: 600 11px/1 var(--text); letter-spacing: .1em; text-transform: uppercase; padding: 11px 14px; border-radius: 99px; }
     .hero-r { grid-template-columns: minmax(0, 1fr); }
     .stage { width: 56vw; margin: 34px auto 10px; }
     .c1 { left: -30%; } .c2 { right: -30%; } .c3 { left: -20%; }
@@ -238,6 +282,7 @@
     #lead { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
+    .fx-in { opacity: 1; transform: none; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .rise, .b { opacity: 1; transform: none; }
     .peak { height: auto; } .peak__pin { position: relative; height: auto; min-height: 100svh; }
@@ -251,6 +296,7 @@
 <div class="lang" role="group" aria-label="Idioma / Língua">
   <button type="button" data-lang="es" aria-pressed="true">ES</button>
   <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+  <button type="button" class="th" id="th" aria-label="Modo oscuro">◐</button>
 </div>
 <a class="wa" id="wa" href="https://wa.me/34665469460" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp">
   <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9.1 3 3.4 8.6 3.4 15.6c0 2.2.6 4.4 1.7 6.3L3.3 28.5l6.8-1.8c1.8 1 3.9 1.5 5.9 1.5 7 0 12.6-5.6 12.6-12.6S23 3 16 3zm5.8 15.2c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.9-1.7-2.2-.2-.3 0-.5.1-.7l.5-.5c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.6l-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.8.4-.3.3-1.1 1.1-1.1 2.6s1.1 3.1 1.3 3.3c.2.2 2.2 3.4 5.4 4.8 2.7 1.1 3.2.9 3.8.8.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
@@ -261,6 +307,29 @@
   <div class="div__grip" id="grip"><span data-i18n="vsL">Hoy</span><i>↔</i><span data-i18n="vsR">Con tu web</span></div>
   <nav class="div__acts" id="dots"><a href="#a1"></a><a href="#a2"></a><a href="#a3"></a><a href="#a4"></a></nav>
 </div>
+
+<!-- 0 · OPENING: particles assemble, spell your name, become your site, a phone, then "Gratis." -->
+<section id="top" class="fxs" data-step="0">
+  <div class="fxs__pin">
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div class="fx-hero">
+      <h1 class="d fx-in" data-i18n="h1">Tu web, antes de pagarla.</h1>
+      <div class="fx-row fx-in">
+        <form class="ask" id="ask" novalidate>
+          <label for="biz" data-i18n="askLabel">¿Cómo se llama tu negocio?</label>
+          <div class="ask__f">
+            <input id="biz" name="biz" type="text" autocomplete="organization" maxlength="40" data-i18n-ph="askPh" placeholder="Café Lusitano">
+            <button class="btn" type="submit" data-i18n="askBtn">Quiero mi demo gratis</button>
+          </div>
+        </form>
+        <p class="fx-meta" data-i18n="meta">Webs para pequeños negocios en España y Portugal. Trato directo, sin intermediarios.</p>
+      </div>
+    </div>
+    <div class="cap" data-step="1"><p class="lbl" data-i18n="c1k">La demo</p><h2 class="d" data-i18n="c1h">Te monto la web de {n}.</h2><p data-i18n="c1p">Con tu nombre, tus servicios y tu estilo. Antes de que pagues nada.</p></div>
+    <div class="cap" data-step="2"><p class="lbl" data-i18n="c2k">En el móvil</p><h2 class="d" data-i18n="c2h">Perfecta en el móvil.</h2><p data-i18n="c2p">Que es desde donde te van a buscar tus clientes.</p></div>
+    <div class="cap cap--free" data-step="3"><p data-i18n="free1">Te preparo la demo de {n} sin que pagues nada.</p><p data-i18n="free2">Si te gusta, es tuya desde 49 €. Si no, no pasa nada.</p></div>
+  </div>
+</section>
 
 <main id="split">
   <!-- A1 · Recognition: they can't find you / your site builds itself -->
@@ -279,12 +348,8 @@
     <div class="R"><div class="in hero-r">
       <div>
         <p class="lbl rise" data-i18n="webK">Con tu web</p>
-        <h1 class="d rise" data-i18n="h1">Tu web, antes de pagarla.</h1>
-        <form class="ask rise" id="ask" novalidate>
-          <label for="biz" data-i18n="askLabel">¿Cómo se llama tu negocio?</label>
-          <input id="biz" name="biz" type="text" autocomplete="organization" maxlength="40" data-i18n-ph="askPh" placeholder="Café Lusitano">
-          <button class="btn" type="submit" data-i18n="askBtn">Quiero mi demo gratis</button>
-        </form>
+        <h2 class="d rise" data-i18n="a1R">Así se vería la tuya.</h2>
+        <p class="sub rise" data-i18n="a1Rp">Tu nombre, tus horarios y un botón para reservar. En el móvil, que es donde te buscan.</p>
       </div>
       <div class="stage rise" id="stage" aria-hidden="true">
         <div class="glow plane" data-depth="-.4"></div>
@@ -435,6 +500,7 @@
   <footer class="foot"><b>noqode.</b><span><span data-i18n="tag">Webs para negocios pequeños · España y Portugal</span> · © 2026</span></footer>
 </section>
 
+<script src="fx.js"></script>
 <script>
 (function () {
   var T = {
@@ -442,6 +508,10 @@
       skip: 'Ir al formulario', vsL: 'Hoy', vsR: 'Con tu web', todayK: 'Hoy', webK: 'Con tu web',
       a1L: 'Te buscan. No te encuentran.', gType: 'Negocio local · Cierra a las 20:00', gNo: 'Sin sitio web',
       h1: 'Tu web, antes de pagarla.', askLabel: '¿Cómo se llama tu negocio?', askPh: 'Café Lusitano', askBtn: 'Quiero mi demo gratis',
+      meta: 'Webs para pequeños negocios en España y Portugal. Trato directo, sin intermediarios.', yourBiz: 'tu negocio',
+      c1k: 'La demo', c1h: 'Te monto la web de {n}.', c1p: 'Con tu nombre, tus servicios y tu estilo. Antes de que pagues nada.', c2k: 'En el móvil', c2h: 'Perfecta en el móvil.', c2p: 'Que es desde donde te van a buscar tus clientes.',
+      free1: 'Te preparo la demo de {n} sin que pagues nada.', free2: 'Si te gusta, es tuya desde 49 €. Si no, no pasa nada.',
+      a1R: 'Así se vería la tuya.', a1Rp: 'Tu nombre, tus horarios y un botón para reservar. En el móvil, que es donde te buscan.', thL: 'Modo oscuro', thD: 'Modo claro',
       sP: 'Reserva en un minuto, sin llamadas. Te confirmamos por WhatsApp.', sBtn: 'Reservar ahora →', sL1: 'Servicios y precios', sL2: 'Opiniones en Google',
       chip1: 'Abierto ahora', chip2: 'Nueva reserva · sáb 11:00',
       a2L: 'Un cliente pregunta a las 22:00 si abres el sábado.', q1: 'Hola, ¿abrís el sábado por la mañana?', q2: '¿Se puede reservar?', q3: 'Sin respuesta. Reserva en otro sitio.',
@@ -465,6 +535,10 @@
       skip: 'Ir para o formulário', vsL: 'Hoje', vsR: 'Com o teu site', todayK: 'Hoje', webK: 'Com o teu site',
       a1L: 'Procuram-te. Não te encontram.', gType: 'Negócio local · Fecha às 20:00', gNo: 'Sem website',
       h1: 'O teu site, antes de o pagares.', askLabel: 'Como se chama o teu negócio?', askPh: 'Café Lusitano', askBtn: 'Quero a minha demo grátis',
+      meta: 'Sites para pequenos negócios em Portugal e Espanha. Trato direto, sem intermediários.', yourBiz: 'o teu negócio',
+      c1k: 'A demo', c1h: 'Monto o site de {n}.', c1p: 'Com o teu nome, os teus serviços e o teu estilo. Antes de pagares nada.', c2k: 'No telemóvel', c2h: 'Perfeito no telemóvel.', c2p: 'Que é de onde os teus clientes te vão procurar.',
+      free1: 'Preparo a demo de {n} sem pagares nada.', free2: 'Se gostares, é tua desde 49 €. Se não, não faz mal.',
+      a1R: 'Assim ficaria o teu.', a1Rp: 'O teu nome, os teus horários e um botão para marcar. No telemóvel, que é onde te procuram.', thL: 'Modo escuro', thD: 'Modo claro',
       sP: 'Marca em um minuto, sem chamadas. Confirmamos por WhatsApp.', sBtn: 'Marcar agora →', sL1: 'Serviços e preços', sL2: 'Opiniões no Google',
       chip1: 'Aberto agora', chip2: 'Nova marcação · sáb 11:00',
       a2L: 'Um cliente pergunta às 22:00 se abres ao sábado.', q1: 'Olá, abrem sábado de manhã?', q2: 'Dá para marcar?', q3: 'Sem resposta. Marca noutro sítio.',
@@ -490,6 +564,12 @@
   var name = store.get('nq-biz') || '';
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function small() { return innerWidth <= 860; }
+  var root0 = document.documentElement, th = document.getElementById('th');
+  th.addEventListener('click', function () {
+    var dark = root0.getAttribute('data-theme') !== 'dark';
+    root0.setAttribute('data-theme', dark ? 'dark' : 'light'); store.set('nq-theme', dark ? 'dark' : 'light');
+    if (window.nqFx && nqFx.theme) nqFx.theme(dark); render();
+  });
   function esc(s) { return s.replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function slug(s) { return (s || 'cafelusitano').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '') || 'tunegocio'; }
   function cl(v) { return Math.max(0, Math.min(1, v)); }
@@ -502,8 +582,11 @@
       var k = el.getAttribute('data-i18n');
       if (k === 'closeH') { el.innerHTML = name ? d.closeHn.replace('{n}', esc(name)) : d.closeH; return; }
       if (k === 'stamp') { el.innerHTML = name ? d.stampN.replace('{n}', esc(name)) : d.stamp; return; }
-      if (d[k] != null) el.innerHTML = d[k];
+      var v = d[k]; if (v == null) return;
+      el.innerHTML = v.indexOf('{n}') > -1 ? v.replace('{n}', '<span class="biz">' + (name ? esc(name) : d.yourBiz) + '</span>') : v;
     });
+    if (window.nqFx) { nqFx.name(name); nqFx.lang(lang); }
+    var dark = root0.getAttribute('data-theme') === 'dark'; th.setAttribute('aria-label', dark ? d.thD : d.thL);
     document.querySelectorAll('[data-i18n-ph]').forEach(function (el) { el.placeholder = d[el.getAttribute('data-i18n-ph')]; });
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     document.querySelectorAll('.nm').forEach(function (el) { el.textContent = name || 'Café Lusitano'; });
@@ -602,7 +685,7 @@
     cur += (target - cur) * (reduce ? 1 : .14);
     root.style.setProperty('--split', cur.toFixed(2));
     var sr = split.getBoundingClientRect();
-    div.classList.toggle('off', sr.bottom < innerHeight * .55 || small());
+    div.classList.toggle('off', sr.bottom < innerHeight * .55 || sr.top > innerHeight * .5 || small());
     var ai = 0; acts.forEach(function (a, i) { if (a.getBoundingClientRect().top <= innerHeight / 2) ai = i; });
     dots.forEach(function (d, i) { d.classList.toggle('on', i === ai); });
     if (!reduce) {

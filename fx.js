@@ -42,22 +42,26 @@
     ' vSeed=aSeed; vA=clamp(1.7-z*0.22,0.3,1.0)*uAlpha;',
     '}'].join('\n')));
   gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, [
-    'precision mediump float; varying float vSeed; varying float vA;',
+    'precision mediump float; varying float vSeed; varying float vA; uniform float uDark;',
     'void main(){',
     ' vec2 d=gl_PointCoord-0.5; float r=length(d); if(r>0.5) discard;',
     ' float a=smoothstep(0.5,0.0,r); a*=a;',
-    ' vec3 c1=vec3(0.07,0.08,0.09), c2=vec3(0.10,0.16,0.32), c3=vec3(0.20,0.30,0.55);',
+    ' vec3 l1=vec3(0.06,0.06,0.07), l2=vec3(0.22,0.22,0.24), l3=vec3(0.42,0.42,0.44);',
+    ' vec3 d1=vec3(0.62,0.61,0.58), d2=vec3(0.86,0.85,0.82), d3=vec3(1.0,1.0,1.0);',
+    ' vec3 c1=mix(l1,d1,uDark), c2=mix(l2,d2,uDark), c3=mix(l3,d3,uDark);',
     ' vec3 col=vSeed<0.55?mix(c1,c2,vSeed/0.55):mix(c2,c3,(vSeed-0.55)/0.45);',
-    ' if(vSeed>0.982) col=vec3(0.78,0.33,0.24);',
-    ' float al=min(a*vA*0.9,1.0); gl_FragColor=vec4(col*al,al);',
+    ' if(vSeed>0.982) col=mix(vec3(0.63,0.38,0.24),vec3(0.95,0.74,0.56),uDark);',
+    ' float al=min(a*vA*mix(0.9,0.8,uDark),1.0); gl_FragColor=vec4(col*al,al);',
     '}'].join('\n')));
   gl.linkProgram(prog); gl.useProgram(prog);
-  var U = {}; ['uT', 'uRot', 'uSpin', 'uTx', 'uTy', 'uF', 'uD', 'uAspect', 'uSize', 'uAlpha'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+  var U = {}; ['uT', 'uRot', 'uSpin', 'uTx', 'uTy', 'uF', 'uD', 'uAspect', 'uSize', 'uAlpha', 'uDark'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
   var bPos = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bPos); gl.bufferData(gl.ARRAY_BUFFER, pos, gl.DYNAMIC_DRAW);
   var aPos = gl.getAttribLocation(prog, 'aPos'); gl.enableVertexAttribArray(aPos); gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
   var bSeed = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bSeed); gl.bufferData(gl.ARRAY_BUFFER, seed, gl.STATIC_DRAW);
   var aSeed = gl.getAttribLocation(prog, 'aSeed'); gl.enableVertexAttribArray(aSeed); gl.vertexAttribPointer(aSeed, 1, gl.FLOAT, false, 0, 0);
-  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0);
+  gl.enable(gl.BLEND); gl.clearColor(0, 0, 0, 0);
+  function setTheme(dark) { gl.uniform1f(U.uDark, dark ? 1 : 0); if (dark) gl.blendFunc(gl.ONE, gl.ONE); else gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); }
+  setTheme(document.documentElement.getAttribute('data-theme') === 'dark');
   gl.uniform1f(U.uF, F); gl.uniform1f(U.uD, D);
 
   var dpr = 1, aspect = 1, W = 1.2;  // W = visible half-width at z=0
@@ -265,7 +269,8 @@
   else fontsReady = true;
   window.nqFx = {
     name: function (n) { name = (n || '').trim().slice(0, 28); },
-    lang: function (l) { lang = l === 'pt' ? 'pt' : 'es'; }
+    lang: function (l) { lang = l === 'pt' ? 'pt' : 'es'; },
+    theme: function (dark) { setTheme(!!dark); }
   };
   requestAnimationFrame(frame);
 })();
