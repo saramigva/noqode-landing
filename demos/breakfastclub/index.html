@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breakfast Club · Brunch y café de especialidad en Barcelona</title>
+<meta name="claude:search" content="Landing page demo for a brunch cafe, laid out as a gallery of labelled dishes. Scrolling turns a round table seen from above so each dish stops beside its museum-style label; an index jumps between dishes. Cool light ground with cobalt accents; a restaurant menu website redesign.">
+<meta name="description" content="Brunch y café de especialidad en Calle Viladomat 107, Barcelona. Todos los días de 9:30 a 16:00. Reservas en el 930 132 779.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%232440C8'/><circle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='2.5'/></svg>">
+<link rel="preload" href="fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  @font-face { font-family: "Bricolage"; src: url(fonts/bricolage-grotesque-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Bricolage"; src: url(fonts/bricolage-grotesque-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Bricolage"; src: url(fonts/bricolage-grotesque-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Bricolage"; src: url(fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+
+  :root {
+    --sc-canvas:     #E6EAEF;
+    --sc-surface:    #F6F7F9;
+    --sc-ink:        #121722;
+    --sc-ink-soft:   #485164;
+    --sc-accent:     #2440C8;
+    --sc-accent-ink: #FFFFFF;
+    --sc-font-display: "Bricolage", system-ui, sans-serif;
+    --sc-font-text:    "Bricolage", system-ui, sans-serif;
+    --sc-shadow-color: 220 30% 30%;
+    --rail: 13rem;
+  }
+  body { color: var(--sc-ink); }
+  ::selection { background: var(--sc-accent); color: #fff; }
+  .sc-display { font-weight: 800; letter-spacing: -0.04em; }
+  .linen {
+    background-color: var(--sc-canvas);
+    background-image:
+      repeating-linear-gradient(0deg, rgb(18 23 34 / 0.018) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgb(18 23 34 / 0.014) 0 1px, transparent 1px 4px);
+  }
+
+  /* ── Bar + object index (the nav is the collection) ───── */
+  .bar { position: fixed; inset: 0 0 auto 0; z-index: var(--sc-z-chrome); display: flex; align-items: center; justify-content: space-between; padding: var(--sc-4) var(--sc-gutter); pointer-events: none; }
+  .bar > * { pointer-events: auto; }
+  .mark { display: inline-flex; align-items: center; gap: var(--sc-2); font-weight: 800; font-size: var(--sc-t-base); letter-spacing: -0.02em; color: var(--sc-ink); text-decoration: none; }
+  .mark::before { content: ""; width: 1.05em; height: 1.05em; border-radius: 50%; border: 0.28em solid var(--sc-accent); box-sizing: border-box; }
+  .btn { display: inline-flex; align-items: center; font: 600 var(--sc-t-sm)/1 var(--sc-font-text); color: var(--sc-accent-ink); background: var(--sc-accent); padding: 0.9em 1.35em; border-radius: var(--sc-r-pill); text-decoration: none; white-space: nowrap; box-shadow: var(--sc-e1); transition: background-color 160ms var(--sc-ease-out), transform 120ms var(--sc-ease-out); }
+  .btn:hover { background: #1A31A3; }
+  .btn:active { transform: scale(0.97); }
+  .btn:focus-visible, .index a:focus-visible, .plate a:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 3px; }
+
+  .index { position: fixed; left: var(--sc-gutter); top: 50%; translate: 0 -50%; z-index: var(--sc-z-chrome); margin: 0; padding: 0; list-style: none; }
+  .index li + li { margin-top: var(--sc-2); }
+  .index a { display: grid; grid-template-columns: 0.9rem auto; align-items: center; gap: var(--sc-3); text-decoration: none; color: var(--sc-ink-soft); font-size: var(--sc-t-sm); font-weight: 500; padding: var(--sc-1) 0; transition: color 160ms var(--sc-ease-out); }
+  .index a::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; border: 1.5px solid currentColor; transition: background-color 160ms var(--sc-ease-out), transform 160ms var(--sc-ease-out); }
+  .index a:hover { color: var(--sc-ink); }
+  .index a[aria-current="true"] { color: var(--sc-ink); }
+  .index a[aria-current="true"]::before { background: var(--sc-accent); border-color: var(--sc-accent); transform: scale(1.25); }
+
+  /* museum label: one schema for every object */
+  .label { background: var(--sc-surface); border-radius: var(--sc-r-md); box-shadow: var(--sc-e2), var(--sc-edge); padding: var(--sc-5) var(--sc-5) var(--sc-4); width: min(21rem, 100%); }
+  .label h2, .label h1 { font-size: var(--sc-t-xl); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 var(--sc-4); }
+  .label dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: var(--sc-2) var(--sc-4); font-size: var(--sc-t-sm); }
+  .label dt { color: var(--sc-ink-soft); }
+  .label dd { margin: 0; text-align: right; font-weight: 500; }
+
+  /* ── 1 · El café (object one, layered) ───────────────── */
+  .cafe [data-sc-stage] { overflow: clip; }
+  .cafe .word {
+    position: absolute; left: calc(var(--sc-gutter) + var(--rail)); top: 15vh; margin: 0; z-index: 1;
+    font-size: clamp(4rem, 12.5vw, 13rem); line-height: 0.84; white-space: nowrap; color: var(--sc-ink);
+    transform: translateY(calc(var(--sc-p, 0) * -10vh)) scale(calc(1 - var(--sc-p, 0) * 0.06));
+  }
+  .cafe .word span { display: block; }
+  .cafe .word span + span { color: var(--sc-accent); }
+  .cafe .shadow, .cafe .cup { position: absolute; left: 70%; top: 62%; width: min(40vw, 58vh); aspect-ratio: 1; translate: -50% -50%; }
+  .cafe .shadow { z-index: 2; border-radius: 50%; background: radial-gradient(closest-side, rgb(40 50 80 / 0.26), transparent 75%); transform: translate(calc(2.2vw + var(--sc-p,0) * 1.4vw), calc(3vh + var(--sc-p,0) * 3vh)) scale(0.74); filter: blur(14px); }
+  .cafe .cup { z-index: 3; transform: translateY(calc(var(--sc-p, 0) * -6vh)) rotate(calc(-18deg + var(--sc-p, 0) * 42deg)); will-change: transform; }
+  .cafe .cup img { width: 100%; height: 100%; max-width: none; }
+  .cafe .steam { position: absolute; left: 72%; top: 46%; width: min(24vw, 32vh); height: 46vh; translate: -50% -50%; z-index: 4; pointer-events: none;
+    transform: translateY(calc(var(--sc-p, 0) * -24vh)); opacity: calc(0.85 - var(--sc-p, 0) * 0.7); }
+  .cafe .steam path { fill: none; stroke: #fff; stroke-width: 14; stroke-linecap: round; opacity: 0.55; filter: blur(7px); }
+  .cafe .steam path:nth-child(2) { opacity: 0.4; }
+  .cafe .tag { position: absolute; left: calc(var(--sc-gutter) + var(--rail)); bottom: clamp(2rem, 8vh, 5rem); z-index: 5; }
+  .cafe .tag p { margin: var(--sc-4) 0 0; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); max-width: 30ch; }
+
+  /* ── 2 · La gente (quiet) ─────────────────────────────── */
+  .gente { padding-block: clamp(5rem, 18vh, 11rem); }
+  .gente .sc-wrap { padding-left: calc(var(--sc-gutter) + var(--rail)); }
+  .gente .big { font-size: clamp(5rem, 16vw, 13rem); line-height: 0.9; margin: 0; font-variant-numeric: tabular-nums; }
+  .gente .big small { font-size: 0.22em; letter-spacing: -0.02em; font-weight: 700; color: var(--sc-ink-soft); margin-left: 0.4em; vertical-align: 0.9em; }
+  .gente p { font-size: var(--sc-t-lg); max-width: 34ch; color: var(--sc-ink-soft); }
+
+  /* ── 3 · La mesa (PEAK + signature: the table turns) ──── */
+  .mesa [data-sc-stage] { overflow: clip; }
+  .mesa .disc-shadow, .mesa .disc { position: absolute; left: 66%; top: 52%; width: min(54vw, 92vh); aspect-ratio: 1; translate: -50% -50%; }
+  .mesa .disc-shadow { border-radius: 50%; background: radial-gradient(closest-side, rgb(30 40 70 / 0.30), transparent 80%); transform: translate(1.6vw, 3.4vh) scale(0.98); filter: blur(22px); }
+  .mesa .disc { transform: rotate(calc(var(--turn, 36deg) + var(--front-shift, 0deg))); will-change: transform; }
+  .mesa .disc img { width: 100%; height: 100%; max-width: none; }
+  .mesa .front { position: absolute; left: 63%; top: 52%; width: min(54vw, 92vh); aspect-ratio: 1; translate: -50% -50%; pointer-events: none; }
+  .mesa .front::after { content: ""; position: absolute; left: 14.6%; bottom: 14.6%; width: 3px; height: 3px; }
+  .mesa .cupfg { position: absolute; right: -5vw; top: 22vh; width: min(24vw, 36vh); aspect-ratio: 1; z-index: 3; transform: translateY(calc(var(--sc-p, 0) * -22vh)) rotate(calc(var(--sc-p, 0) * -30deg)); filter: drop-shadow(10px 18px 18px rgb(30 40 70 / 0.28)); }
+  .mesa .cupfg img { width: 100%; height: 100%; max-width: none; }
+  .mesa .labels { position: absolute; left: calc(var(--sc-gutter) + var(--rail)); bottom: clamp(2.5rem, 12vh, 7rem); z-index: 4; }
+  .mesa .labels .label { position: absolute; left: 0; bottom: 0; opacity: 0; transform: translateY(10px); transition: opacity 260ms var(--sc-ease-out), transform 260ms var(--sc-ease-out); }
+  .mesa .labels .label.on { opacity: 1; transform: none; }
+  .mesa .labels .ghost { position: relative; visibility: hidden; }
+  .mesa .intro { position: absolute; left: calc(var(--sc-gutter) + var(--rail)); top: clamp(6rem, 16vh, 10rem); margin: 0; max-width: 9ch; z-index: 4; font-size: clamp(2.4rem, 1.4rem + 3vw, 4rem); }
+
+  /* ── 4 · Ven (inquiry plate, typeset as a label) ─────── */
+  .ven { padding-block: clamp(4rem, 12vh, 8rem) var(--sc-6); }
+  .ven .sc-wrap { padding-left: calc(var(--sc-gutter) + var(--rail)); }
+  .plate { background: var(--sc-ink); color: #EEF1F6; border-radius: var(--sc-r-lg); padding: clamp(1.75rem, 4vw, 3.5rem); box-shadow: var(--sc-e3); display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 5vw, 5rem); max-width: 60rem; }
+  .plate h2 { font-size: var(--sc-t-3xl); margin: 0; color: #fff; }
+  .plate p { color: #B9C1D1; margin: var(--sc-4) 0 var(--sc-6); max-width: 30ch; }
+  .plate dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: var(--sc-3) var(--sc-5); font-size: var(--sc-t-sm); align-content: start; border-top: 1px solid rgb(255 255 255 / 0.14); padding-top: var(--sc-4); }
+  .plate dt { color: #9AA4B8; }
+  .plate dd { margin: 0; text-align: right; }
+  .plate a:not(.btn) { color: #fff; text-underline-offset: 4px; }
+  .plate .btn { background: #fff; color: var(--sc-accent); }
+  .plate .btn:hover { background: #DDE3F6; }
+  .foot { padding: var(--sc-6) var(--sc-gutter) var(--sc-6) calc(var(--sc-gutter) + var(--rail)); font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+  .foot a { color: var(--sc-ink-soft); }
+
+  @media (max-width: 860px) {
+    :root { --rail: 0rem; }
+    .bar { background: color-mix(in oklab, var(--sc-canvas) 88%, transparent); backdrop-filter: blur(8px); }
+    .bar .btn { padding: 0.75em 1.05em; }
+    .index { top: auto; bottom: 0; left: 0; right: 0; translate: none; display: flex; gap: var(--sc-4); overflow-x: auto; padding: var(--sc-3) var(--sc-gutter) calc(var(--sc-3) + env(safe-area-inset-bottom)); background: color-mix(in oklab, var(--sc-surface) 92%, transparent); backdrop-filter: blur(8px); box-shadow: 0 -1px 0 var(--sc-hairline); scrollbar-width: none; }
+    .index li + li { margin-top: 0; }
+    .index a { white-space: nowrap; padding: var(--sc-2) 0; }
+    .cafe .word { top: 12vh; left: var(--sc-gutter); font-size: 19vw; }
+    .cafe .shadow, .cafe .cup { left: 58%; top: 56%; width: 84vw; }
+    .cafe .steam { left: 52%; top: 42%; width: 46vw; }
+    .cafe .tag { left: var(--sc-gutter); right: var(--sc-gutter); bottom: 5.5rem; }
+    .cafe .tag p { display: none; }
+    .mesa .disc-shadow, .mesa .disc, .mesa .front { left: 62%; top: 58%; width: 128vw; }
+    .mesa .disc { --front-shift: 90deg; }
+    .mesa .cupfg { width: 34vw; right: -6vw; top: 4vh; }
+    .mesa .labels { left: var(--sc-gutter); right: var(--sc-gutter); bottom: 5.5rem; }
+    .mesa .intro { top: 5.5rem; font-size: var(--sc-t-2xl); }
+    .plate { grid-template-columns: 1fr; }
+    .foot { padding-bottom: 5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cafe .word, .cafe .cup, .cafe .shadow, .cafe .steam, .mesa .cupfg { transform: none !important; }
+    .mesa .labels .label { transition: none; }
+  }
+</style>
+</head>
+<body class="linen">
+
+<span data-sc-progress></span>
+<div class="sc-grain" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="mark" href="#cafe">Breakfast Club</a>
+  <a class="btn" href="tel:+34930132779">Reservar mesa</a>
+</header>
+
+<nav aria-label="Platos">
+  <ol class="index" id="index">
+    <li><a href="#cafe" data-go="cafe">Café</a></li>
+    <li><a href="#mesa" data-go="0">Huevos Benedict</a></li>
+    <li><a href="#mesa" data-go="1">French Toast</a></li>
+    <li><a href="#mesa" data-go="2">Avocado Toast</a></li>
+    <li><a href="#ven" data-go="ven">Cómo llegar</a></li>
+  </ol>
+</nav>
+
+<main>
+
+  <!-- 1 · Antojo: object one, already labelled -->
+  <section class="cafe" id="cafe" data-sc-act="pin" data-sc-span="1.9">
+    <div data-sc-stage>
+      <h1 class="word sc-display"><span>Breakfast</span><span>Club</span></h1>
+      <div class="shadow" aria-hidden="true"></div>
+      <div class="cup"><img src="assets/cup.webp" width="1024" height="1024" alt="Taza de flat white con arte latte, vista desde arriba."></div>
+      <svg class="steam" viewBox="0 0 200 400" aria-hidden="true">
+        <path d="M90 390 C 60 320, 130 280, 95 210 S 70 110, 110 20"/>
+        <path d="M125 380 C 150 310, 90 270, 130 190 S 150 90, 120 30"/>
+      </svg>
+      <div class="tag">
+        <div class="label">
+          <h2>Café de especialidad</h2>
+          <dl><dt>Tipo</dt><dd>Bebida</dd><dt>Servicio</dt><dd>Todos los días</dd><dt>Horario</dt><dd>9:30 a 16:00</dd></dl>
+        </div>
+        <p>Brunch y café en Calle Viladomat 107, Barcelona.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · Confianza: quiet, the real figure from their own page -->
+  <section class="gente">
+    <div class="sc-wrap sc-stack" data-sc-in data-sc-stagger="70">
+      <p class="big sc-display"><span data-sc-count="0 835" data-sc-count-ms="1500">835</span><small>reseñas en Google</small></p>
+      <p>Gente que vino a desayunar y lo dejó por escrito. Gira la mesa y mira qué pidieron.</p>
+    </div>
+  </section>
+
+  <!-- 3 · PICO: the table turns, each dish stops in front of you -->
+  <section class="mesa" id="mesa" data-sc-act="pin" data-sc-span="4.4">
+    <div data-sc-stage>
+      <h2 class="intro sc-display sc-display--lg" data-sc-cue="0 0.2 0 0.06">Los platos de la casa.</h2>
+      <div class="disc-shadow" aria-hidden="true"></div>
+      <div class="disc" id="disc"><img src="assets/table.webp" width="1024" height="1024" alt="Mesa redonda vista desde arriba con French toast, avocado toast, huevos Benedict, flat white y zumo."></div>
+      <div class="cupfg" aria-hidden="true"><img src="assets/cup.webp" width="1024" height="1024" alt=""></div>
+      <div class="labels" aria-live="polite">
+        <div class="label ghost" aria-hidden="true"><h2>Avocado Toast</h2><dl><dt>Tipo</dt><dd>x</dd><dt>Servicio</dt><dd>x</dd><dt>Horario</dt><dd>x</dd></dl></div>
+        <div class="label on" data-dish="0"><h2>Huevos Benedict</h2><dl><dt>Tipo</dt><dd>Salado</dd><dt>Servicio</dt><dd>Todos los días</dd><dt>Horario</dt><dd>9:30 a 16:00</dd></dl></div>
+        <div class="label" data-dish="1"><h2>French Toast</h2><dl><dt>Tipo</dt><dd>Dulce</dd><dt>Servicio</dt><dd>Todos los días</dd><dt>Horario</dt><dd>9:30 a 16:00</dd></dl></div>
+        <div class="label" data-dish="2"><h2>Avocado Toast</h2><dl><dt>Tipo</dt><dd>Salado</dd><dt>Servicio</dt><dd>Todos los días</dd><dt>Horario</dt><dd>9:30 a 16:00</dd></dl></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Decisión: the inquiry plate, set like one more label -->
+  <section class="ven" id="ven">
+    <div class="sc-wrap">
+      <div class="plate" data-sc-reveal="up" data-sc-reveal-at="0 0.4">
+        <div>
+          <h2 class="sc-display">Te guardamos mesa.</h2>
+          <p>Reserva por teléfono o ven directamente. Abrimos todos los días.</p>
+          <a class="btn" href="tel:+34930132779">Reservar mesa</a>
+        </div>
+        <dl>
+          <dt>Dirección</dt><dd>Calle Viladomat 107<br>08015 Barcelona</dd>
+          <dt>Metro</dt><dd>Rocafort, 5 min<br>Urgell, 7 min</dd>
+          <dt>Horario</dt><dd>Lunes a domingo<br>9:30 a 16:00</dd>
+          <dt>Teléfono</dt><dd><a href="tel:+34930132779">930 132 779</a></dd>
+          <dt>Instagram</dt><dd><a href="https://www.instagram.com/breakfastclubbcn/">@breakfastclubbcn</a></dd>
+        </dl>
+      </div>
+    </div>
+    <footer class="foot">Breakfast Club Barcelona · Demo de rediseño por <a href="https://noqode.es">Noqode</a> · imágenes ilustrativas</footer>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+/* Signature: the lazy susan. The menu is a round table seen from above; the
+   mesa act's progress turns it so each dish stops at the front-left, beside its
+   label. The index nav jumps straight to a dish's stop. */
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mesa = document.getElementById('mesa'), disc = document.getElementById('disc');
+  var labels = [].slice.call(mesa.querySelectorAll('[data-dish]'));
+  var links = [].slice.call(document.querySelectorAll('#index a'));
+  // [progress, rotation]. Holds at each dish so the turn lands, then moves on.
+  var keys = [[0, 34], [0.14, -24], [0.32, -24], [0.48, -94], [0.62, -94], [0.80, -170], [1, -170]];
+  var stops = [0.23, 0.55, 0.9];
+  var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var shown = -1, cur = 34;
+
+  function progress() {
+    var r = mesa.getBoundingClientRect(), travel = Math.max(1, mesa.offsetHeight - innerHeight);
+    return Math.max(0, Math.min(1, -r.top / travel));
+  }
+  function angle(p) {
+    for (var i = 1; i < keys.length; i++) if (p <= keys[i][0]) {
+      var a = keys[i - 1], b = keys[i], t = (p - a[0]) / (b[0] - a[0] || 1);
+      return a[1] + (b[1] - a[1]) * ease(t);
+    }
+    return keys[keys.length - 1][1];
+  }
+  function sectionFor() {
+    var c = document.getElementById('cafe').getBoundingClientRect(), v = document.getElementById('ven').getBoundingClientRect(), m = mesa.getBoundingClientRect();
+    if (v.top < innerHeight * 0.5) return 'ven';
+    if (m.top < innerHeight * 0.4) return 'mesa';
+    return 'cafe';
+  }
+  function frame() {
+    var p = progress(), want = angle(p);
+    cur += (want - cur) * (reduce ? 1 : 0.16);
+    disc.style.setProperty('--turn', cur.toFixed(2) + 'deg');
+    var d = p < 0.4 ? 0 : p < 0.72 ? 1 : 2;
+    if (d !== shown) { labels.forEach(function (l, i) { l.classList.toggle('on', i === d); }); shown = d; }
+    var s = sectionFor();
+    links.forEach(function (a) {
+      var g = a.dataset.go, on = (s === 'mesa') ? g === String(d) : g === s;
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  links.forEach(function (a) {
+    var g = a.dataset.go; if (!/^\d$/.test(g)) return;
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var travel = mesa.offsetHeight - innerHeight;
+      scrollTo({ top: mesa.offsetTop + travel * stops[+g], behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+})();
+</script>
+</body>
+</html>
