@@ -193,8 +193,8 @@
     var wide = aspect > 1.05, label = name || fallback[lang];
     if (step === 0) {
       if (name && fontsReady) {
-        if (wide) textShape(name, W * 1.75, 0.62, 0, 0.5); else textShape(name, W * 1.8, 0.5, 0, 0.62);
-      } else if (wide) braces(Math.min(1.05, W * 0.5), W * 0.48, 0.28); else braces(W * 0.95, 0, 0.55);
+        if (wide) textShape(name, W * 0.8, 0.5, W * 0.5, 0.02); else textShape(name, W * 1.8, 0.5, 0, 0.62);
+      } else if (wide) braces(Math.min(1.15, W * 0.42), W * 0.5, 0.02); else braces(W * 0.95, 0, 0.55);
       spin = 0; sway = !(name && fontsReady);
     } else if (step === 1) {
       if (wide) browserShape(label, Math.min(W * 0.95, 2.0), W * 0.42, 0.02); else browserShape(label, W * 1.8, 0, 0.5);

@@ -83,6 +83,13 @@
   .fx-hero { position: absolute; inset: 0; z-index: 2; display: grid; align-content: end; gap: 26px; padding: 0 var(--g) clamp(40px, 9vh, 90px); transition: opacity .6s var(--ease), transform .8s var(--ease); }
   .fxs:not([data-step="0"]) .fx-hero { opacity: 0; transform: translateY(-30px); pointer-events: none; }
   .fx-hero h1 { font-size: clamp(3rem, 8vw, 8.6rem); max-width: 11ch; text-shadow: 0 0 40px var(--web); }
+  @media (min-width: 861px) {
+    .fx-hero { align-content: center; width: min(50vw, 760px); padding-bottom: 0; padding-top: 40px; gap: 34px; }
+    .fx-hero h1 { font-size: clamp(3.4rem, 6.2vw, 7.4rem); }
+    .fx-hero .fx-row { flex-direction: column; align-items: flex-start; gap: 22px; }
+    .fx-hero .fx-row .ask { width: min(100%, 560px); max-width: none; }
+    .ask__f input { font-size: clamp(1.3rem, 1.8vw, 1.8rem); }
+  }
   .fx-in { opacity: 0; transform: translateY(26px); animation: fxup 1.1s var(--ease) forwards; } .fx-in + .fx-in { animation-delay: .25s; }
   @keyframes fxup { to { opacity: 1; transform: none; } }
   .fx-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 40px; }
@@ -108,10 +115,10 @@
   .L, .R { grid-area: 1 / 1; position: relative; display: flex; align-items: center; padding: 120px var(--g) 120px; }
   .L { background: var(--today); color: var(--today-ink); clip-path: inset(0 calc(100% - var(--split) * 1%) 0 0); z-index: 2; }
   .R { background: var(--web); color: var(--ink); clip-path: inset(0 0 0 calc(var(--split) * 1%)); z-index: 1; justify-content: flex-end; }
-  .L > .in { width: min(34vw, 540px); }
-  .R > .in { width: min(44vw, 680px); }
+  .L > .in { width: min(calc(29vw - var(--g)), 520px); }
+  .R > .in { width: min(calc(62vw - 2 * var(--g)), 720px); }
   .L .lbl { color: var(--today-soft); } .R .lbl { color: var(--soft); }
-  .L .d { color: var(--today-ink); font-size: clamp(2.3rem, 4.4vw, 4.8rem); font-weight: 600; }
+  .L .d { color: var(--today-ink); font-size: clamp(1.9rem, 3.5vw, 4.4rem); font-weight: 600; }
   .R .d { font-size: clamp(2.5rem, 5.2vw, 5.8rem); }
   .L p, .R p.sub { font-size: clamp(16px, 1.25vw, 19px); max-width: 34ch; }
   .L p { color: var(--today-soft); }
@@ -122,7 +129,7 @@
 
   /* A1 · today: a lonely listing */
   [data-theme="dark"] .gcard, [data-theme="dark"] .wa-chat { filter: saturate(.5) brightness(.82); }
-  .gcard { margin-top: 34px; background: #fff; border-radius: 14px; padding: 20px 22px; width: min(100%, 360px); font-family: Arial, sans-serif; color: #202124; box-shadow: 0 1px 3px rgba(0,0,0,.12); display: grid; gap: 8px; font-size: 14px; filter: saturate(.6); }
+  .gcard { margin-top: 34px; background: #fff; border-radius: 14px; padding: 20px 22px; width: 100%; max-width: 360px; font-family: Arial, sans-serif; color: #202124; box-shadow: 0 1px 3px rgba(0,0,0,.12); display: grid; gap: 8px; font-size: 14px; filter: saturate(.6); }
   .gcard b { font-size: 20px; font-weight: 400; }
   .gcard .st { color: #E7711B; } .gcard .gr { color: #70757A; }
   .gcard .no { color: #C5221F; background: #FCE8E6; padding: 5px 9px; border-radius: 6px; width: fit-content; }
@@ -160,7 +167,7 @@
   .s-list div { display: flex; justify-content: space-between; background: #FFF9F2; border-radius: 12px; padding: 10px 12px; font-size: 10.5px; } .s-list i { font-style: normal; color: #A0613C; font-weight: 600; }
 
   /* A2 · a question at 22:00 */
-  .wa-chat { margin-top: 30px; width: min(100%, 340px); background: #E9E2D9; border-radius: 18px; padding: 16px; display: grid; gap: 10px; filter: saturate(.5); }
+  .wa-chat { margin-top: 30px; width: 100%; max-width: 340px; background: #E9E2D9; border-radius: 18px; padding: 16px; display: grid; gap: 10px; filter: saturate(.5); }
   .wa-chat .m { justify-self: end; background: #D9FDD3; border-radius: 12px 12px 2px 12px; padding: 10px 12px; font-size: 14px; color: #111; max-width: 85%; }
   .wa-chat .m small { display: block; text-align: right; font-size: 11px; color: #667781; margin-top: 4px; }
   .wa-chat .none { justify-self: start; font-size: 12px; color: #667781; font-style: italic; }
@@ -197,17 +204,17 @@
   .lap .scr { aspect-ratio: 16/10; border-radius: 10px 10px 0 0; overflow: hidden; background: #fff; border: 8px solid #1B1B1B; border-bottom: 0; }
   .lap .scr img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
   .lap .base { height: 10px; margin: 0 -5%; border-radius: 0 0 14px 14px; background: linear-gradient(#3a3a3a, #1d1d1d); }
-  .mob { position: absolute; right: 0; bottom: 0; width: 26%; aspect-ratio: 9/19.5; border-radius: 26px; padding: 6px; background: #000; box-shadow: 0 30px 60px -20px rgba(0,0,0,.5); }
-  .mob .scr { height: 100%; border-radius: 21px; overflow: hidden; } .mob img { width: 100%; }
+  .mob { position: absolute; right: 0; bottom: 0; width: 26%; aspect-ratio: 9/16.6; border-radius: 26px; padding: 6px; background: #000; box-shadow: 0 30px 60px -20px rgba(0,0,0,.5); }
+  .mob .scr { height: 100%; border-radius: 21px; overflow: hidden; background: #2A2150; } .mob img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .swap { position: absolute; inset: 0; transition: opacity .6s var(--ease), transform .8s var(--ease); }
   .swap.hide { opacity: 0; transform: translateY(16px); pointer-events: none; }
   .tabs { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; align-items: center; }
   .tabs button { font: 500 14px/1 var(--text); border: 0; background: transparent; padding: 10px 14px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; color: var(--ink); }
   .tabs button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
   .tabs a { font-size: 14px; padding: 10px 4px; text-underline-offset: 4px; }
-  .sara { display: flex; gap: 16px; align-items: center; margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); }
-  .sara img { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; }
-  .sara { align-items: flex-start; } .sara p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--soft); max-width: 52ch; } .sara b { color: var(--ink); font-weight: 600; }
+  .sara { display: flex; gap: clamp(18px, 2vw, 28px); align-items: center; margin-top: 40px; padding-top: 30px; border-top: 1px solid var(--line); }
+  .sara img { flex: none; width: clamp(96px, 9vw, 150px); aspect-ratio: 4/5; height: auto; border-radius: 18px; object-fit: cover; object-position: 50% 25%; }
+  .sara p { margin: 0; font-size: clamp(16px, 1.2vw, 19px); line-height: 1.55; color: var(--soft); max-width: 46ch; } .sara p b { display: block; font: 700 clamp(1.5rem, 2.2vw, 2.2rem)/1 var(--disp); letter-spacing: -.04em; color: var(--ink); margin-bottom: 10px; } .sara b { color: var(--ink); font-weight: 600; }
 
   /* ---------- A5 · the collapse: your site wins the whole screen ---------- */
   .peak { position: relative; height: 320vh; background: var(--web); }
@@ -292,6 +299,7 @@
     .full__copy { padding-top: 80px; align-self: end; }
     .full__pic { margin: 22px var(--g) 100px; }
     .stamp { white-space: normal; text-align: center; width: calc(100% - 2 * var(--g) - 70px); left: var(--g); translate: none; bottom: 24px; font-size: 13px; }
+    .sara { flex-direction: column; align-items: flex-start; } .sara img { width: 120px; }
     .close__grid { grid-template-columns: 1fr; }
     #lead { grid-template-columns: 1fr; }
   }
@@ -442,7 +450,7 @@
         <li data-i18n="m1">Diseño</li><li data-i18n="m2">Textos</li><li data-i18n="m3">Fotos</li><li data-i18n="m4">Versión móvil</li><li>WhatsApp</li><li data-i18n="m5">Reservas</li><li data-i18n="m6">Dominio y publicación</li>
       </ul>
       <div class="work rise">
-        <div class="swap" id="w0"><div class="lap"><div class="scr"><img src="assets/stop-d.webp" width="1440" height="900" alt="Web de Stoporosis en ordenador" loading="lazy"></div><div class="base"></div></div><div class="mob"><div class="scr"><img src="assets/stop-m.webp" width="560" height="1211" alt="Web de Stoporosis en el móvil" loading="lazy"></div></div></div>
+        <div class="swap" id="w0"><div class="lap"><div class="scr"><img src="assets/stop-d.webp" width="1440" height="900" alt="Web de Stoporosis en ordenador" loading="lazy"></div><div class="base"></div></div><div class="mob"><div class="scr"><img src="assets/stop-m.webp" width="828" height="1494" alt="Web de Stoporosis en el móvil" loading="lazy"></div></div></div>
         <div class="swap hide" id="w1"><div class="lap" style="width:100%"><div class="scr"><img src="assets/ugc-d.webp" width="1600" height="773" alt="Web de UGC Creators en ordenador" loading="lazy"></div><div class="base"></div></div></div>
       </div>
       <div class="tabs rise">
@@ -512,7 +520,7 @@
       <p class="form__msg" id="form-msg" role="status" aria-live="polite"></p>
     </form>
   </div>
-  <footer class="foot"><b>noqode.</b><span><span data-i18n="tag">Webs para negocios pequeños · España y Portugal</span> · © 2026 · <span id="ver">v8</span></span></footer>
+  <footer class="foot"><b>noqode.</b><span><span data-i18n="tag">Webs para negocios pequeños · España y Portugal</span> · © 2026 · <span id="ver">v10</span></span></footer>
 </section>
 
 <script src="fx.js"></script>
