@@ -207,7 +207,7 @@
   .tabs a { font-size: 14px; padding: 10px 4px; text-underline-offset: 4px; }
   .sara { display: flex; gap: 16px; align-items: center; margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); }
   .sara img { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; }
-  .sara p { margin: 0; font-size: 15px; color: var(--soft); } .sara b { color: var(--ink); font-weight: 600; }
+  .sara { align-items: flex-start; } .sara p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--soft); max-width: 52ch; } .sara b { color: var(--ink); font-weight: 600; }
 
   /* ---------- A5 · the collapse: your site wins the whole screen ---------- */
   .peak { position: relative; height: 320vh; background: var(--web); }
@@ -451,7 +451,7 @@
       </div>
       <div class="sara rise">
         <img src="assets/sara.webp" width="800" height="1000" alt="Sara, de Noqode" loading="lazy">
-        <p data-i18n="sara"><b>Soy Sara.</b> Vivo en Lisboa, antes hice proyectos de tecnología para empresas como Accenture. Me escribes a mí, no a una agencia.</p>
+        <p data-i18n="sara"><b>Soy Sara.</b> Sé lo que cuesta sacar tiempo para la web cuando estás atendiendo tu negocio. He trabajado en proyectos de tecnología para más de 70 clientes, en Accenture y ahora en Cognizant, y he aprendido algo sencillo: todo sale mejor cuando hablas con quien lo hace. Por eso tu web la hago yo, y te contesto yo.</p>
       </div>
     </div></div>
   </section>
@@ -512,7 +512,7 @@
       <p class="form__msg" id="form-msg" role="status" aria-live="polite"></p>
     </form>
   </div>
-  <footer class="foot"><b>noqode.</b><span><span data-i18n="tag">Webs para negocios pequeños · España y Portugal</span> · © 2026 · <span id="ver">v7</span></span></footer>
+  <footer class="foot"><b>noqode.</b><span><span data-i18n="tag">Webs para negocios pequeños · España y Portugal</span> · © 2026 · <span id="ver">v8</span></span></footer>
 </section>
 
 <script src="fx.js"></script>
@@ -537,7 +537,7 @@
       perMonth: '€/mes', p3b: 'Mantenimiento, opcional', p3: 'Hosting y cambios pequeños. Sin permanencia.', launch: 'Precio para los 10 primeros negocios. Después, desde 290 €.', fine: 'Pago único. El dominio va aparte (unos 10–15 € al año).',
       a4L: 'Lo que haces tú:', a4Lp: 'Decirme cómo se llama tu negocio y a qué te dedicas.', mins: 'minutos',
       a4R: 'Lo que hago yo: todo lo demás.', m1: 'Diseño', m2: 'Textos', m3: 'Fotos', m4: 'Versión móvil', m5: 'Reservas', m6: 'Dominio y publicación', seeLive: 'Verla en vivo ↗',
-      sara: '<b>Soy Sara.</b> Vivo en Lisboa, antes hice proyectos de tecnología para empresas como Accenture. Me escribes a mí, no a una agencia.',
+      sara: '<b>Soy Sara.</b> Sé lo que cuesta sacar tiempo para la web cuando estás atendiendo tu negocio. He trabajado en proyectos de tecnología para más de 70 clientes, en Accenture y ahora en Cognizant, y he aprendido algo sencillo: todo sale mejor cuando hablas con quien lo hace. Por eso tu web la hago yo, y te contesto yo.',
       gone: 'Hoy.', n1: 'Servicios', n2: 'Precios', n3: 'Contacto', fullK: 'Bienvenidos', fullP: 'Reserva en un minuto, mira precios y escríbenos por WhatsApp. Estamos a dos pasos.',
       stamp: 'Esta podría ser tu portada. Gratis hasta que te guste.', stampN: 'Esta podría ser la portada de {n}. Gratis hasta que te guste.',
       closeH: 'Pide tu demo gratis.', closeHn: 'Pide la demo de {n}.', closeLead: 'Te respondo en menos de 24 horas. Te mando un enlace para verla en el móvil. Si no te gusta, no me debes nada.',
@@ -564,7 +564,7 @@
       perMonth: '€/mês', p3b: 'Manutenção, opcional', p3: 'Alojamento e pequenas alterações. Sem fidelização.', launch: 'Preço para os 10 primeiros negócios. Depois, a partir de 290 €.', fine: 'Pagamento único. O domínio é à parte (cerca de 10–15 € por ano).',
       a4L: 'O que fazes tu:', a4Lp: 'Dizer-me como se chama o teu negócio e o que fazes.', mins: 'minutos',
       a4R: 'O que faço eu: tudo o resto.', m1: 'Design', m2: 'Textos', m3: 'Fotos', m4: 'Versão telemóvel', m5: 'Marcações', m6: 'Domínio e publicação', seeLive: 'Ver ao vivo ↗',
-      sara: '<b>Sou a Sara.</b> Vivo em Lisboa, antes fiz projetos de tecnologia para empresas como a Accenture. Falas comigo, não com uma agência.',
+      sara: '<b>Sou a Sara.</b> Sei o que custa arranjar tempo para o site quando estás a tratar do teu negócio. Trabalhei em projetos de tecnologia para mais de 70 clientes, na Accenture e agora na Cognizant, e aprendi uma coisa simples: tudo corre melhor quando falas com quem o faz. Por isso o teu site faço-o eu, e respondo-te eu.',
       gone: 'Hoje.', n1: 'Serviços', n2: 'Preços', n3: 'Contacto', fullK: 'Bem-vindos', fullP: 'Marca em um minuto, vê preços e fala connosco por WhatsApp. Estamos aqui ao lado.',
       stamp: 'Esta podia ser a tua página inicial. Grátis até gostares.', stampN: 'Esta podia ser a página de {n}. Grátis até gostares.',
       closeH: 'Pede a tua demo grátis.', closeHn: 'Pede a demo de {n}.', closeLead: 'Respondo em menos de 24 horas. Envio-te um link para a veres no telemóvel. Se não gostares, não me deves nada.',
