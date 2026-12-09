@@ -35,6 +35,8 @@
   .hero .word span:first-child { padding-top: 0.12em; }
   .hero .word span { display: block; }
   .hero .word span:last-child { padding-left: 18vw; color: var(--rose); }
+  .hero .word span.fill { background: linear-gradient(rgb(27 21 48 / 0.18), rgb(27 21 48 / 0.18)), url(assets/sala.webp) 40% calc(30% + var(--hp, 0) * 40%) / cover; -webkit-background-clip: text; background-clip: text; color: transparent; filter: saturate(1.15) contrast(1.05); }
+  .hero .word span.fill::selection { color: var(--indigo); }
   .hero .foot { display: flex; justify-content: space-between; align-items: end; gap: 1rem 2rem; flex-wrap: wrap; }
   .hero .foot p { margin: 0; font-weight: 500; }
 
@@ -43,6 +45,7 @@
   .stack { display: grid; justify-items: center; gap: 0.6vh; font-size: min(7.4vw, 13vh); }
   .row { display: flex; gap: 0.18em; }
   .r1 { font-size: 1.22em; } .r3 { font-size: 0.86em; }
+  .climber { height: min(40vh, 34vw); width: auto; max-width: none; margin-bottom: -0.06em; filter: drop-shadow(0 0 22px rgb(231 181 65 / 0.35)) drop-shadow(0 12px 18px rgb(0 0 0 / 0.45)); }
   .blk { display: block; font-family: "Anton", Impact, sans-serif; text-transform: uppercase; line-height: 0.86;
     --l: clamp(0, calc((var(--sc-p, 0) - var(--a)) / 0.12), 1);
     transform: translateY(calc((1 - var(--l)) * 110vh)) rotate(calc((1 - var(--l)) * var(--r, -10deg)));
@@ -61,15 +64,20 @@
   .escuelas ul li::before { content: "▲ "; font-size: 0.6em; vertical-align: 0.2em; color: var(--rose); }
 
   /* ── 4 · Competición ─────────────────────────────────── */
-  .comp { background: var(--rose); color: var(--paper); padding: 12vh 4vw; }
+  .comp { background: var(--rose); color: var(--paper); padding: 12vh 4vw; display: grid; grid-template-columns: minmax(0, 1fr) min(24vw, 340px); gap: 4vw; align-items: center; }
+  .comp figure { order: 2; margin: 0; transform: rotate(3deg); box-shadow: var(--sc-e3); }
+  .comp figure img { display: block; width: 100%; height: auto; }
   .comp .A span { display: block; }
-  .comp .s1 { margin-bottom: 0.25em; }
+  .comp .s1 { margin-bottom: 0.5em; }
   .comp .s1 { font-size: clamp(2rem, 5vw, 5rem); }
-  .comp .s2 { font-size: clamp(5rem, 19vw, 19rem); }
-  .comp .s3 { font-size: clamp(3rem, 9vw, 9rem); text-align: right; }
+  .comp .s2 { font-size: clamp(5rem, 16vw, 16rem); }
+  .comp .s3 { font-size: clamp(3rem, 7vw, 7rem); }
 
   /* ── 5 · Adultos ─────────────────────────────────────── */
-  .adultos { padding: 16vh 4vw; display: grid; gap: 4vh; }
+  .adultos { padding: 14vh 4vw; display: grid; grid-template-columns: 1.2fr 1fr; gap: 4vh 5vw; align-items: center; }
+  .adultos figure { grid-row: span 2; margin: 0; }
+  .adultos figure img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: var(--sc-e3); }
+  .adultos figcaption { font-size: 13px; margin-top: 10px; color: var(--sc-ink-soft); }
   .adultos .A { font-size: clamp(4rem, 12vw, 12rem); max-width: 9ch; }
   .adultos .t { margin-left: auto; }
 
@@ -90,6 +98,9 @@
     .stack { font-size: 9vw; }
     .caps { top: 7vh; left: 5vw; right: 5vw; } .caps p { width: auto; right: 0; font-size: 15px; }
     .escuelas { grid-template-columns: 1fr; }
+    .adultos { grid-template-columns: 1fr; } .adultos figure { grid-row: auto; }
+    .comp { grid-template-columns: 1fr; } .comp figure { order: 0; width: 60vw; margin: 0 0 4vh auto; }
+    .climber { height: 30vh; }
   }
   @media (prefers-reduced-motion: reduce) {
     .blk { transform: none; opacity: 1; }
@@ -103,7 +114,7 @@
 <main>
   <header class="hero">
     <h1 class="vh">Club Pyrámidos, gimnasia acrobática en Sevilla</h1>
-    <p class="A word" aria-hidden="true"><span>Pyrá</span><span>midos</span></p>
+    <p class="A word" aria-hidden="true"><span class="fill">Pyrá</span><span>midos</span></p>
     <div class="foot" data-sc-in>
       <p>Gimnasia acrobática en Sevilla</p>
       <p><a href="#temporada">Preinscripción 26/27</a></p>
@@ -111,15 +122,16 @@
   </header>
 
   <!-- PEAK: words climb on each other into a pyramid, then hold -->
-  <section class="piramide" data-sc-act="pin" data-sc-span="2.8">
+  <section class="piramide" data-sc-act="pin" data-sc-span="3.2">
     <div data-sc-stage>
       <div class="caps" aria-live="polite">
         <p data-sc-cue="0.02 0.34 0.04 0.04"><b>Base.</b> Escuelas en colegios de Sevilla, grupos de base y grupo de adultos.</p>
         <p data-sc-cue="0.36 0.6 0.04 0.04"><b>Medio.</b> Grupos de competición y la Sevilla Acro Cup.</p>
-        <p data-sc-cue="0.62 1 0.04 0"><b>Arriba.</b> Un club entero de gimnasia acrobática.</p>
+        <p data-sc-cue="0.62 1 0.04 0"><b>Arriba.</b> Un club entero de gimnasia acrobática. Y encima, los que vuelan.</p>
       </div>
       <h2 class="vh">Escuelas, base, adultos, competición, Acro Cup: Pyrámidos</h2>
       <div class="stack" aria-hidden="true">
+        <div class="row r4"><img class="blk climber" style="--a:.64;--r:4deg" src="assets/pareja.webp" width="688" height="1024" alt=""></div>
         <div class="row r3"><span class="blk apex" style="--a:.56;--r:6deg">Pyrámidos</span></div>
         <div class="row r2"><span class="blk hl" style="--a:.34;--r:-8deg">Competición</span><span class="blk" style="--a:.42;--r:9deg">Acro&nbsp;Cup</span></div>
         <div class="row r1"><span class="blk" style="--a:.04;--r:-12deg">Escuelas</span><span class="blk" style="--a:.12;--r:7deg">Base</span><span class="blk" style="--a:.2;--r:-6deg">Adultos</span></div>
@@ -138,11 +150,13 @@
   </section>
 
   <section class="comp">
+    <figure data-sc-reveal="up" data-sc-reveal-at="0.05 0.4"><img src="assets/manos.webp" width="896" height="1120" alt="Dos manos con magnesio agarradas por las muñecas."></figure>
     <h2 class="A" data-sc-in data-sc-stagger="70"><span class="s1">Campeonatos de</span><span class="s2">España</span><span class="s3">y de Andalucía.</span></h2>
   </section>
 
   <section class="adultos">
     <h2 class="A" data-sc-in>Adultos también.</h2>
+    <figure data-sc-reveal="right" data-sc-reveal-at="0.05 0.4"><img src="assets/trio.webp" width="896" height="1120" alt="Tres adultos formando una pequeña pirámide humana sobre tapices azules."><figcaption>Imágenes ilustrativas.</figcaption></figure>
     <p class="t" data-sc-in>Hay grupo de adultos. Y si tu centro o tu empresa necesita espacio, alquilamos las instalaciones.</p>
   </section>
 
@@ -173,12 +187,13 @@
     lean += (want - lean) * 0.06;
     stack.style.transform = `rotate(${lean.toFixed(2)}deg)`;
     stack.style.transformOrigin = '50% 100%';
+    document.documentElement.style.setProperty('--hp', Math.min(1, scrollY / innerHeight).toFixed(3));
     // The finished pyramid holds on purpose, as acrobats hold a figure.
     const act = stack.closest('[data-sc-act]'), r = act.getBoundingClientRect();
     const p = -r.top / Math.max(1, act.offsetHeight - innerHeight);
     const st = act.querySelector('[data-sc-stage]');
-    st.setAttribute('data-sc-verify-state', 'built' + Math.round(Math.max(0, Math.min(1, (p - 0.04) / 0.64)) * 6));
-    st.setAttribute('data-sc-verify-hold', String(p > 0.62 && p < 1.02));
+    st.setAttribute('data-sc-verify-state', 'built' + Math.round(Math.max(0, Math.min(1, (p - 0.04) / 0.72)) * 7));
+    st.setAttribute('data-sc-verify-hold', String(p > 0.78 && p < 1.02));
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
