@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pastelaria Sena · Fábrico próprio desde 1991 · Avenidas Novas, Lisboa</title>
+<meta name="claude:search" content="Website demo for Pastelaria Sena, a Lisbon pastry shop with its own bakery since 1991, in Portuguese. Cream, custard yellow and azulejo blue; a hero with fresh pastéis de nata; a pinned shop-window scene that slides sideways along the display counter as you scroll, hanging a paper tag on each pastry; esplanada, the two shops, catering orders by email.">
+<meta name="description" content="Pastelaria Sena: fábrico próprio desde 1991. Pastéis de nata, bolos e salgados feitos todos os dias. Av. João Crisóstomo 62D, Lisboa, e no Instituto Superior Técnico. Catering por encomenda.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23E9B949'/><circle cx='13' cy='13' r='3' fill='%238A4B1A'/><circle cx='20' cy='19' r='2' fill='%238A4B1A'/></svg>">
+<link rel="preload" href="fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  @font-face { font-family: "Young"; src: url(fonts/young-serif-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "DM"; src: url(fonts/dm-sans-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "DM"; src: url(fonts/dm-sans-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "DM"; src: url(fonts/dm-sans-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+  :root {
+    --cream: #FFF7EC; --custard: #E9B949; --caramel: #8A4B1A; --tile: #1E4C8F; --ink: #2A1A0E; --soft: #6F5A47; --line: #EEDDC4;
+    --sc-canvas: var(--cream); --sc-ink: var(--ink); --sc-ink-soft: var(--soft);
+    --sc-accent: var(--tile); --sc-accent-ink: #fff;
+    --sc-font-display: "Young", Georgia, serif; --sc-font-text: "DM", system-ui, sans-serif;
+  }
+  body { background: var(--cream); color: var(--ink); font-family: "DM", system-ui, sans-serif; }
+  h1, h2, h3 { font-family: "Young", Georgia, serif; font-weight: 400; letter-spacing: -0.02em; line-height: 1; margin: 0; }
+  .k { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: var(--tile); }
+  .t { font-size: 17px; line-height: 1.6; max-width: 40ch; color: var(--soft); margin: 0; }
+  a { color: inherit; text-underline-offset: 4px; }
+  a:focus-visible { outline: 2px solid var(--tile); outline-offset: 3px; }
+  .btn { display: inline-flex; align-items: center; white-space: nowrap; font-weight: 700; font-size: 16px; text-decoration: none; padding: 15px 24px; border-radius: 10px; background: var(--tile); color: #fff; }
+  .btn.alt { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .cap { position: absolute; left: 14px; bottom: 10px; font-size: 11px; color: rgb(255 255 255 / 0.9); text-shadow: 0 1px 3px rgb(0 0 0 / 0.5); }
+
+  /* Nav: an azulejo frieze across the top with the name on a plaque */
+  .friso { position: fixed; inset: 0 0 auto 0; z-index: 40; height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 0 3vw;
+    background:
+      radial-gradient(circle at 50% 50%, transparent 7px, var(--tile) 7.5px, var(--tile) 9px, transparent 9.5px) 0 0 / 27px 27px,
+      linear-gradient(45deg, transparent 46%, rgb(30 76 143 / 0.55) 47%, rgb(30 76 143 / 0.55) 53%, transparent 54%) 0 0 / 27px 27px,
+      linear-gradient(-45deg, transparent 46%, rgb(30 76 143 / 0.55) 47%, rgb(30 76 143 / 0.55) 53%, transparent 54%) 0 0 / 27px 27px,
+      #F4F1EA;
+    border-bottom: 3px solid var(--tile); }
+  .friso .placa { background: var(--cream); border: 2px solid var(--tile); padding: 6px 16px; font-family: "Young", serif; font-size: 19px; text-decoration: none; color: var(--tile); }
+  .friso .btn { padding: 9px 16px; font-size: 14px; border: 2px solid var(--cream); }
+
+  /* Hero */
+  .hero { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 4vw; align-items: center; padding: 96px 4vw 7vh; }
+  .hero h1 { font-size: clamp(3.4rem, 6.8vw, 7.6rem); }
+  .hero h1 span { color: var(--caramel); }
+  .hero .lead { display: grid; gap: 3.2vh; }
+  .hero figure { margin: 0; position: relative; height: min(80vh, 860px); border-radius: 24px; overflow: hidden; }
+  .hero figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .selo { display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500; }
+  .selo b { width: 52px; height: 52px; border-radius: 50%; background: var(--custard); display: grid; place-items: center; font-family: "Young", serif; font-weight: 400; font-size: 15px; flex: none; }
+  .horas { display: flex; gap: 2vw; flex-wrap: wrap; font-size: 15px; color: var(--soft); }
+  .horas b { color: var(--ink); }
+
+  /* ── Signature: the shop window slides past, a paper tag on each tray ── */
+  .montra [data-sc-stage] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: 76px 0 4vh; background: var(--tile); color: #fff; overflow: hidden; }
+  .montra .head { padding: 0 4vw 3vh; display: flex; justify-content: space-between; align-items: end; gap: 3vw; flex-wrap: wrap; }
+  .montra h2 { font-size: clamp(2.6rem, 5vw, 5.2rem); }
+  .montra .head .t { color: #C9D6EC; }
+  .vidro { position: relative; height: 100%; min-height: 0; overflow: hidden; }
+  .track { position: absolute; top: 0; left: 0; height: 100%; aspect-ratio: 1344 / 576; will-change: transform; }
+  .track img { width: 100%; height: 100%; display: block; border-radius: 6px; }
+  .tag { position: absolute; top: 46%; transform-origin: 50% 0; translate: -50% 0; background: #FFFDF7; color: var(--ink); font-family: "Young", serif; font-size: clamp(14px, 1.3vw, 19px); padding: 9px 14px 8px; border-radius: 4px; white-space: nowrap; box-shadow: 0 6px 14px rgb(0 0 0 / 0.25);
+    opacity: var(--o, 0); rotate: calc((1 - var(--o, 0)) * -24deg + var(--tilt, 0deg)); }
+  .tag::before { content: ""; position: absolute; left: 50%; top: -22px; width: 1px; height: 22px; background: rgb(255 255 255 / 0.8); }
+  .tag::after { content: ""; position: absolute; left: calc(50% - 4px); top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+  .tag { padding-top: 20px; }
+  .montra .foot { padding: 2.4vh 4vw 0; font-size: 13px; color: #C9D6EC; }
+
+  /* Esplanada */
+  .esplanada { position: relative; min-height: 100svh; display: grid; align-items: end; overflow: hidden; color: #fff; }
+  .esplanada img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .esplanada .copy { position: relative; padding: 32vh 4vw 12vh; background: linear-gradient(180deg, transparent, rgb(25 16 8 / 0.7)); display: grid; gap: 2vh; }
+  .esplanada h2 { font-size: clamp(2.8rem, 6vw, 6.2rem); max-width: 15ch; }
+  .esplanada .t { color: #F3E6D2; }
+
+  /* Two shops */
+  .casas { padding: 14vh 4vw 12vh; }
+  .casas h2 { font-size: clamp(2.6rem, 5vw, 5rem); }
+  .duas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2vw; margin-top: 6vh; }
+  .casa { background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: clamp(22px, 3vw, 40px); display: grid; gap: 14px; align-content: start; }
+  .casa h3 { font-size: clamp(1.6rem, 2.4vw, 2.2rem); }
+  .casa p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--soft); }
+  .casa p b { color: var(--ink); }
+
+  /* Catering */
+  .catering { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 5vw; align-items: center; padding: 4vh 4vw 14vh; }
+  .catering figure { margin: 0; position: relative; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; }
+  .catering figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .catering h2 { font-size: clamp(2.6rem, 5vw, 5rem); }
+  .catering ul { margin: 3vh 0 4vh; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 17px; }
+  .catering li::before { content: "● "; color: var(--custard); }
+
+  footer { background: var(--ink); color: #E9DCC8; padding: 8vh 4vw 6vh; display: flex; flex-wrap: wrap; gap: 4vw; justify-content: space-between; font-size: 15px; line-height: 1.7; }
+  footer .nome { font-family: "Young", serif; font-size: 2.2rem; color: var(--custard); line-height: 1; }
+  footer small { display: block; width: 100%; color: #9C8B76; font-size: 12px; }
+
+  @media (max-width: 860px) {
+    .friso .placa { font-size: 16px; padding: 4px 12px; }
+    .hero { grid-template-columns: 1fr; padding-top: 80px; gap: 3vh; }
+    .hero figure { height: 40svh; order: -1; }
+    .hero h1 { font-size: clamp(2.6rem, 12vw, 3.6rem); }
+    .hero .lead { gap: 2.2vh; }
+    .montra .head .t { display: none; }
+    .montra h2 { font-size: clamp(2rem, 9vw, 2.6rem); }
+    .vidro { max-height: 52svh; }
+    .tag { font-size: 13px; padding: 18px 10px 6px; }
+    .duas, .catering { grid-template-columns: 1fr; }
+    .duas { gap: 14px; }
+  }
+  @media (max-width: 860px) and (prefers-reduced-motion: reduce) { .tag { display: none; } }
+</style>
+</head>
+<body>
+
+<span data-sc-progress></span>
+<nav class="friso" aria-label="Principal">
+  <a class="placa" href="#top">Pastelaria Sena</a>
+  <a class="btn" href="#encomendas">Encomendar</a>
+</nav>
+
+<main id="top">
+  <section class="hero" data-sc-act="flow">
+    <div class="lead" data-sc-in data-sc-stagger="80">
+      <span class="k">Pastelaria · Restaurante · Catering</span>
+      <h1>Fábrico próprio, <span>todos os dias desde 1991.</span></h1>
+      <p class="t">Pastéis de nata, bolos e salgados feitos na nossa fábrica, nas Avenidas Novas. Abrimos às 7 da manhã, com tudo acabado de sair do forno.</p>
+      <div class="selo"><b>2019</b><span>Finalista do melhor pastel de nata de Lisboa</span></div>
+      <div class="btns">
+        <a class="btn" href="#montra">Ver a montra</a>
+        <a class="btn alt" href="#casas">Onde estamos</a>
+      </div>
+      <div class="horas"><span><b>Seg–Sex</b> 7h–20h</span><span><b>Sáb</b> 7h–17h</span></div>
+    </div>
+    <figure><img src="assets/natas.webp" width="896" height="1120" alt="Pastéis de nata acabados de sair do forno, com a superfície caramelizada."><figcaption class="cap">Imagem ilustrativa</figcaption></figure>
+  </section>
+
+  <section class="montra" id="montra" data-sc-act="pin" data-sc-span="2.2">
+    <div data-sc-stage>
+      <div class="head">
+        <div><span class="k" style="color:#F3D27A">Hoje na montra</span><h2 style="margin-top:1vh">Escolha com os olhos.</h2></div>
+        <p class="t">Tudo o que está ao balcão saiu da nossa fábrica esta manhã.</p>
+      </div>
+      <div class="vidro">
+        <div class="track">
+          <img src="assets/montra.webp" width="1344" height="576" alt="Montra de pastelaria com pastéis de nata, bolos de arroz, croissants, bolas de Berlim, queijadas, folhados, rissóis e croquetes.">
+          <span class="tag" style="left:8%;--tilt:-3deg">Pastel de nata</span>
+          <span class="tag" style="left:23%;--tilt:2deg">Bolo de arroz</span>
+          <span class="tag" style="left:37%;--tilt:-2deg">Croissant</span>
+          <span class="tag" style="left:53%;--tilt:3deg">Bola de Berlim</span>
+          <span class="tag" style="left:67%;--tilt:-2deg">Queijada</span>
+          <span class="tag" style="left:79%;--tilt:2deg">Folhado</span>
+          <span class="tag" style="left:88%;--tilt:-3deg">Rissol</span>
+          <span class="tag" style="left:96%;--tilt:2deg">Croquete</span>
+        </div>
+      </div>
+      <p class="foot">Imagem ilustrativa. A montra muda todos os dias.</p>
+    </div>
+  </section>
+
+  <section class="esplanada" data-sc-act="flow">
+    <img src="assets/esplanada.webp" width="1024" height="688" alt="Esplanada com mesas de café numa avenida arborizada, com uma bica e um pastel de nata em primeiro plano." loading="lazy">
+    <div class="copy" data-sc-in>
+      <span class="k" style="color:#F3D27A">Para comer cá</span>
+      <h2>Uma bica e um pastel, cá fora na esplanada.</h2>
+      <p class="t">E ao almoço também há refeições: somos pastelaria e restaurante.</p>
+    </div>
+  </section>
+
+  <section class="casas" id="casas">
+    <span class="k">Onde estamos</span>
+    <h2 style="margin-top:2vh">Duas casas em Lisboa.</h2>
+    <div class="duas" data-sc-in data-sc-stagger="100">
+      <div class="casa">
+        <span class="k">A casa-mãe</span>
+        <h3>Avenidas Novas</h3>
+        <p><b>Av. João Crisóstomo, 62D</b><br>1050-128 Lisboa</p>
+        <p>Segunda a sexta, 7h às 20h<br>Sábado, 7h às 17h</p>
+        <p><a href="https://www.google.com/maps/search/?api=1&query=Pastelaria%20Sena%20Av.%20Jo%C3%A3o%20Cris%C3%B3stomo%2062D%20Lisboa">Abrir no mapa</a></p>
+      </div>
+      <div class="casa">
+        <span class="k">No campus</span>
+        <h3>Instituto Superior Técnico</h3>
+        <p><b>Av. Rovisco Pais, 1</b><br>Torre Norte, piso 01</p>
+        <p>Pastelaria e refeições, e o ponto de partida dos nossos serviços de catering.</p>
+        <p><a href="https://www.google.com/maps/search/?api=1&query=Instituto%20Superior%20T%C3%A9cnico%20Torre%20Norte%20Lisboa">Abrir no mapa</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="catering" id="encomendas">
+    <figure data-sc-reveal="up" data-sc-reveal-at="0 0.4"><img src="assets/catering.webp" width="896" height="1120" alt="Mesa de catering com mini pastéis de nata, bolos, salgados e sanduíches." loading="lazy"><figcaption class="cap">Imagem ilustrativa</figcaption></figure>
+    <div data-sc-in data-sc-stagger="80">
+      <span class="k">Encomendas e catering</span>
+      <h2 style="margin-top:2vh">Leve a Sena para a reunião.</h2>
+      <ul>
+        <li>Bolos e pastelaria por encomenda</li>
+        <li>Salgados para festas e eventos</li>
+        <li>Catering para empresas e escritórios</li>
+      </ul>
+      <div class="btns">
+        <a class="btn" href="mailto:pastelariasena@gmail.com?subject=Encomenda%20%2F%20catering">Pedir orçamento por email</a>
+        <a class="btn alt" href="tel:+351213562964">21 356 29 64</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div><p class="nome">Pastelaria Sena</p><p>Fábrico próprio desde 8 de maio de 1991.</p></div>
+  <div><p>Av. João Crisóstomo, 62D · 1050-128 Lisboa<br><a href="tel:+351213562964">21 356 29 64</a> · <a href="mailto:pastelariasena@gmail.com">pastelariasena@gmail.com</a></p></div>
+  <small>Imagens ilustrativas. Demo de redesenho por <a href="https://noqode.es">Noqode</a>.</small>
+</footer>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+/* Signature: the shop window slides sideways as you scroll, and a paper tag
+   swings down onto each tray as it passes the middle of the screen. */
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const act = document.getElementById('montra');
+  const stage = act.querySelector('[data-sc-stage]');
+  const vidro = act.querySelector('.vidro'), track = act.querySelector('.track');
+  const tags = [...act.querySelectorAll('.tag')];
+  function frame() {
+    const r = act.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, -r.top / Math.max(1, act.offsetHeight - innerHeight)));
+    const t = reduce ? 0 : Math.max(0, Math.min(1, (p - 0.04) / 0.82));
+    const W = vidro.clientWidth, VH = vidro.clientHeight;
+    let H = reduce ? W / 2.333 : Math.max(Math.min(VH, W / 1.2), W * (W < 860 ? 3.2 : 1.6) / 2.333);
+    const top = H > VH ? Math.max(VH - H, Math.min(0, VH / 2 - 0.6 * H)) : (VH - H) / 2;
+    track.style.height = H.toFixed(1) + 'px'; track.style.top = top.toFixed(1) + 'px';
+    const TW = H * 2.333;
+    const pad = reduce ? 0 : W * 0.04, travel = Math.max(0, TW - W + pad * 2);
+    const x = pad - travel * t;
+    track.style.transform = `translateX(${x.toFixed(1)}px)`;
+    tags.forEach(el => {
+      const cx = x + parseFloat(el.style.left) / 100 * TW;
+      const o = reduce ? 1 : Math.max(0, Math.min(1, (W * 0.78 - cx) / (W * 0.18)));
+      el.style.setProperty('--o', o.toFixed(3));
+    });
+    stage.setAttribute('data-sc-verify-state', 'm' + Math.round(t * 8));
+    stage.setAttribute('data-sc-verify-hold', String(t >= 1));
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
