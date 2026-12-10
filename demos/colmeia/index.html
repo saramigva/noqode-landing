@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Colmeia · Restaurante vegetariano no Chiado, desde 1962</title>
+<meta name="claude:search" content="Website demo for A Colmeia, Lisbon's oldest vegetarian restaurant in Chiado, in Portuguese. Honey, cream and deep green; a staircase hero; a pinned buffet scene where each of seven bowls lights up one by one as you scroll while a checklist of the day's dishes fills; how it works, reviews, and visit details with WhatsApp.">
+<meta name="description" content="A Colmeia: o restaurante vegetariano mais antigo do país, desde 1962. Vegetariano, vegan e macrobiótico, no 2.º andar da Rua da Emenda 110, Chiado, Lisboa.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2l12 7v14l-12 7-12-7V9z' fill='%23E8A33D'/></svg>">
+<link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  @font-face { font-family: "Fraunces"; src: url(fonts/fraunces-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Fraunces"; src: url(fonts/fraunces-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Fraunces"; src: url(fonts/fraunces-latin-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Fraunces"; src: url(fonts/fraunces-latin-600-italic.woff2) format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Work"; src: url(fonts/work-sans-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Work"; src: url(fonts/work-sans-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Work"; src: url(fonts/work-sans-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+
+  :root {
+    --cream: #FBF4E8; --honey: #E8A33D; --honey-d: #B97314; --green: #2F4A32; --ink: #241B12; --soft: #6E6152; --line: #E6D7BF;
+    --sc-canvas: var(--cream); --sc-ink: var(--ink); --sc-ink-soft: var(--soft);
+    --sc-accent: var(--honey); --sc-accent-ink: var(--ink);
+    --sc-font-display: "Fraunces", Georgia, serif; --sc-font-text: "Work", system-ui, sans-serif;
+  }
+  body { background: var(--cream); color: var(--ink); font-family: "Work", system-ui, sans-serif; }
+  h1, h2, h3 { font-family: "Fraunces", Georgia, serif; font-weight: 600; letter-spacing: -0.02em; line-height: 0.98; margin: 0; }
+  em.h { font-style: italic; font-weight: 400; color: var(--honey-d); }
+  .k { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: var(--soft); }
+  .t { font-size: 17px; line-height: 1.6; max-width: 40ch; color: var(--soft); margin: 0; }
+  a { color: inherit; text-underline-offset: 4px; }
+  a:focus-visible { outline: 2px solid var(--honey-d); outline-offset: 3px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font-weight: 600; font-size: 16px; text-decoration: none; padding: 15px 24px; border-radius: 999px; background: var(--green); color: var(--cream); }
+  .btn.alt { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .hex { clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%); }
+
+  /* Nav: hexagon mark top-left, a honey hexagon "menu do dia" button bottom-right */
+  .mark { position: fixed; top: 16px; left: 3vw; z-index: 40; display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: "Fraunces", serif; font-weight: 600; font-size: 19px; background: rgb(251 244 232 / 0.88); backdrop-filter: blur(8px); padding: 6px 14px 6px 6px; border-radius: 999px; }
+  .mark i { width: 28px; height: 28px; background: var(--honey); display: block; }
+  .fab { position: fixed; right: 3vw; bottom: 3vh; z-index: 40; width: 104px; height: 96px; display: grid; place-items: center; text-align: center; background: var(--ink); color: var(--honey); text-decoration: none; font-weight: 600; font-size: 13px; line-height: 1.15; padding: 0 14px; filter: drop-shadow(0 10px 20px rgb(36 27 18 / 0.25)); }
+
+  /* Hero */
+  .hero { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 4vw; align-items: center; padding: 90px 4vw 8vh; }
+  .hero h1 { font-size: clamp(3.4rem, 6.6vw, 7.4rem); }
+  .hero .lead { display: grid; gap: 3.4vh; }
+  .hero figure { margin: 0; position: relative; height: min(82vh, 880px); border-radius: 999px 999px 18px 18px; overflow: hidden; }
+  .hero figure img { width: 100%; height: 100%; object-fit: cover; display: block; transform: translateY(calc(var(--sc-p, 0) * 6%)) scale(1.08); }
+  .hero .badge { font-family: "Fraunces", serif; font-style: italic; font-size: 20px; color: var(--green); }
+  .cap { position: absolute; left: 16px; bottom: 12px; font-size: 11px; color: rgb(255 255 255 / 0.9); text-shadow: 0 1px 3px rgb(0 0 0 / 0.5); }
+
+  /* Room */
+  .sala { position: relative; min-height: 100svh; display: grid; align-items: end; color: var(--cream); overflow: hidden; }
+  .sala img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .sala .copy { position: relative; padding: 0 4vw 12vh; background: linear-gradient(180deg, transparent, rgb(30 22 12 / 0.72)); padding-top: 30vh; display: grid; gap: 2vh; }
+  .sala h2 { font-size: clamp(2.8rem, 6vw, 6.4rem); max-width: 16ch; }
+  .sala .t { color: #F0E4CF; }
+
+  /* ── Signature: the day's plate fills bowl by bowl ── */
+  .prato [data-sc-stage] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr); gap: 5vw; align-items: center; padding: 80px 4vw 4vh; background: var(--green); color: var(--cream); }
+  .tray { position: relative; aspect-ratio: 1; height: min(84vh, 46vw); justify-self: center; }
+  .tray img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tray .dim { filter: grayscale(0.85) brightness(0.42) sepia(0.3); }
+  .tray .lit { -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+  .tray .cap { left: 22%; bottom: 6%; }
+  .prato h2 { font-size: clamp(2.8rem, 5vw, 5.4rem); }
+  .prato h2 em { color: var(--honey); font-style: italic; font-weight: 400; }
+  .prato .t { color: #CBD5C2; }
+  .lista { list-style: none; margin: 3vh 0; padding: 0; display: grid; gap: 2px; }
+  .lista li { display: flex; align-items: center; gap: 14px; font-size: clamp(17px, 1.5vw, 21px); padding: 8px 0; color: rgb(251 244 232 / 0.38); transition: color 0.3s; }
+  .lista li::before { content: ""; width: 16px; height: 15px; flex: none; background: rgb(251 244 232 / 0.25); clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%); transition: background 0.3s; }
+  .lista li.on { color: var(--cream); }
+  .lista li.on::before { background: var(--honey); }
+  .note { font-size: 14px; color: #B6C3AC; }
+
+  /* How it works */
+  .como { padding: 16vh 4vw 12vh; }
+  .como h2 { font-size: clamp(2.6rem, 5vw, 5rem); max-width: 14ch; }
+  .passos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3vw; margin-top: 7vh; list-style: none; padding: 0; }
+  .passos li { display: grid; gap: 14px; align-content: start; }
+  .passos b { width: 76px; height: 70px; display: grid; place-items: center; background: var(--honey); font-family: "Fraunces", serif; font-size: 28px; }
+  .passos h3 { font-size: clamp(1.5rem, 2.2vw, 2rem); }
+  .duo { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 5vw; align-items: center; padding: 0 4vw 14vh; }
+  .duo figure { margin: 0; position: relative; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; }
+  .duo figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .duo blockquote { margin: 0 0 5vh; font-family: "Fraunces", serif; font-style: italic; font-size: clamp(1.8rem, 3vw, 2.8rem); line-height: 1.15; }
+  .duo blockquote small { display: block; margin-top: 12px; font-family: "Work", sans-serif; font-style: normal; font-size: 14px; color: var(--soft); }
+
+  /* Visit */
+  .visita { background: var(--honey); padding: 12vh 4vw 16vh; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 5vw; align-items: end; }
+  .visita h2 { font-size: clamp(3rem, 7vw, 7.4rem); }
+  .visita .k { color: var(--ink); }
+  .dados { font-size: 17px; line-height: 1.7; }
+  .dados p { margin: 0 0 18px; }
+  .legal { grid-column: 1 / -1; font-size: 12px; color: #5a4214; margin: 4vh 0 0; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 80px; gap: 4vh; }
+    .hero figure { height: 40svh; order: -1; }
+    .hero h1 { font-size: clamp(2.6rem, 12vw, 3.6rem); }
+    .hero .lead { gap: 2.2vh; }
+    .prato [data-sc-stage] { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 1.5vh; padding: 72px 5vw 2vh; align-items: start; }
+    .tray { height: auto; width: min(100%, 44svh); }
+    .prato h2 { font-size: clamp(2rem, 9vw, 2.6rem); }
+    .prato .t { display: none; }
+    .lista { grid-template-columns: 1fr 1fr; margin: 1.4vh 0; gap: 0 12px; }
+    .lista li { font-size: 15px; padding: 5px 0; }
+    .note { font-size: 12px; }
+    .passos, .duo, .visita { grid-template-columns: 1fr; }
+    .passos { gap: 5vh; }
+    .fab { width: 88px; height: 82px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<span data-sc-progress></span>
+<a class="mark" href="#top"><i class="hex" aria-hidden="true"></i>A Colmeia</a>
+<a class="fab hex" href="https://wa.me/351914682051?text=Ol%C3%A1%2C%20qual%20%C3%A9%20o%20menu%20de%20hoje%3F">Menu de hoje?</a>
+
+<main id="top">
+  <section class="hero" data-sc-act="flow">
+    <div class="lead" data-sc-in data-sc-stagger="80">
+      <span class="k">Vegetariano · Vegan · Macrobiótico</span>
+      <h1>Sobe ao 2.º andar. <em class="h">Come-se assim desde 1962.</em></h1>
+      <p class="t">A Colmeia é o restaurante vegetariano mais antigo do país. Comida caseira, feita todos os dias, num prédio do séc. XVIII no Chiado.</p>
+      <div class="btns">
+        <a class="btn" href="https://wa.me/351914682051?text=Ol%C3%A1%2C%20qual%20%C3%A9%20o%20menu%20de%20hoje%3F">Perguntar o menu de hoje</a>
+        <a class="btn alt" href="#visita">Como chegar</a>
+      </div>
+      <span class="badge">Pratos desde 6 €</span>
+    </div>
+    <figure><img src="assets/escada.webp" width="688" height="1024" alt="Escada antiga com azulejos azuis e brancos a subir para uma janela iluminada."><figcaption class="cap">Imagem ilustrativa</figcaption></figure>
+  </section>
+
+  <section class="sala" data-sc-act="flow">
+    <img src="assets/sala.webp" width="1024" height="688" alt="Sala simples com mesas de madeira pintadas de cores e uma janela grande com vista para os telhados e o Tejo." loading="lazy">
+    <div class="copy" data-sc-in>
+      <span class="k" style="color:#F0E4CF">Lá em cima</span>
+      <h2>Mesas de cores e uma janela para o Tejo.</h2>
+      <p class="t">Sem pressas e sem cerimónias: uma sala de casa, com vista sobre os telhados da Baixa.</p>
+    </div>
+  </section>
+
+  <section class="prato" id="prato" data-sc-act="pin" data-sc-span="1.8">
+    <div data-sc-stage>
+      <div class="tray hex">
+        <img class="dim" src="assets/buffet.webp" width="1024" height="1024" alt="" aria-hidden="true">
+        <img class="lit" src="assets/buffet.webp" width="1024" height="1024" alt="Sete taças com arroz integral, grão-de-bico, grelos, abóbora assada, lentilhas, salada e sopa de legumes.">
+        <span class="cap">Imagem ilustrativa</span>
+      </div>
+      <div>
+        <span class="k" style="color:#B6C3AC">O prato do dia</span>
+        <h2 style="margin-top:1.4vh">Escolhe. <em>Enche o prato.</em></h2>
+        <p class="t" style="margin-top:2vh">Todos os dias há um buffet novo, feito na nossa cozinha. Tu escolhes o que levas.</p>
+        <ul class="lista">
+          <li>Arroz integral</li><li>Grão-de-bico</li><li>Grelos salteados</li><li>Abóbora assada</li><li>Lentilhas</li><li>Salada</li><li>Sopa de legumes</li>
+        </ul>
+        <p class="note">Exemplo de um dia. O menu muda todos os dias.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="como">
+    <span class="k">Como funciona</span>
+    <h2 style="margin-top:2vh">Simples, como <em class="h">sempre foi.</em></h2>
+    <ol class="passos" data-sc-in data-sc-stagger="90">
+      <li><b class="hex">1</b><h3>Sobe ao 2.º andar</h3><p class="t">A porta é discreta, na Rua da Emenda 110. Vale a pena subir.</p></li>
+      <li><b class="hex">2</b><h3>Escolhe do buffet</h3><p class="t">Pratos caseiros do dia, vegetarianos e quase todos vegan. Pergunta-nos o que leva cada um.</p></li>
+      <li><b class="hex">3</b><h3>Senta-te e come</h3><p class="t">Com salada e chá de ervas. Pratos desde 6 €.</p></li>
+    </ol>
+  </section>
+
+  <section class="duo">
+    <figure data-sc-reveal="up" data-sc-reveal-at="0 0.4"><img src="assets/cha.webp" width="896" height="1120" alt="Chá de ervas, sopa de legumes e um prato com arroz integral, grão-de-bico e grelos." loading="lazy"><figcaption class="cap">Imagem ilustrativa</figcaption></figure>
+    <div data-sc-in data-sc-stagger="100">
+      <span class="k">Quem cá vem</span>
+      <blockquote style="margin-top:3vh">«Melhor opção barata para comida vegana em Lisboa.»<small>Avaliação de cliente, abril de 2026</small></blockquote>
+      <blockquote>«Comida vegetariana realmente saborosa. Um paraíso.»<small>Avaliação de cliente, setembro de 2025</small></blockquote>
+    </div>
+  </section>
+
+  <section class="visita" id="visita">
+    <div data-sc-in>
+      <span class="k">Visita-nos</span>
+      <h2 style="margin-top:2vh">Hoje há almoço.</h2>
+      <div class="btns" style="margin-top:4vh">
+        <a class="btn" href="https://wa.me/351914682051?text=Ol%C3%A1%2C%20qual%20%C3%A9%20o%20menu%20de%20hoje%3F">Escrever por WhatsApp</a>
+        <a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=A%20Colmeia%20Rua%20da%20Emenda%20110%20Lisboa">Abrir no mapa</a>
+      </div>
+    </div>
+    <div class="dados" data-sc-in>
+      <p><b>Rua da Emenda 110, 2.º andar</b><br>Chiado, 1200-170 Lisboa</p>
+      <p>Segunda a sábado, 12:00 às 15:30</p>
+      <p><a href="tel:+351914682051">914 682 051</a> · <a href="mailto:ruiratotao1967@gmail.com">Email</a></p>
+    </div>
+    <p class="legal">A Colmeia · Restaurante Natural · Lisboa. Imagens ilustrativas. Demo de redesenho por <a href="https://noqode.es">Noqode</a>.</p>
+  </section>
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+/* Signature: each bowl of the day's buffet lights up in turn as you scroll,
+   and the dish on the list ticks on with it. Bowl centres are in image %. */
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const act = document.getElementById('prato');
+  const stage = act.querySelector('[data-sc-stage]');
+  const lit = act.querySelector('.lit');
+  const items = [...act.querySelectorAll('.lista li')];
+  const bowls = [[31, 13], [70.5, 15.5], [15.7, 45], [50, 45], [85, 45], [30.5, 78.5], [69, 80]];
+  const R = 16.5; // bowl radius, % of tray width
+  function frame() {
+    const r = act.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, -r.top / Math.max(1, act.offsetHeight - innerHeight)));
+    const t = reduce ? 1 : Math.max(0, Math.min(1, (p - 0.06) / 0.74));
+    const w = lit.clientWidth;
+    const masks = bowls.map(([x, y], i) => {
+      const k = Math.max(0, Math.min(1, t * bowls.length - i));
+      const rad = (R * w / 100) * (0.2 + 0.8 * k) * (k > 0 ? 1 : 0);
+      items[i].classList.toggle('on', k > 0.5);
+      return `radial-gradient(circle at ${x}% ${y}%, #000 ${rad.toFixed(1)}px, transparent ${(rad + 1).toFixed(1)}px)`;
+    }).join(',');
+    lit.style.webkitMaskImage = masks; lit.style.maskImage = masks;
+    stage.setAttribute('data-sc-verify-state', 'b' + Math.round(t * 7));
+    stage.setAttribute('data-sc-verify-hold', String(t >= 1));
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
