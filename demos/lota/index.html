@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Lota · Restaurante Cervejaria nos Restauradores, Lisboa</title>
+<meta name="claude:search" content="Website demo for A Lota, a seafood beer-hall restaurant by Restauradores in Lisbon, in Portuguese with short English lines for tourists. Night navy, beer gold and tomato red; a running ticker as the top bar; a pinned split-flap board that flips letter by letter between MARISCO, CATAPLANA, ARROZ NO TACHO and BACALHAU while the dish photo changes behind it; menu sections, services, visit details.">
+<meta name="description" content="A Lota, Restaurante Cervejaria: marisco, cataplanas, arroz no tacho e bacalhau junto aos Restauradores. Aberto todos os dias, das 10:30 às 23:00. Rua Jardim do Regedor 15, Lisboa.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%230F1B2D'/><text x='16' y='23' font-family='monospace' font-weight='700' font-size='18' text-anchor='middle' fill='%23F2B233'>L</text></svg>">
+<link rel="preload" href="fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  @font-face { font-family: "Black"; src: url(fonts/archivo-black-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Archivo"; src: url(fonts/archivo-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Archivo"; src: url(fonts/archivo-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Mono"; src: url(fonts/ibm-plex-mono-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+
+  :root {
+    --navy: #0F1B2D; --navy2: #17273F; --gold: #F2B233; --red: #D2412E; --paper: #F6F1E7; --ink: #121821; --soft: #5D6675;
+    --sc-canvas: var(--paper); --sc-ink: var(--ink); --sc-ink-soft: var(--soft);
+    --sc-accent: var(--red); --sc-accent-ink: #fff;
+    --sc-font-display: "Black", Impact, sans-serif; --sc-font-text: "Archivo", system-ui, sans-serif;
+  }
+  body { background: var(--paper); color: var(--ink); font-family: "Archivo", system-ui, sans-serif; }
+  h1, h2, h3 { font-family: "Black", Impact, sans-serif; font-weight: 400; letter-spacing: -0.02em; line-height: 0.95; margin: 0; text-transform: uppercase; }
+  .k { font-family: "Mono", monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); }
+  .en { font-family: "Mono", monospace; font-size: 13px; letter-spacing: 0.04em; color: var(--soft); }
+  .t { font-size: 17px; line-height: 1.6; max-width: 42ch; color: var(--soft); margin: 0; }
+  a { color: inherit; text-underline-offset: 4px; }
+  a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .btn { display: inline-flex; align-items: center; white-space: nowrap; font-weight: 600; font-size: 16px; text-decoration: none; padding: 15px 24px; border-radius: 4px; background: var(--gold); color: var(--navy); }
+  .btn.alt { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .cap { position: absolute; right: 14px; bottom: 10px; font-size: 11px; color: rgb(255 255 255 / 0.85); text-shadow: 0 1px 3px rgb(0 0 0 / 0.5); }
+
+  /* Nav: a running ticker, like the board at a station */
+  .ticker { position: fixed; inset: 0 0 auto 0; z-index: 40; height: 44px; display: flex; align-items: center; background: var(--navy); color: var(--gold); border-bottom: 2px solid var(--gold); font-family: "Mono", monospace; font-size: 13px; letter-spacing: 0.08em; overflow: hidden; }
+  .ticker .nome { flex: none; height: 100%; display: grid; place-items: center; padding: 0 18px; background: var(--gold); color: var(--navy); font-family: "Black", sans-serif; font-size: 17px; letter-spacing: 0; text-decoration: none; }
+  .ticker .run { flex: 1; overflow: hidden; white-space: nowrap; }
+  .ticker .run span { display: inline-block; padding-left: 100%; animation: run 38s linear infinite; }
+  .ticker .tel { flex: none; padding: 0 16px; color: #fff; text-decoration: none; }
+  @keyframes run { to { transform: translateX(-100%); } }
+  @media (prefers-reduced-motion: reduce) { .ticker .run span { animation: none; padding-left: 16px; } }
+
+  /* Hero */
+  .hero { position: relative; min-height: 100svh; display: grid; align-items: end; color: #fff; overflow: hidden; }
+  .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero .copy { position: relative; padding: 30vh 4vw 10vh; background: linear-gradient(180deg, transparent, rgb(10 16 28 / 0.86) 55%); display: grid; gap: 2.6vh; }
+  .hero h1 { font-size: clamp(2.6rem, 6.2vw, 6.6rem); max-width: 17ch; }
+  .hero h1 em { font-style: normal; color: var(--gold); }
+  .hero .en { color: #C5CCD8; }
+  .stars { font-size: 15px; color: #E5E9F0; } .stars b { color: var(--gold); font-size: 20px; }
+
+  /* ── Signature: a split-flap board flips to each speciality ── */
+  .quadro [data-sc-stage] { background: var(--navy); color: #fff; overflow: hidden; display: grid; grid-template-rows: auto 1fr; padding: 70px 4vw 5vh; }
+  .quadro .fotos { position: absolute; inset: 0; }
+  .quadro .fotos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.6s; }
+  .quadro .fotos img.on { opacity: 1; }
+  .quadro .fotos::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 16 28 / 0.88), rgb(10 16 28 / 0.35) 70%); }
+  .quadro .head { position: relative; display: flex; gap: 2vw; align-items: baseline; flex-wrap: wrap; }
+  .quadro .head h2 { font-size: clamp(1.6rem, 2.6vw, 2.4rem); color: var(--gold); }
+  .painel { position: relative; align-self: center; display: grid; gap: 2.4vh; }
+  .flaps { display: flex; flex-wrap: wrap; gap: 6px; max-width: 100%; }
+  .flap { position: relative; width: clamp(30px, 4.4vw, 70px); height: clamp(44px, 6.4vw, 100px); background: #10151d; border-radius: 4px; display: grid; place-items: center; font-family: "Mono", monospace; font-size: clamp(24px, 3.8vw, 60px); color: var(--gold); box-shadow: inset 0 -2px 0 rgb(255 255 255 / 0.05), 0 4px 10px rgb(0 0 0 / 0.4); }
+  .flap::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: rgb(0 0 0 / 0.65); }
+  .flap.sp { background: transparent; box-shadow: none; width: clamp(12px, 1.6vw, 26px); }
+  .flap.sp::after { display: none; }
+  .painel .sub { font-size: clamp(17px, 1.6vw, 22px); max-width: 38ch; color: #E5E9F0; line-height: 1.5; margin: 0; min-height: 3em; }
+  .painel .en { color: #AAB4C4; }
+  .linhas { display: flex; gap: 8px; }
+  .linhas i { width: 34px; height: 4px; background: rgb(255 255 255 / 0.25); }
+  .linhas i.on { background: var(--gold); }
+  .quadro .cap { z-index: 2; }
+
+  /* Menu sections */
+  .carta { padding: 14vh 4vw 10vh; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 5vw; }
+  .carta h2 { font-size: clamp(2.4rem, 4.6vw, 4.6rem); }
+  .carta ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 3vw; }
+  .carta li { break-inside: avoid; padding: 14px 0; border-bottom: 1px solid #DDD4C3; font-weight: 600; font-size: 18px; display: flex; justify-content: space-between; gap: 10px; }
+  .carta li span { font-family: "Mono", monospace; font-size: 12px; font-weight: 600; color: var(--soft); align-self: center; text-transform: uppercase; }
+
+  /* Services */
+  .servicos { background: var(--red); color: #fff; padding: 9vh 4vw; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2vw; }
+  .servicos div { display: grid; gap: 8px; align-content: start; border-top: 2px solid rgb(255 255 255 / 0.5); padding-top: 14px; }
+  .servicos b { font-family: "Black", sans-serif; font-weight: 400; font-size: clamp(1.1rem, 1.6vw, 1.5rem); text-transform: uppercase; }
+  .servicos span { font-size: 15px; color: #FBE3DE; }
+
+  /* Visit */
+  .visita { padding: 12vh 4vw 14vh; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 5vw; align-items: end; background: var(--navy); color: #fff; }
+  .visita h2 { font-size: clamp(2.8rem, 6vw, 6.4rem); }
+  .visita h2 em { font-style: normal; color: var(--gold); }
+  .dados { font-size: 17px; line-height: 1.7; color: #D3D9E3; }
+  .dados p { margin: 0 0 16px; } .dados b { color: #fff; }
+  .legal { grid-column: 1 / -1; font-size: 12px; color: #7D889A; margin: 4vh 0 0; }
+
+  @media (max-width: 860px) {
+    .ticker .tel { display: none; }
+    .hero .copy { padding-top: 24vh; }
+    .hero h1 { font-size: clamp(2.1rem, 9.6vw, 2.9rem); }
+    .flaps { gap: 3px; flex-wrap: nowrap; }
+    .flap { width: 5.9vw; height: 9.4vw; font-size: 5.2vw; border-radius: 3px; }
+    .flap.sp { width: 2.4vw; }
+    .carta, .visita { grid-template-columns: 1fr; }
+    .carta ul { columns: 1; }
+    .servicos { grid-template-columns: 1fr 1fr; gap: 4vh 5vw; }
+  }
+</style>
+</head>
+<body>
+
+<span data-sc-progress></span>
+<nav class="ticker" aria-label="Principal">
+  <a class="nome" href="#top">A LOTA</a>
+  <div class="run" aria-hidden="true"><span>ABERTO TODOS OS DIAS · 10:30–23:00 · MARISCO · CATAPLANAS · ARROZ NO TACHO · BACALHAU · HAPPY HOUR · DESPORTO NA TV · JUNTO AOS RESTAURADORES · OPEN EVERY DAY · SEAFOOD &amp; COLD BEER ·</span></div>
+  <a class="tel" href="tel:+351213423355">21 342 33 55</a>
+</nav>
+
+<main id="top">
+  <section class="hero" data-sc-act="flow">
+    <img src="assets/marisco.webp" width="1024" height="688" alt="Mesa de cervejaria com camarão, amêijoas, sapateira, pão, limão e duas imperiais.">
+    <div class="copy" data-sc-in data-sc-stagger="80">
+      <span class="k" style="color:var(--gold)">Restaurante · Cervejaria · Restauradores</span>
+      <h1>Quem disse que a felicidade não se compra <em>não viu o nosso cardápio.</em></h1>
+      <p class="en">Seafood, cataplanas and cold beer, a minute from Restauradores.</p>
+      <p class="stars"><b>4,6</b> no Google, com cerca de 1.600 avaliações</p>
+      <div class="btns">
+        <a class="btn" href="#carta">Ver a carta</a>
+        <a class="btn alt" href="tel:+351213423355">Reservar mesa</a>
+      </div>
+    </div>
+    <span class="cap">Imagem ilustrativa</span>
+  </section>
+
+  <section class="quadro" id="hoje" data-sc-act="pin" data-sc-span="2">
+    <div data-sc-stage>
+      <div class="fotos" aria-hidden="true">
+        <img class="on" src="assets/marisco.webp" alt="" width="1024" height="688">
+        <img src="assets/cataplana.webp" alt="" width="1024" height="688" loading="lazy">
+        <img src="assets/arroz.webp" alt="" width="1024" height="688" loading="lazy">
+        <img src="assets/bacalhau.webp" alt="" width="1024" height="688" loading="lazy">
+      </div>
+      <div class="head"><span class="k" style="color:#AAB4C4">Especialidades</span><h2>O que sai da cozinha</h2></div>
+      <div class="painel" aria-live="polite">
+        <div class="linhas" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="flaps" role="img" aria-label="Marisco"></div>
+        <p class="sub">Camarão, amêijoas e sapateira, com pão e uma imperial bem tirada.</p>
+        <p class="en">Seafood specialities</p>
+      </div>
+      <span class="cap">Imagens ilustrativas</span>
+    </div>
+  </section>
+
+  <section class="carta" id="carta">
+    <div data-sc-in>
+      <span class="k">A carta</span>
+      <h2 style="margin-top:2vh">Para todos os gostos.</h2>
+      <p class="t" style="margin-top:3vh">Do marisco à pizza, há sempre alguma coisa para a mesa toda. E há menu para grupos.</p>
+      <p class="en" style="margin-top:2vh">Menu in Portuguese and English. Vegetarian and vegan options.</p>
+    </div>
+    <ul data-sc-in data-sc-stagger="40">
+      <li>Entradas e couvert <span>Starters</span></li>
+      <li>Especialidades de marisco <span>Seafood</span></li>
+      <li>Cataplanas <span>Cataplana</span></li>
+      <li>Paelhas <span>Paella</span></li>
+      <li>Arroz no tacho <span>Rice pot</span></li>
+      <li>Bacalhau <span>Salt cod</span></li>
+      <li>Peixe <span>Fish</span></li>
+      <li>Carne <span>Meat</span></li>
+      <li>Saladas <span>Salads</span></li>
+      <li>Pasta, hambúrgueres e pizzas <span>Pasta &amp; pizza</span></li>
+      <li>Vegetariano <span>Veggie</span></li>
+      <li>Sobremesas <span>Desserts</span></li>
+    </ul>
+  </section>
+
+  <section class="servicos" data-sc-in data-sc-stagger="60">
+    <div><b>Happy hour</b><span>Bebidas e petiscos ao fim da tarde.</span></div>
+    <div><b>Desporto na TV</b><span>Futebol e motores nos canais premium.</span></div>
+    <div><b>Esplanada</b><span>E sala interior com ar condicionado.</span></div>
+    <div><b>Grupos e festas</b><span>Menu de grupo e reservas para eventos.</span></div>
+    <div><b>Para todos</b><span>Cadeiras de criança e acesso para cadeira de rodas.</span></div>
+  </section>
+
+  <section class="visita" id="visita">
+    <div data-sc-in>
+      <span class="k" style="color:var(--gold)">Onde estamos</span>
+      <h2 style="margin-top:2vh">Abertos <em>todos os dias.</em></h2>
+      <p class="en" style="color:#AAB4C4;margin-top:2vh">Open every day, 10:30 to 23:00.</p>
+      <div class="btns" style="margin-top:4vh">
+        <a class="btn" href="tel:+351213423355">Ligar e reservar</a>
+        <a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=A%20Lota%20Rua%20Jardim%20do%20Regedor%2015%20Lisboa">Abrir no mapa</a>
+      </div>
+    </div>
+    <div class="dados" data-sc-in>
+      <p><b>Rua Jardim do Regedor, 15</b><br>1150-193 Lisboa · junto aos Restauradores</p>
+      <p>Segunda a domingo, 10:30 às 23:00</p>
+      <p><a href="tel:+351213423355">21 342 33 55</a> · <a href="mailto:lotarestaurante@sapo.pt">lotarestaurante@sapo.pt</a><br><a href="https://www.instagram.com/lotarestaurante/">Instagram @lotarestaurante</a></p>
+    </div>
+    <p class="legal">A Lota Restaurante Cervejaria · Lisboa. Imagens ilustrativas. Demo de redesenho por <a href="https://noqode.es">Noqode</a>.</p>
+  </section>
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+/* Signature: a split-flap board. Scroll picks the speciality; the letters
+   flip through the alphabet to spell it, and the photo behind changes. */
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const act = document.getElementById('hoje');
+  const stage = act.querySelector('[data-sc-stage]');
+  const board = act.querySelector('.flaps');
+  const fotos = [...act.querySelectorAll('.fotos img')];
+  const bars = [...act.querySelectorAll('.linhas i')];
+  const sub = act.querySelector('.sub'), en = act.querySelector('.painel .en');
+  const D = [
+    ['MARISCO', 'Camarão, amêijoas e sapateira, com pão e uma imperial bem tirada.', 'Seafood specialities'],
+    ['CATAPLANA', 'Na cataplana de cobre, a abrir na mesa: peixe, marisco e coentros.', 'Copper-pot seafood stew'],
+    ['ARROZ NO TACHO', 'Arroz malandrinho de marisco, servido no tacho de barro.', 'Seafood rice in a clay pot'],
+    ['BACALHAU', 'O fiel amigo, com batata a murro, alho e bom azeite.', 'Portuguese salt cod'],
+  ];
+  const N = 14, AB = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const cells = [];
+  for (let i = 0; i < N; i++) { const c = document.createElement('span'); c.className = 'flap'; c.textContent = ' '; board.appendChild(c); cells.push(c); }
+  let cur = -1, anim = null;
+  function show(i) {
+    const word = D[i][0].padEnd(N, ' ').slice(0, N);
+    board.setAttribute('aria-label', D[i][0]);
+    fotos.forEach((f, j) => f.classList.toggle('on', j === i));
+    bars.forEach((b, j) => b.classList.toggle('on', j <= i));
+    sub.textContent = D[i][1]; en.textContent = D[i][2];
+    cells.forEach((c, j) => c.classList.toggle('sp', word[j] === ' '));
+    if (reduce) { cells.forEach((c, j) => c.textContent = word[j]); return; }
+    cancelAnimationFrame(anim);
+    const start = performance.now();
+    const tick = now => {
+      let done = true;
+      cells.forEach((c, j) => {
+        const settle = 90 + j * 45;
+        if (now - start < settle) { done = false; c.textContent = word[j] === ' ' ? ' ' : AB[(Math.random() * 26) | 0]; }
+        else c.textContent = word[j];
+      });
+      if (!done) anim = requestAnimationFrame(tick);
+    };
+    anim = requestAnimationFrame(tick);
+  }
+  function frame() {
+    const r = act.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, -r.top / Math.max(1, act.offsetHeight - innerHeight)));
+    const i = Math.min(D.length - 1, Math.floor(Math.max(0, p - 0.02) / 0.8 * D.length));
+    if (i !== cur) { cur = i; show(i); }
+    stage.setAttribute('data-sc-verify-state', 'f' + i);
+    stage.setAttribute('data-sc-verify-hold', String(p > 0.82));
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
