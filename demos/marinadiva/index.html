@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marina Diva Look · Peluquería, barbería y estética en Móstoles</title>
+<meta name="claude:search" content="Website demo for a neighbourhood beauty salon in Móstoles built around before and after: as you scroll, a cut line wipes across each photo turning the before into the after, for a portrait, keratin-smoothed hair and microblading brows. Then real Treatwell reviews, a price list, the team, and booking with Booksy and WhatsApp.">
+<meta name="description" content="Marina Diva Look: peluquería, barbería y estética en C/ Pintor Murillo 28, Móstoles. Alisado orgánico, microblading, pestañas, uñas y corte caballero. Reserva en Booksy o por WhatsApp.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%23141113'/><path d='M16 6v20' stroke='%23E0446A' stroke-width='3'/></svg>">
+<link rel="preload" href="fonts/inter-tight-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  @font-face { font-family: "Tight"; src: url(fonts/inter-tight-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Tight"; src: url(fonts/inter-tight-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Tight"; src: url(fonts/inter-tight-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Serif"; src: url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Serif"; src: url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
+  :root {
+    --bg: #F7F3EF; --card: #FFFFFF; --ink: #141113; --soft: #6A6064; --cut: #E0446A; --line: #E3D9D3;
+    --sc-canvas: var(--bg); --sc-ink: var(--ink); --sc-ink-soft: var(--soft);
+    --sc-accent: var(--cut); --sc-accent-ink: #fff;
+    --sc-font-display: "Tight", system-ui, sans-serif; --sc-font-text: "Tight", system-ui, sans-serif;
+  }
+  body { background: var(--bg); color: var(--ink); font-family: "Tight", system-ui, sans-serif; }
+  h1, h2, h3 { font-weight: 600; letter-spacing: -0.035em; line-height: 0.95; margin: 0; }
+  .s { font-family: "Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+  .k { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: var(--soft); }
+  .t { font-size: 17px; line-height: 1.6; max-width: 38ch; color: var(--soft); margin: 0; }
+  a { color: inherit; text-underline-offset: 4px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--cut); outline-offset: 3px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; font-weight: 600; font-size: 16px; text-decoration: none; padding: 15px 24px; border-radius: 999px; background: var(--ink); color: #fff; }
+  .btn.alt { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  /* Top bar */
+  .bar { position: fixed; inset: 0 0 auto 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 14px 3vw; pointer-events: none; }
+  .bar > * { pointer-events: auto; }
+  .word { font-weight: 600; font-size: 17px; letter-spacing: -0.02em; text-decoration: none; background: rgb(247 243 239 / 0.85); backdrop-filter: blur(8px); padding: 8px 14px; border-radius: 999px; }
+  .word span { color: var(--cut); }
+  .bar .btn { padding: 11px 18px; font-size: 14px; }
+
+  /* ── Signature: the cut line. Two photos stacked, the after revealed to the left of a line. */
+  .ba { position: relative; overflow: hidden; border-radius: 22px; background: #ddd; }
+  .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ba .after { clip-path: inset(0 calc((1 - var(--w, 0)) * 100%) 0 0); }
+  .ba .cutline { position: absolute; top: 0; bottom: 0; left: calc(var(--w, 0) * 100%); width: 2px; margin-left: -1px; background: #fff; opacity: calc(1 - var(--done, 0)); }
+  .ba .cutline::after { content: ""; position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: var(--cut) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cpath d='M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12'/%3E%3C/svg%3E") center / 22px no-repeat; box-shadow: 0 6px 18px rgb(224 68 106 / 0.45); }
+  .ba .tag { position: absolute; top: 16px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; background: rgb(255 255 255 / 0.9); padding: 7px 12px; border-radius: 999px; }
+  .ba .tag.a { right: 16px; opacity: calc(1 - var(--w, 0) * 1.6); }
+  .ba .tag.d { left: 16px; opacity: calc(var(--w, 0) * 1.6 - 0.4); background: var(--cut); color: #fff; }
+  .ba .cap { position: absolute; left: 16px; bottom: 12px; font-size: 11px; color: rgb(255 255 255 / 0.9); text-shadow: 0 1px 3px rgb(0 0 0 / 0.5); }
+
+  /* Hero */
+  .hero [data-sc-stage] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: 4vw; align-items: center; padding: 84px 4vw 4vh; }
+  .hero h1 { font-size: clamp(3.4rem, 7.4vw, 8rem); }
+  .hero h1 .s { color: var(--cut); }
+  .hero .lead { display: grid; gap: 3.4vh; }
+  .hero .ba { height: calc(100vh - 84px - 5vh); max-height: 860px; justify-self: end; aspect-ratio: 688 / 1024; width: auto; }
+  .stars { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+  .stars b { font-size: 22px; }
+  .stars i { color: var(--cut); font-style: normal; letter-spacing: 2px; }
+
+  /* Transformation acts */
+  .act [data-sc-stage] { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 5vw; align-items: center; padding: 84px 4vw 4vh; }
+  .act.flip [data-sc-stage] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+  .act.flip .ba { order: 2; }
+  .act .ba { height: calc(100vh - 84px - 5vh); max-height: 880px; }
+  .act h2 { font-size: clamp(3rem, 6vw, 6.4rem); }
+  .act h2 .s { color: var(--cut); }
+  .act .copy { display: grid; gap: 3vh; align-content: center; }
+  .swap { position: relative; min-height: 3.4em; font-size: 18px; line-height: 1.5; }
+  .swap p { position: absolute; inset: 0 auto auto 0; margin: 0; max-width: 34ch; }
+  .swap .x { opacity: calc(1 - var(--w, 0) * 2); }
+  .swap .y { opacity: calc(var(--w, 0) * 2 - 1); }
+  .price { display: flex; align-items: baseline; gap: 12px; border-top: 1px solid var(--line); padding-top: 16px; max-width: 34ch; }
+  .price b { font-size: clamp(2.4rem, 3.6vw, 3.4rem); letter-spacing: -0.03em; }
+
+  /* Reviews */
+  .resenas { padding: 16vh 4vw 12vh; }
+  .resenas .head { display: flex; align-items: end; gap: 3vw; flex-wrap: wrap; margin-bottom: 7vh; }
+  .resenas .big { font-size: clamp(6rem, 14vw, 13rem); font-weight: 600; letter-spacing: -0.05em; line-height: 0.8; }
+  .resenas h2 { font-size: clamp(2.2rem, 3.8vw, 3.6rem); }
+  .quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2vw; margin: 0; padding: 0; list-style: none; }
+  .quotes li { background: var(--card); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+  .quotes blockquote { margin: 0; font-family: "Serif", Georgia, serif; font-size: clamp(1.6rem, 2.2vw, 2.1rem); line-height: 1.15; }
+  .quotes small { font-size: 13px; color: var(--soft); }
+  .quotes small i { color: var(--cut); font-style: normal; letter-spacing: 2px; }
+
+  /* Price list */
+  .carta { padding: 10vh 4vw 12vh; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 5vw; align-items: start; }
+  .carta h2 { font-size: clamp(2.8rem, 5vw, 5rem); }
+  .carta figure { margin: 4vh 0 0; position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 4.4; }
+  .carta figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .carta figure figcaption { position: absolute; left: 16px; bottom: 12px; font-size: 11px; color: rgb(255 255 255 / 0.9); }
+  .lista { list-style: none; margin: 0; padding: 0; }
+  .lista li { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .lista li:first-child { border-top: 1px solid var(--line); }
+  .lista b { font-size: clamp(1.3rem, 1.9vw, 1.7rem); font-weight: 600; letter-spacing: -0.02em; }
+  .lista span { font-size: 15px; color: var(--soft); grid-column: 1; }
+  .lista em { font-style: normal; font-weight: 600; font-size: 18px; grid-row: 1; grid-column: 2; align-self: center; white-space: nowrap; }
+
+  /* Team */
+  .equipo { padding: 10vh 4vw; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5vw; align-items: end; border-top: 1px solid var(--line); }
+  .equipo h2 { font-size: clamp(2.8rem, 5vw, 5rem); }
+  .names { display: flex; flex-wrap: wrap; gap: 10px; margin: 3vh 0 0; padding: 0; list-style: none; }
+  .names li { background: var(--card); padding: 12px 20px; border-radius: 999px; font-weight: 600; font-size: 18px; }
+
+  /* Close */
+  .cierre { padding: 4vh 4vw 8vh; }
+  .card { background: var(--ink); color: #fff; border-radius: 28px; padding: clamp(28px, 6vw, 80px); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 5vw; align-items: end; }
+  .card h2 { font-size: clamp(3rem, 6.4vw, 6.6rem); }
+  .card h2 .s { color: var(--cut); }
+  .card .btn { background: #fff; color: var(--ink); font-size: 17px; padding: 17px 26px; }
+  .card .btn.alt { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px #fff; }
+  .card .btns { margin-top: 5vh; }
+  .datos { font-size: 16px; line-height: 1.7; color: #D9D0D3; }
+  .datos p { margin: 0 0 16px; } .datos b { color: #fff; }
+  .legal { margin: 4vh 0 0; font-size: 12px; color: var(--soft); }
+
+  @media (max-width: 860px) {
+    .hero [data-sc-stage] { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 2.4vh; padding: 70px 5vw 3vh; align-items: stretch; }
+    .hero .ba { order: -1; height: auto; width: 100%; aspect-ratio: auto; min-height: 0; max-height: none; }
+    .hero h1 { font-size: clamp(2.6rem, 12vw, 4rem); }
+    .hero .lead { gap: 1.8vh; }
+    .hero .t, .hero .k { display: none; }
+    .hero .btns .btn { flex: 1; padding: 14px 12px; font-size: 15px; }
+    .act [data-sc-stage], .act.flip [data-sc-stage] { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 2.4vh; padding: 70px 5vw 3vh; align-items: stretch; }
+    .act .ba, .act.flip .ba { order: 0; height: auto; min-height: 0; max-height: none; }
+    .act h2 { font-size: clamp(2.4rem, 11vw, 3.4rem); }
+    .act .copy { gap: 1.4vh; }
+    .swap { font-size: 16px; min-height: 3.2em; }
+    .price { padding-top: 10px; } .price b { font-size: 2rem; }
+    .quotes { grid-template-columns: 1fr; gap: 12px; }
+    .carta, .equipo, .card { grid-template-columns: 1fr; }
+    .card .btn { flex: 1 1 100%; }
+    .word { font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .swap { min-height: 0; } .swap p { position: static; opacity: 1 !important; margin-bottom: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<span data-sc-progress></span>
+
+<nav class="bar" aria-label="Principal">
+  <a class="word" href="#top">Marina Diva <span>Look</span></a>
+  <a class="btn" href="https://marinadivalook.booksy.com">Reservar</a>
+</nav>
+
+<main id="top">
+  <!-- Hero: the visitor's own scroll does the makeover -->
+  <section class="hero" data-sc-act="pin" data-sc-span="1.4">
+    <div data-sc-stage>
+      <div class="lead">
+        <span class="k">Peluquería · Barbería · Estética · Móstoles</span>
+        <h1>Entra así.<br><span class="s">Sal así.</span></h1>
+        <p class="t">Pelo, cejas, pestañas, uñas y barbería en la calle Pintor Murillo. Baja y mira el cambio.</p>
+        <div class="stars"><b>5,0</b><i aria-hidden="true">★★★★★</i><span>en Treatwell</span></div>
+        <div class="btns">
+          <a class="btn" href="https://marinadivalook.booksy.com">Reservar en Booksy</a>
+          <a class="btn alt" href="https://wa.me/34610175631?text=Hola%2C%20quer%C3%ADa%20pedir%20cita">WhatsApp</a>
+        </div>
+      </div>
+      <div class="ba" role="img" aria-label="Antes y después: el mismo retrato con el pelo encrespado y las cejas finas, y después con melena lisa y cejas definidas.">
+        <img class="before" src="assets/portada-antes.webp" width="688" height="1024" alt="">
+        <img class="after" src="assets/portada.webp" width="688" height="1024" alt="">
+        <span class="cutline" aria-hidden="true"></span>
+        <span class="tag a" aria-hidden="true">Antes</span><span class="tag d" aria-hidden="true">Después</span>
+        <span class="cap">Imagen ilustrativa</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="act" id="alisado" data-sc-act="pin" data-sc-span="1.6">
+    <div data-sc-stage>
+      <div class="ba" role="img" aria-label="Antes y después de un alisado orgánico: de pelo encrespado y sin brillo a melena lisa y brillante.">
+        <img class="before" src="assets/alisado-antes.webp" width="896" height="1120" alt="" loading="lazy">
+        <img class="after" src="assets/alisado.webp" width="896" height="1120" alt="" loading="lazy">
+        <span class="cutline" aria-hidden="true"></span>
+        <span class="tag a" aria-hidden="true">Antes</span><span class="tag d" aria-hidden="true">Después</span>
+        <span class="cap">Imagen ilustrativa</span>
+      </div>
+      <div class="copy">
+        <span class="k">01 · Alisado orgánico</span>
+        <h2>Adiós al <span class="s">encrespado.</span></h2>
+        <div class="swap">
+          <p class="x"><b>Antes:</b> volumen sin control, puntas secas y nada de brillo.</p>
+          <p class="y"><b>Después:</b> liso, suave y con brillo, sin pelearte con la plancha cada mañana.</p>
+        </div>
+        <div class="price"><b>180 €</b><span>desde</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="act flip" id="cejas" data-sc-act="pin" data-sc-span="1.6">
+    <div data-sc-stage>
+      <div class="ba" role="img" aria-label="Antes y después de un microblading: de una ceja fina y con huecos a una ceja definida pelo a pelo.">
+        <img class="before" src="assets/cejas-antes.webp" width="896" height="1120" alt="" loading="lazy">
+        <img class="after" src="assets/cejas.webp" width="896" height="1120" alt="" loading="lazy">
+        <span class="cutline" aria-hidden="true"></span>
+        <span class="tag a" aria-hidden="true">Antes</span><span class="tag d" aria-hidden="true">Después</span>
+        <span class="cap">Imagen ilustrativa</span>
+      </div>
+      <div class="copy">
+        <span class="k">02 · Microblading</span>
+        <h2>Cejas que no se <span class="s">dibujan.</span></h2>
+        <div class="swap">
+          <p class="x"><b>Antes:</b> cejas finas, con huecos, que rellenas a lápiz cada día.</p>
+          <p class="y"><b>Después:</b> trazos pelo a pelo, diseñados para tu cara. Te levantas con ellas hechas.</p>
+        </div>
+        <div class="price"><b>150 €</b><span>desde</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="resenas" id="resenas">
+    <div class="head" data-sc-in>
+      <span class="big">5,0</span>
+      <div><h2>Lo dicen <span class="s">ellas.</span></h2><p class="t" style="margin-top:10px">Nota media en Treatwell, con reseñas verificadas.</p></div>
+    </div>
+    <ul class="quotes" data-sc-in data-sc-stagger="90">
+      <li><blockquote>«Marina un encanto, para mí es un tiempo en el que me relajo.»</blockquote><small><i aria-hidden="true">★★★★★</i> Clienta en Treatwell</small></li>
+      <li><blockquote>«El trato al cliente es excepcional.»</blockquote><small><i aria-hidden="true">★★★★★</i> Clienta en Treatwell · Manicura</small></li>
+      <li><blockquote>«Encantada con Marina, por el trato, por cómo trabaja y el asesoramiento.»</blockquote><small><i aria-hidden="true">★★★★★</i> Clienta en Treatwell · Esmaltado permanente</small></li>
+    </ul>
+  </section>
+
+  <section class="carta" id="precios">
+    <div data-sc-in>
+      <span class="k">Servicios</span>
+      <h2 style="margin-top:2vh">Todo en <span class="s">un sitio.</span></h2>
+      <figure><img src="assets/barberia.webp" width="896" height="1120" alt="Un barbero hace un degradado con máquina a un cliente." loading="lazy"><figcaption>Imagen ilustrativa</figcaption></figure>
+    </div>
+    <ul class="lista" data-sc-in data-sc-stagger="60">
+      <li><b>Alisado orgánico</b><em>desde 180 €</em><span>Liso y con brillo, sin plancha</span></li>
+      <li><b>Microblading</b><em>desde 150 €</em><span>Cejas pelo a pelo</span></li>
+      <li><b>Corte caballero</b><em>15 €</em><span>Barbería: corte, degradado y barba</span></li>
+      <li><b>Uñas</b><em>Consultar</em><span>Manicura rusa, gel y acrílico</span></li>
+      <li><b>Pestañas</b><em>Consultar</em><span>Para la mirada de todos los días</span></li>
+      <li><b>Color</b><em>Consultar</em><span>Tintes y cambios de look</span></li>
+    </ul>
+  </section>
+
+  <section class="equipo" id="equipo">
+    <div data-sc-in>
+      <span class="k">El equipo</span>
+      <h2 style="margin-top:2vh">Quién te <span class="s">atiende.</span></h2>
+      <ul class="names"><li>Marina</li><li>Yudy</li><li>Maribel</li></ul>
+    </div>
+    <p class="t" data-sc-in>Un local de barrio en la calle Pintor Murillo, donde te atendemos en español, en ruso o en inglés.</p>
+  </section>
+
+  <section class="cierre" id="cita">
+    <div class="card" data-sc-in>
+      <div>
+        <h2>¿Te toca <span class="s">a ti?</span></h2>
+        <div class="btns">
+          <a class="btn" href="https://marinadivalook.booksy.com">Reservar en Booksy</a>
+          <a class="btn alt" href="https://wa.me/34610175631?text=Hola%2C%20quer%C3%ADa%20pedir%20cita">Escribir por WhatsApp</a>
+        </div>
+      </div>
+      <div class="datos">
+        <p><b>C/ Pintor Murillo 28, local bajo</b><br>28933 Móstoles · <a href="https://www.google.com/maps/search/?api=1&query=Marina%20Diva%20Look%20Pintor%20Murillo%2028%20M%C3%B3stoles">Cómo llegar</a></p>
+        <p>Lunes a viernes, 9:30 a 20:00<br>Sábados, 9:30 a 14:00</p>
+        <p><a href="tel:+34610175631">610 17 56 31</a></p>
+      </div>
+    </div>
+    <p class="legal">Marina Diva Look · Móstoles. Imágenes ilustrativas. Reseñas de Treatwell. Demo de rediseño por <a href="https://noqode.es">Noqode</a>.</p>
+  </section>
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+/* Signature: the cut line. Each pinned act's scroll drives --w (0 = before,
+   1 = after); the line with the scissors crosses the photo once, then holds. */
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const acts = [...document.querySelectorAll('[data-sc-act="pin"]')].map(a => ({
+    a, stage: a.querySelector('[data-sc-stage]'), hero: a.classList.contains('hero')
+  }));
+  function frame() {
+    for (const { a, stage, hero } of acts) {
+      const r = a.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, -r.top / Math.max(1, a.offsetHeight - innerHeight)));
+      // Hero starts a little cut so the idea is visible before any scroll.
+      const w = reduce ? 0.5 : (hero ? 0.12 + 0.88 * Math.min(1, p / 0.75) : Math.max(0, Math.min(1, (p - 0.08) / 0.72)));
+      stage.style.setProperty('--w', w.toFixed(4));
+      stage.style.setProperty('--done', w >= 0.999 ? 1 : 0);
+      stage.setAttribute('data-sc-verify-state', 'w' + Math.round(w * 8));
+      stage.setAttribute('data-sc-verify-hold', String(w >= 0.999));
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
