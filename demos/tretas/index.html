@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Tasca do Tretas · Alameda, Lisboa</title>
+<meta name="description" content="Tasca de bairro na Rua Carlos Mardel, Alameda. Aberta das 8h00 às 22h00, todos os dias.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23122A52'/><rect x='13' y='7' width='6' height='18' rx='1' fill='%23E8A33D'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  :root {
+    --sc-canvas:     #122A52;
+    --sc-surface:    #1A3665;
+    --sc-ink:        #F4EFE4;
+    --sc-ink-soft:   #9FB0CB;
+    --sc-accent:     #E8A33D;
+    --sc-accent-ink: #1A1206;
+    --sc-font-display: "Archivo", system-ui, sans-serif;
+    --sc-font-text:    "Work Sans", system-ui, sans-serif;
+
+    --rail-w: 5.5rem;
+  }
+
+  /* The ground is driven by the hour rail, not by data-sc-drift. It is painted
+     on the root so it is the page canvas, not a layer that can be composited
+     out from under the type. */
+  html { background-color: #1B3A6B; }
+  body { background: transparent; }
+  main { position: relative; z-index: 1; }
+
+  /* ---- signature move: o relogio da casa ---------------------------- */
+  .relogio {
+    position: fixed; z-index: 40;
+    top: 0; right: 0; bottom: 0; width: var(--rail-w);
+    display: flex; flex-direction: column;
+    align-items: stretch; justify-content: center;
+    padding-block: var(--sc-6);
+    font-family: var(--sc-font-text);
+  }
+  .relogio__track { position: relative; flex: 1; display: flex; flex-direction: column; }
+  .relogio__hour {
+    flex: 1; position: relative;
+    display: flex; align-items: center; gap: 0.5rem;
+    padding-inline-start: 1.4rem;
+    background: none; border: 0; cursor: pointer;
+    font: inherit; font-size: var(--sc-t-xs);
+    font-variant-numeric: tabular-nums;
+    color: var(--sc-ink-soft); opacity: 0.55;
+    transition: opacity 160ms var(--sc-ease-out), color 160ms var(--sc-ease-out);
+  }
+  .relogio__hour::before {
+    content: ""; position: absolute; left: 0; top: 50%;
+    width: 0.55rem; height: 1px; background: currentColor;
+  }
+  .relogio__hour:hover, .relogio__hour:focus-visible { opacity: 1; color: var(--sc-ink); }
+  .relogio__hour:active { transform: translateY(1px); }
+  .relogio__spine {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 1px;
+    background: color-mix(in srgb, var(--sc-ink) 22%, transparent);
+  }
+  /* playhead: driven by page scroll */
+  .relogio__playhead {
+    position: absolute; left: -0.45rem; top: 0; width: 1rem; height: 1rem;
+    border-radius: 50%; background: var(--sc-accent);
+    transform: translateY(calc(var(--hour-p, 0) * var(--track-h, 0px) - 50%));
+    will-change: transform; pointer-events: none;
+  }
+  /* live marker: the real hour in Lisbon */
+  .relogio__now {
+    position: absolute; left: -0.3rem; width: 0.7rem; height: 0.7rem;
+    border: 1px solid var(--sc-ink); border-radius: 50%;
+    background: var(--sc-canvas); pointer-events: none;
+  }
+  .relogio__state {
+    margin-top: var(--sc-4); padding-inline-start: 1.4rem;
+    font-size: var(--sc-t-xs); letter-spacing: var(--sc-track-wide);
+    text-transform: uppercase; color: var(--sc-ink);
+    writing-mode: vertical-rl; max-height: 14rem;
+  }
+  .relogio__state b { color: var(--sc-accent); font-weight: 600; }
+
+  /* ---- type plates --------------------------------------------------- */
+  .plate { display: grid; align-content: center; min-height: 100svh;
+           padding-inline: var(--sc-gutter); padding-right: calc(var(--rail-w) + 1rem); }
+
+  .mark {
+    font-family: var(--sc-font-display); font-weight: 900;
+    font-size: clamp(2.6rem, 17vw, 12.5rem);
+    line-height: 0.82; letter-spacing: -0.055em;
+    margin: 0; text-wrap: balance;
+  }
+  .mark em { font-style: normal; color: var(--sc-accent); }
+  .mark-sub {
+    font-family: var(--sc-font-text); font-size: var(--sc-t-lg);
+    color: var(--sc-ink-soft); max-width: 34ch; margin-top: var(--sc-5);
+    text-wrap: pretty;
+  }
+
+  .hours-fig {
+    font-family: var(--sc-font-display); font-weight: 900;
+    font-size: clamp(4rem, 17vw, 14rem); line-height: 0.9;
+    letter-spacing: -0.05em; font-variant-numeric: tabular-nums; margin: 0;
+  }
+  .hours-fig span { color: var(--sc-accent); }
+  .hours-note { font-size: var(--sc-t-xl); color: var(--sc-ink); margin-top: var(--sc-4); font-weight: 500; }
+
+  .dish {
+    font-family: var(--sc-font-display); font-weight: 800;
+    font-size: clamp(2rem, 11.5vw, 9.5rem); line-height: 1;
+    letter-spacing: -0.045em; margin: 0; padding-block: 0.08em;
+  }
+  .dish--accent { color: var(--sc-accent); }
+  .dish-list { display: grid; gap: clamp(0.2rem, 1.2vh, 1rem); }
+
+  .price-fig {
+    font-family: var(--sc-font-display); font-weight: 900;
+    font-size: clamp(5rem, 26vw, 22rem); line-height: 0.85;
+    letter-spacing: -0.06em; margin: 0; color: var(--sc-accent);
+    font-variant-numeric: tabular-nums; padding-block: 0.06em;
+  }
+
+  /* the close inverts the volume: smallest type on the site */
+  .colophon { display: grid; gap: var(--sc-5); max-width: 46ch; }
+  .colophon dl { display: grid; grid-template-columns: 7rem 1fr; gap: 0.45rem var(--sc-4); margin: 0;
+                 font-size: var(--sc-t-sm); }
+  .colophon dt { color: var(--sc-ink-soft); letter-spacing: var(--sc-track-wide);
+                 text-transform: uppercase; font-size: var(--sc-t-xs); align-self: center; }
+  .colophon dd { margin: 0; color: var(--sc-ink); }
+  .colophon a { color: var(--sc-ink); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+  .colophon a:hover { color: var(--sc-accent); }
+  .colophon .ask { font-size: var(--sc-t-base); color: var(--sc-ink-soft); }
+  .colophon .ask a { color: var(--sc-accent); }
+
+  .runup { min-height: 28svh; }
+
+  @media (max-width: 860px) {
+    :root { --rail-w: 0rem; }
+    .plate { padding-right: var(--sc-gutter); padding-bottom: 5.5rem; }
+    .relogio {
+      top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 4.25rem;
+      flex-direction: row; align-items: center;
+      padding: 0 var(--sc-4);
+      background: color-mix(in srgb, var(--sc-canvas) 92%, black);
+      border-top: 1px solid color-mix(in srgb, var(--sc-ink) 18%, transparent);
+    }
+    .relogio__track { flex-direction: row; height: 2.75rem; flex: 1; min-width: 0; }
+    .relogio__hour { padding: 0; justify-content: center; flex: 1; min-width: 0; font-size: 0.68rem; }
+    .relogio__hour:not(.is-major) { display: none; }
+    .relogio__hour::before { left: 50%; top: 0; width: 1px; height: 0.4rem; }
+    .relogio__spine { left: 0; right: 0; top: 0; bottom: auto; width: auto; height: 1px; }
+    .relogio__playhead {
+      left: 0; top: -0.45rem;
+      transform: translateX(calc(var(--hour-p, 0) * var(--track-w, 0px) - 50%));
+    }
+    .relogio__now { top: -0.3rem; }
+    .relogio__state { writing-mode: horizontal-tb; margin: 0 0 0 var(--sc-3); max-height: none;
+                      font-size: 0.68rem; text-align: right; flex: none; max-width: 52%;
+                      text-transform: none; letter-spacing: 0;
+                      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mark { font-size: clamp(2.4rem, 15vw, 5rem); }
+    .dish { font-size: clamp(1.6rem, 10vw, 4rem); }
+  }
+</style>
+</head>
+<body>
+
+<span data-sc-progress></span>
+<div class="sc-grain" aria-hidden="true"></div>
+
+<nav class="relogio" aria-label="Horário da casa">
+  <div class="relogio__track" id="track">
+    <span class="relogio__spine" aria-hidden="true"></span>
+    <span class="relogio__playhead" aria-hidden="true"></span>
+    <span class="relogio__now" id="nowMark" hidden></span>
+  </div>
+  <p class="relogio__state" id="state" aria-live="polite"></p>
+</nav>
+
+<main id="top">
+
+  <!-- 1 · RECONHECIMENTO: pin + kinetic -->
+  <section data-sc-act="pin" data-sc-span="1.8">
+    <div data-sc-stage class="plate">
+      <div data-sc-cue="0 1 0">
+        <h1 class="mark" data-sc-kinetic="words">A Tasca<br>do <em>Tretas</em></h1>
+        <p class="mark-sub">Rua Carlos Mardel 115A, na Alameda. Comida portuguesa, ao balcão à frente e à mesa lá atrás.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · CONFIANÇA: flow + in + count -->
+  <section class="sc-section plate" style="min-height:auto">
+    <div data-sc-in data-sc-stagger="70">
+      <p class="hours-fig"><span data-sc-count="0 8">0</span>h00 até às <span data-sc-count="0 22">0</span>h00</p>
+      <p class="hours-note">Todos os dias. Domingo também.</p>
+    </div>
+  </section>
+
+  <div class="runup" aria-hidden="true"></div>
+
+  <!-- 3 · FOME (peak): pin + reveal across letterforms -->
+  <section data-sc-act="pin" data-sc-span="3.6">
+    <div data-sc-stage class="plate">
+      <p class="sc-body" data-sc-cue="0 1 0" style="margin-bottom:var(--sc-5)">Pratos de que se fala nas avaliações.</p>
+      <div class="dish-list">
+        <div data-sc-reveal="left" data-sc-reveal-at="0.06 0.20"><p class="dish">Arroz de cabidela</p></div>
+        <div data-sc-reveal="left" data-sc-reveal-at="0.24 0.38"><p class="dish dish--accent">Pernil</p></div>
+        <div data-sc-reveal="left" data-sc-reveal-at="0.42 0.56"><p class="dish">Alheira</p></div>
+        <div data-sc-reveal="left" data-sc-reveal-at="0.60 0.74"><p class="dish">Molotov</p></div>
+      </div>
+      <p class="sc-body" data-sc-cue="0.70 1 0.10 0.02" style="margin-top:var(--sc-5)">E o prato do dia, que muda.</p>
+    </div>
+  </section>
+
+  <!-- 4 · ALÍVIO: flow + reveal -->
+  <section class="sc-section plate" style="min-height:auto">
+    <div data-sc-in data-sc-stagger="70">
+      <p class="sc-body">Segundo as avaliações no Google, come-se por cerca de</p>
+      <div data-sc-reveal="up"><p class="price-fig">20€</p></div>
+      <p class="hours-note">por pessoa.</p>
+    </div>
+  </section>
+
+  <!-- 5 · DECISÃO: pin. Last element on the page. -->
+  <section data-sc-act="pin" data-sc-span="1.25">
+    <div data-sc-stage class="plate">
+      <div class="colophon" data-sc-cue="0.04">
+        <dl>
+          <dt>Morada</dt><dd>Rua Carlos Mardel 115A, 1900-302 Lisboa</dd>
+          <dt>Horário</dt><dd>Todos os dias, das 8h00 às 22h00</dd>
+          <dt>Telefone</dt><dd><a href="tel:+351961915335">+351 961 915 335</a></dd>
+        </dl>
+        <p class="ask">Para reservar uma mesa, <a href="https://wa.me/351961915335">manda mensagem</a>.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>
+ScrollCraft.mount(document.body);
+
+/* ---- o relogio da casa -------------------------------------------------
+   The rail is the navigation, the ground driver and the live state of the
+   house, all from the one real fact: they are open 08:00 to 22:00, daily. */
+(function () {
+  var OPEN = 8, CLOSE = 22;
+  var track = document.getElementById("track");
+  var nowMark = document.getElementById("nowMark");
+  var stateEl = document.getElementById("state");
+
+  /* the ground at each end of the day, interpolated by the playhead */
+  var DAY   = [0x1B, 0x3A, 0x6B];   // 08h, morning light through the door
+  var NIGHT = [0x0A, 0x17, 0x30];   // 22h, lamp over the counter
+
+  var hours = [];
+  for (var h = OPEN; h <= CLOSE; h++) hours.push(h);
+
+  hours.forEach(function (h, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "relogio__hour";
+    b.textContent = h + "h";
+    b.setAttribute("aria-label", "Ir para as " + h + " horas");
+    if (h === OPEN || h === CLOSE || (h - OPEN) % 3 === 0) b.classList.add("is-major");
+    b.addEventListener("click", function () {
+      var p = i / (hours.length - 1);
+      var max = document.documentElement.scrollHeight - innerHeight;
+      scrollTo({ top: p * max, behavior: "smooth" });
+    });
+    track.appendChild(b);
+    hours[i] = { h: h, el: b };
+  });
+
+  function lerpHex(a, b, t) {
+    return "rgb(" + a.map(function (v, i) {
+      return Math.round(v + (b[i] - v) * t);
+    }).join(",") + ")";
+  }
+
+  function lisbonNow() {
+    var parts = new Intl.DateTimeFormat("pt-PT", {
+      timeZone: "Europe/Lisbon", hour: "2-digit", minute: "2-digit", hour12: false
+    }).formatToParts(new Date());
+    var o = {};
+    parts.forEach(function (p) { o[p.type] = p.value; });
+    return { h: +o.hour, m: +o.minute };
+  }
+
+  function paintNow() {
+    var t = lisbonNow();
+    var dec = t.h + t.m / 60;
+    var open = dec >= OPEN && dec < CLOSE;
+    var label;
+    if (!open) label = "Abre às 8h00";
+    else if (dec < 11) label = "Desde as 8h00";
+    else if (dec < 15) label = "Hora de almoço";
+    else if (dec < 19) label = "Tarde";
+    else label = "Hora de jantar";
+
+    stateEl.innerHTML = "<b>" + (open ? "Aberto" : "Fechado") + "</b> · " + label;
+
+    if (open) {
+      var p = (dec - OPEN) / (CLOSE - OPEN);
+      nowMark.hidden = false;
+      var vertical = matchMedia("(min-width: 861px)").matches;
+      if (vertical) {
+        nowMark.style.top = (p * track.clientHeight) + "px";
+        nowMark.style.left = "";
+      } else {
+        nowMark.style.left = (p * track.clientWidth) + "px";
+        nowMark.style.top = "";
+      }
+    } else {
+      nowMark.hidden = true;
+    }
+  }
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var max = document.documentElement.scrollHeight - innerHeight;
+      var p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      document.documentElement.style.setProperty("--hour-p", p);
+      document.documentElement.style.setProperty("--track-h", track.clientHeight + "px");
+      document.documentElement.style.setProperty("--track-w", track.clientWidth + "px");
+      document.documentElement.style.backgroundColor = lerpHex(DAY, NIGHT, p);
+
+      var idx = Math.round(p * (hours.length - 1));
+      hours.forEach(function (o, i) {
+        o.el.style.opacity = i === idx ? "1" : "";
+        o.el.style.color = i === idx ? "var(--sc-ink)" : "";
+      });
+      ticking = false;
+    });
+  }
+
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", function () { onScroll(); paintNow(); });
+  onScroll();
+  paintNow();
+  setInterval(paintNow, 60000);
+})();
+</script>
+</body>
+</html>
